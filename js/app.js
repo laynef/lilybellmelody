@@ -291,6 +291,12 @@
   // 4. Era Mood Theme Switcher (View Transitions + Persisted Choice)
   // --------------------------------------------------------------------------
   const eraButtons = document.querySelectorAll('[data-set-era]');
+  const themeColorMeta = document.getElementById('theme-color-meta');
+  const ERA_THEME_COLORS = {
+    dream: '#c41868',
+    vision: '#7e22ce',
+    velvet: '#14091e'
+  };
 
   function runViewTransition(updateFn) {
     if (document.startViewTransition && !prefersReducedMotion()) {
@@ -309,6 +315,9 @@
   function setEra(era) {
     const apply = () => {
       document.documentElement.setAttribute('data-era', era);
+      if (themeColorMeta && ERA_THEME_COLORS[era]) {
+        themeColorMeta.setAttribute('content', ERA_THEME_COLORS[era]);
+      }
       eraButtons.forEach((btn) => {
         btn.setAttribute('aria-pressed', String(btn.dataset.setEra === era));
       });

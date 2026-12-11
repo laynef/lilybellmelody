@@ -1,8 +1,160 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://lilybellmelody.com/</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/brand/og-cover.jpg</image:loc>
+      <image:title>Lily Bell Melody — Official Artist Dreamworld</image:title>
+      <image:caption>Golden hour palm avenue in Los Angeles illuminated by an ethereal fairy scattering stardust for Lily Bell Melody.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/living-in-a-dream-cover.jpg</image:loc>
+      <image:title>Living in a Dream — Single Cover</image:title>
+      <image:caption>Golden hour palm avenue in Los Angeles illuminated by an ethereal winged fairy scattering stardust above the title Living in a Dream by Lily Bell.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/living-in-a-dream-poster.jpg</image:loc>
+      <image:title>Living in a Dream — Vertical Poster</image:title>
+      <image:caption>Vertical edition artwork for Living in a Dream by Lily Bell featuring tall California palms at sunset and golden fairy shimmer.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/velvet-light-cover.jpg</image:loc>
+      <image:title>Velvet Light — Neon Skyline Cover</image:title>
+      <image:caption>Velvet Light artwork with glowing magenta, peach, and electric cyan light ribbons winding through a midnight city silhouette.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/vision-dancing-daisy-collage.jpg</image:loc>
+      <image:title>Vision Dancing — Daisy Pop Collage</image:title>
+      <image:caption>Pop-art illustration of Lily Bell wearing a denim jacket with white daisies woven through her dark hair and glowing neon musical notes swirling around her.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/vision-dancing-comic-spread.jpg</image:loc>
+      <image:title>Vision Dancing — 6-Panel Comic Spread</image:title>
+      <image:caption>Vibrant multi-panel pop comic spread for Vision Dancing showing Lily Bell in a pastel rainbow dress surrounded by floating notes, stars, and DANCE! WOWE! callouts.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/vision-dancing-sunburst.jpg</image:loc>
+      <image:title>Vision Dancing — Sunburst Portrait</image:title>
+      <image:caption>Smiling pop-art portrait of Lily Bell with daisies in her hair, a daisy-embroidered denim jacket, and glowing treble clefs over retro comic rays.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/vision-dancing-marquee.jpg</image:loc>
+      <image:title>Vision Dancing — Marquee Lights</image:title>
+      <image:caption>Broadway bulb marquee framing Vision Dancing above Lily Bell with comic starbursts and neon musical staves.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/vision-dancing-starburst.jpg</image:loc>
+      <image:title>Vision Dancing — Starburst Edition</image:title>
+      <image:caption>Illuminated marquee letters above Lily Bell smiling skyward with daisies in her flowing hair and rainbow musical trails.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/vision-dancing-rainbow-pop.jpg</image:loc>
+      <image:title>Vision Dancing — Prism Pop Art</image:title>
+      <image:caption>Bold rainbow-shaded pop-art edition of Vision Dancing with glowing pastel music staves.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/vision-dancing-halftone.jpg</image:loc>
+      <image:title>Vision Dancing — Halftone Smile</image:title>
+      <image:caption>Ben-Day halftone comic edition of Lily Bell beaming amidst pink, cyan, and gold starburst panels.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/vision-dancing-electric-aura.jpg</image:loc>
+      <image:title>Vision Dancing — Electric Aura</image:title>
+      <image:caption>Centered comic portrait of Lily Bell glowing with neon musical staves and daisy blossoms.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/enchanted-castle-waltz.jpg</image:loc>
+      <image:title>Enchanted Castle Waltz</image:title>
+      <image:caption>Fairytale illustration of Lily Bell in an iridescent pastel gown dancing in a sunlit flower meadow in front of a storybook castle.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/sunset-shore-duet.jpg</image:loc>
+      <image:title>Sunset Shore Duet</image:title>
+      <image:caption>Romantic illustrated scene of a couple dancing hand-in-hand along pastel ocean waves at golden sunset.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/fairy-dust-convertible.jpg</image:loc>
+      <image:title>Fairy Dust Cruise</image:title>
+      <image:caption>A fairy with shimmering wings driving a vintage silver convertible along a sunlit Beverly Hills palm boulevard trailing golden stardust.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/beverly-hills-rolls.jpg</image:loc>
+      <image:title>Beverly Hills White Dawn</image:title>
+      <image:caption>Lily Bell cruising in a white Rolls-Royce convertible down a palm-lined Beverly Hills street.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/rodeo-drive-glow.jpg</image:loc>
+      <image:title>Rodeo Drive Stroll</image:title>
+      <image:caption>Lily Bell walking along sunny Rodeo Drive past luxury boutiques holding shopping bags.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/white-grand-piano.jpg</image:loc>
+      <image:title>Conservatory Grand Piano</image:title>
+      <image:caption>Lily Bell standing beside a gleaming white grand piano inside a sunlit marble conservatory framed by palm trees.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/skyline-infinity-pool.jpg</image:loc>
+      <image:title>Hollywood Hills Infinity Pool</image:title>
+      <image:caption>Swimming across a crystal-clear turquoise infinity pool overlooking the sunlit Hollywood Hills.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/glass-villa-sanctuary.jpg</image:loc>
+      <image:title>Glass Villa Sanctuary</image:title>
+      <image:caption>Architectural white glass estate and poolside terrace framed by California palms.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/champagne-closet-atelier.jpg</image:loc>
+      <image:title>Dream Closet Atelier</image:title>
+      <image:caption>Lily Bell in a flowing white robe inside an illuminated designer walk-in dressing room opening onto an infinity pool.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/twilight-villa-arrival.jpg</image:loc>
+      <image:title>Twilight Villa Arrival</image:title>
+      <image:caption>Evening silhouette of Lily Bell in a black dress walking up the lantern-lit stone path of a Mediterranean estate.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/golden-palm-avenue.jpg</image:loc>
+      <image:title>Golden Palm Avenue</image:title>
+      <image:caption>Iconic Los Angeles palm-tree boulevard glowing in warm California afternoon light.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/pastel-heart-portrait.jpg</image:loc>
+      <image:title>Pastel Heart Aura</image:title>
+      <image:caption>Real portrait of Lily Bell wearing dark sunglasses and denim shorts centered inside a layered pastel rainbow heart.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/images/pier-sunset-portrait.jpg</image:loc>
+      <image:title>Santa Monica Pier Dusk</image:title>
+      <image:caption>Candid sunset portrait of Lily Bell on a glowing California oceanfront pier with cotton-candy skies behind her.</image:caption>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://lilybellmelody.com/assets/images/la-morning-poster.webp</video:thumbnail_loc>
+      <video:title>Golden Hour in Los Angeles</video:title>
+      <video:description>Palm-lined Beverly Hills avenue, downtown LA skyline at dusk, and morning coffee overlooking the hills.</video:description>
+      <video:content_loc>https://lilybellmelody.com/assets/video/la-morning.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://lilybellmelody.com/assets/images/villa-dream-poster.webp</video:thumbnail_loc>
+      <video:title>Villa After Dusk</video:title>
+      <video:description>Evening arrival at a Spanish-style Los Angeles estate, marble soaking bath, and white silk canopy suite.</video:description>
+      <video:content_loc>https://lilybellmelody.com/assets/video/villa-dream.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://lilybellmelody.com/assets/images/poolside-paradise-poster.webp</video:thumbnail_loc>
+      <video:title>Poolside Paradise</video:title>
+      <video:description>Floating in a Hollywood Hills infinity pool, sunlit refreshments, and panoramic glass dining room.</video:description>
+      <video:content_loc>https://lilybellmelody.com/assets/video/poolside-paradise.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
 </urlset>

@@ -1,30 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="lb-grad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ff65b3"/>
-      <stop offset="52%" stop-color="#c084fc"/>
-      <stop offset="100%" stop-color="#f5c451"/>
+    <style>
+      .halo-rim { stroke: #ffe6a8; stroke-opacity: 0.9; }
+      @media (prefers-color-scheme: dark) {
+        .halo-rim { stroke: #ffd86b; stroke-opacity: 1; }
+      }
+    </style>
+    <linearGradient id="lb-grad" x1="4" y1="6" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff4ea3"/>
+      <stop offset="52%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#f5b841"/>
     </linearGradient>
-    <radialGradient id="lb-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fff8fc" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#ffe4f1" stop-opacity="0.2"/>
+    <radialGradient id="lb-pearl" cx="35%" cy="28%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#ffc2e2" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#581c87" stop-opacity="0.22"/>
     </radialGradient>
+    <radialGradient id="lb-gold" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fff4b8"/>
+      <stop offset="55%" stop-color="#ffd15c"/>
+      <stop offset="100%" stop-color="#e58d1a"/>
+    </radialGradient>
+    <linearGradient id="lb-petal" x1="0" y1="-12" x2="0" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ffe8f4"/>
+    </linearGradient>
   </defs>
+
+  <!-- Jewel vinyl-pearl outer medallion -->
   <circle cx="32" cy="32" r="30" fill="url(#lb-grad)"/>
-  <circle cx="32" cy="32" r="24" fill="url(#lb-glow)" opacity="0.25"/>
-  <!-- 8-petal daisy crown motif -->
+  <circle cx="32" cy="32" r="30" fill="url(#lb-pearl)"/>
+  <circle class="halo-rim" cx="32" cy="32" r="29" stroke-width="1.6"/>
+
+  <!-- Subtle vinyl record grooves -->
+  <circle cx="32" cy="32" r="25.8" stroke="#ffffff" stroke-opacity="0.22" stroke-width="0.9"/>
+  <circle cx="32" cy="32" r="22.8" stroke="#ffffff" stroke-opacity="0.16" stroke-width="0.75"/>
+
+  <!-- 8-petal Pop Daisy motif -->
   <g transform="translate(32 32)">
-    <ellipse rx="4.2" ry="12" transform="rotate(0) translate(0 -12)" fill="#fff"/>
-    <ellipse rx="4.2" ry="12" transform="rotate(45) translate(0 -12)" fill="#fff"/>
-    <ellipse rx="4.2" ry="12" transform="rotate(90) translate(0 -12)" fill="#fff"/>
-    <ellipse rx="4.2" ry="12" transform="rotate(135) translate(0 -12)" fill="#fff"/>
-    <ellipse rx="4.2" ry="12" transform="rotate(180) translate(0 -12)" fill="#fff"/>
-    <ellipse rx="4.2" ry="12" transform="rotate(225) translate(0 -12)" fill="#fff"/>
-    <ellipse rx="4.2" ry="12" transform="rotate(270) translate(0 -12)" fill="#fff"/>
-    <ellipse rx="4.2" ry="12" transform="rotate(315) translate(0 -12)" fill="#fff"/>
-    <circle r="7.5" fill="#ffd86b"/>
-    <path d="M-2.2 3.2V-3.2L4-4.5V1.8" stroke="#9d174d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="-3.4" cy="3.2" r="1.7" fill="#9d174d"/>
-    <circle cx="2.7" cy="1.8" r="1.7" fill="#9d174d"/>
+    <ellipse rx="4.6" ry="12.2" transform="rotate(0) translate(0 -11.5)" fill="url(#lb-petal)"/>
+    <ellipse rx="4.6" ry="12.2" transform="rotate(45) translate(0 -11.5)" fill="url(#lb-petal)"/>
+    <ellipse rx="4.6" ry="12.2" transform="rotate(90) translate(0 -11.5)" fill="url(#lb-petal)"/>
+    <ellipse rx="4.6" ry="12.2" transform="rotate(135) translate(0 -11.5)" fill="url(#lb-petal)"/>
+    <ellipse rx="4.6" ry="12.2" transform="rotate(180) translate(0 -11.5)" fill="url(#lb-petal)"/>
+    <ellipse rx="4.6" ry="12.2" transform="rotate(225) translate(0 -11.5)" fill="url(#lb-petal)"/>
+    <ellipse rx="4.6" ry="12.2" transform="rotate(270) translate(0 -11.5)" fill="url(#lb-petal)"/>
+    <ellipse rx="4.6" ry="12.2" transform="rotate(315) translate(0 -11.5)" fill="url(#lb-petal)"/>
+
+    <!-- Sunlit golden heart -->
+    <circle r="9.4" fill="url(#lb-gold)" stroke="#ff8cc8" stroke-width="0.8" stroke-opacity="0.45"/>
+
+    <!-- Bold beamed eighth note for Lily Bell Melody -->
+    <path d="M-2.4 3.5V-3.6L4.3-5.1V2.0" stroke="#880e4f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-2.4 -1.9L4.3 -3.4" stroke="#880e4f" stroke-width="1.9" stroke-linecap="round"/>
+    <circle cx="-3.9" cy="3.6" r="2.15" fill="#880e4f"/>
+    <circle cx="2.8" cy="2.1" r="2.15" fill="#880e4f"/>
   </g>
+
+  <!-- Fairy stardust 4-point sparkles -->
+  <path d="M51 9L52.3 12.7L56 14L52.3 15.3L51 19L49.7 15.3L46 14L49.7 12.7Z" fill="#fff7d6"/>
+  <path d="M13 47L14 49.5L16.5 50.5L14 51.5L13 54L12 51.5L9.5 50.5L12 49.5Z" fill="#fff7d6" opacity="0.95"/>
 </svg>
