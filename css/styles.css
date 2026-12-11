@@ -56,6 +56,7 @@
   --ink: #2b0f25;
   --ink-muted: #5a2b4f;
   --accent: #b81460;
+  --accent-ink: #ffffff;
   --accent-bright: #ff4fa3;
   --accent-2: #7e22ce;
   --gold: #c98a18;
@@ -98,6 +99,7 @@ html[data-era="velvet"] {
   --ink: #fdf4ff;
   --ink-muted: #e2c6ee;
   --accent: #ff5cb8;
+  --accent-ink: #190524;
   --accent-bright: #ff84cb;
   --accent-2: #38bdf8;
   --gold: #fbbf24;
@@ -382,7 +384,7 @@ a {
 
 .era-pill[aria-pressed="true"] {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
 }
 
 .sound-header-btn {
@@ -1439,7 +1441,7 @@ html[data-era="velvet"] .hero-title em {
 .filter-btn[aria-pressed="true"] {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
 }
 
 .lookbook-grid {
