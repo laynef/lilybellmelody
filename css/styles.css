@@ -1242,16 +1242,135 @@ html[data-era="velvet"] .hero-title em {
 }
 
 /* ==========================================================================
-   Cinema Reels Grid (All 3 Local Videos)
+   Vision Dancing Featured Song & Ready Video Banner
    ========================================================================== */
+.vision-featured-banner {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  margin-bottom: 1.75rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface-glass-strong);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-dream);
+}
+
+@media (min-width: 52rem) {
+  .vision-featured-banner {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 2rem;
+  }
+}
+
+.vision-featured-media {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  background: #180822;
+}
+
+.vision-featured-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.vision-featured-play {
+  position: absolute;
+  inset: auto auto 0.85rem 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(20, 8, 30, 0.82);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vision-featured-copy {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.vision-featured-copy h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.2rem);
+  line-height: 1.15;
+}
+
+.vision-featured-copy p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+/* ==========================================================================
+   Cinema Reels Grid (Featured 90s Anthology + 4 Local Video Reels)
+   ========================================================================== */
+.cinema-featured {
+  margin-bottom: 1.75rem;
+  padding: clamp(1.15rem, 2.5vw, 1.75rem);
+  border-radius: var(--radius-lg);
+  background: var(--surface-glass-strong);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-dream);
+  display: grid;
+  gap: 1.1rem;
+}
+
+.cinema-featured-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cinema-featured-head h3 {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.25rem + 1.4vw, 2.3rem);
+}
+
+.cinema-sync-tray {
+  margin-top: 0.25rem;
+  padding: 0.9rem;
+  border-radius: var(--radius-md);
+  background: color-mix(in oklab, var(--accent) 8%, var(--bg-elevated));
+  border: 1px solid var(--border-soft);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.cinema-sync-tray[hidden] {
+  display: none;
+}
+
+.cinema-sync-frame {
+  width: 100%;
+  height: 152px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: #12061c;
+}
+
 .cinema-grid {
   display: grid;
   gap: 1.5rem;
 }
 
-@media (min-width: 56rem) {
+@media (min-width: 52rem) {
   .cinema-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

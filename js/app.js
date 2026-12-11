@@ -14,8 +14,8 @@
   const ARTWORKS = [
     { slug: 'living-in-a-dream-cover', title: 'Living in a Dream — Single Cover', cat: 'covers', label: 'Single Cover', desc: 'Golden hour palm avenue in Los Angeles illuminated by an ethereal winged fairy scattering stardust above Living in a Dream.' },
     { slug: 'living-in-a-dream-poster', title: 'Living in a Dream — Vertical Poster', cat: 'covers', label: 'Single Cover', desc: 'Vertical edition artwork for Living in a Dream featuring tall California palms at sunset and golden fairy shimmer.' },
-    { slug: 'velvet-light-cover', title: 'Velvet Light — Neon Skyline Cover', cat: 'covers', label: 'Single Cover', desc: 'Velvet Light artwork with glowing magenta, peach, and electric cyan light ribbons winding through a midnight skyline.' },
-    { slug: 'vision-dancing-daisy-collage', title: 'Vision Dancing — Daisy Pop Collage', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Pop-art illustration of Lily Bell wearing a denim jacket with white daisies woven through her hair and glowing neon notes.' },
+    { slug: 'velvet-light-cover', title: 'Velvet Light — Neon Skyline Artwork', cat: 'visuals', label: 'Visual Art', desc: 'Standalone midnight skyline artwork with glowing magenta, peach, and electric cyan light ribbons — separated from music per Lily Bell.' },
+    { slug: 'vision-dancing-daisy-collage', title: 'Vision Dancing — Official Cover (Daisy Pop)', cat: 'covers pop', label: 'Official Song Cover', desc: 'Official cover artwork for Vision Dancing featuring Lily Bell wearing a denim jacket with white daisies woven through her hair and glowing neon notes.' },
     { slug: 'vision-dancing-comic-spread', title: 'Vision Dancing — 6-Panel Comic Spread', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Vibrant multi-panel pop comic spread showing Lily Bell in a pastel rainbow dress surrounded by DANCE! and WOWE! bursts.' },
     { slug: 'vision-dancing-sunburst', title: 'Vision Dancing — Sunburst Portrait', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Smiling pop-art portrait of Lily Bell with daisies in her hair, daisy-embroidered denim, and glowing treble clefs.' },
     { slug: 'vision-dancing-marquee', title: 'Vision Dancing — Marquee Lights', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Broadway bulb marquee framing Vision Dancing above Lily Bell with comic starbursts and neon musical staves.' },
@@ -60,8 +60,16 @@
       title: 'Villa After Dusk',
       subtitle: 'Lily Bell · Midnight Suite',
       src: 'assets/audio/villa-dream.mp3',
-      cover: 'assets/images/velvet-light-cover-640.webp',
+      cover: 'assets/images/twilight-villa-arrival-640.webp',
       era: 'velvet',
+    },
+    {
+      id: 'dream-closet',
+      title: 'Dream Closet & Bouquet Suite',
+      subtitle: 'Lily Bell · Beverly Hills Villa',
+      src: 'assets/audio/dream-closet.mp3',
+      cover: 'assets/images/champagne-closet-atelier-640.webp',
+      era: 'dream',
     },
   ];
 
@@ -693,7 +701,7 @@
   function visibleArtworks() {
     return activeFilter === 'all'
       ? ARTWORKS
-      : ARTWORKS.filter((a) => a.cat === activeFilter);
+      : ARTWORKS.filter((a) => a.cat.split(/\s+/).includes(activeFilter));
   }
 
   function renderLightbox(slug) {
@@ -752,7 +760,8 @@
       const updateCards = () => {
         filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         lookbookGrid?.querySelectorAll('.art-card').forEach((card) => {
-          const match = activeFilter === 'all' || card.dataset.cat === activeFilter;
+          const cats = (card.dataset.cat || '').split(/\s+/);
+          const match = activeFilter === 'all' || cats.includes(activeFilter);
           card.hidden = !match;
         });
       };
@@ -783,6 +792,7 @@
   function openOfficialVideo(key) {
     const item = YOUTUBE_SINGLES[key];
     if (!item || !videoDialog || !ytContainer) return;
+    stopMontageSync();
     pauseAudio(false);
     document.querySelectorAll('.cinema-video').forEach((v) => v.pause());
 
@@ -810,6 +820,51 @@
   document.querySelectorAll('[data-open-yt]').forEach((btn) => {
     btn.addEventListener('click', () => openOfficialVideo(btn.dataset.openYt));
   });
+
+  // Synced 90s "Living in a Dream" Combined Film + Official Single Song Mode
+  const montageVideo = document.getElementById('montage-video');
+  const montageSyncBtn = document.getElementById('montage-sync-btn');
+  const montageSyncTray = document.getElementById('montage-sync-tray');
+  const montageSyncStop = document.getElementById('montage-sync-stop');
+  const montageSyncFrameWrap = document.getElementById('montage-sync-frame-wrap');
+
+  function stopMontageSync() {
+    if (montageSyncTray) montageSyncTray.hidden = true;
+    if (montageSyncFrameWrap) montageSyncFrameWrap.innerHTML = '';
+    if (montageSyncBtn) montageSyncBtn.setAttribute('aria-expanded', 'false');
+    if (montageVideo) montageVideo.muted = false;
+  }
+
+  montageSyncBtn?.addEventListener('click', () => {
+    if (!montageSyncTray || !montageSyncFrameWrap) return;
+    if (!montageSyncTray.hidden) {
+      stopMontageSync();
+      return;
+    }
+    pauseAudio(false);
+    document.querySelectorAll('.cinema-video').forEach((v) => {
+      if (v !== montageVideo) v.pause();
+    });
+
+    montageSyncFrameWrap.innerHTML = '';
+    const iframe = document.createElement('iframe');
+    iframe.className = 'cinema-sync-frame';
+    iframe.src = `https://www.youtube-nocookie.com/embed/${YOUTUBE_SINGLES.dream.embedId}?autoplay=1&rel=0`;
+    iframe.title = 'Living in a Dream — Official Soundtrack Player';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    montageSyncFrameWrap.appendChild(iframe);
+
+    montageSyncTray.hidden = false;
+    montageSyncBtn.setAttribute('aria-expanded', 'true');
+    if (montageVideo) {
+      montageVideo.muted = true;
+      montageVideo.loop = true;
+      montageVideo.currentTime = 0;
+      montageVideo.play().catch(() => {});
+    }
+  });
+
+  montageSyncStop?.addEventListener('click', stopMontageSync);
 
   // --------------------------------------------------------------------------
   // 9. Mobile Navigation Drawer Dialog

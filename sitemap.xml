@@ -24,8 +24,8 @@
     </image:image>
     <image:image>
       <image:loc>https://lilybellmelody.com/assets/images/velvet-light-cover.jpg</image:loc>
-      <image:title>Velvet Light — Neon Skyline Cover</image:title>
-      <image:caption>Velvet Light artwork with glowing magenta, peach, and electric cyan light ribbons winding through a midnight city silhouette.</image:caption>
+      <image:title>Velvet Light — Neon Skyline Artwork</image:title>
+      <image:caption>Velvet Light standalone visual artwork with glowing magenta, peach, and electric cyan light ribbons winding through a midnight city silhouette.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://lilybellmelody.com/assets/images/vision-dancing-daisy-collage.jpg</image:loc>
@@ -154,6 +154,22 @@
       <video:description>Floating in a Hollywood Hills infinity pool, sunlit refreshments, and panoramic glass dining room.</video:description>
       <video:content_loc>https://lilybellmelody.com/assets/video/poolside-paradise.mp4</video:content_loc>
       <video:duration>20</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://lilybellmelody.com/assets/images/dream-closet-poster.webp</video:thumbnail_loc>
+      <video:title>Dream Closet &amp; Bouquet Suite</video:title>
+      <video:description>Walking through a sunlit designer closet overlooking the infinity pool, trying on a crystal gown, perfume at the vanity mirror, and welcoming a fresh bouquet.</video:description>
+      <video:content_loc>https://lilybellmelody.com/assets/video/dream-closet.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://lilybellmelody.com/assets/images/living-in-a-dream-montage-poster.webp</video:thumbnail_loc>
+      <video:title>Living in a Dream — Combined Story Film</video:title>
+      <video:description>All four Los Angeles villa, palm avenue, dream closet, poolside paradise, and twilight estate chapters combined into one seamless 90-second story film.</video:description>
+      <video:content_loc>https://lilybellmelody.com/assets/video/living-in-a-dream-montage.mp4</video:content_loc>
+      <video:duration>90</video:duration>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
