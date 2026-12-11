@@ -1,0 +1,16 @@
+{
+  "name": "Lily Bell Melody",
+  "short_name": "Lily Bell",
+  "description": "Official music, visual eras, cinema reels, and pop-art gallery of Los Angeles artist Lily Bell.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff7fb",
+  "theme_color": "#e11d74",
+  "icons": [
+    {
+      "src": "assets/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

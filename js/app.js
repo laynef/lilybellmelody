@@ -1,0 +1,914 @@
+/* ==========================================================================
+   Lily Bell Melody — Interactive Music, Visuals, Parallax & Accessibility
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const prefersReducedMotion = () => reducedMotionQuery.matches;
+
+  // --------------------------------------------------------------------------
+  // 1. Artwork & Track Catalog (100% synced with assets/ in repo)
+  // --------------------------------------------------------------------------
+  const ARTWORKS = [
+    { slug: 'living-in-a-dream-cover', title: 'Living in a Dream — Single Cover', cat: 'covers', label: 'Single Cover', desc: 'Golden hour palm avenue in Los Angeles illuminated by an ethereal winged fairy scattering stardust above Living in a Dream.' },
+    { slug: 'living-in-a-dream-poster', title: 'Living in a Dream — Vertical Poster', cat: 'covers', label: 'Single Cover', desc: 'Vertical edition artwork for Living in a Dream featuring tall California palms at sunset and golden fairy shimmer.' },
+    { slug: 'velvet-light-cover', title: 'Velvet Light — Neon Skyline Cover', cat: 'covers', label: 'Single Cover', desc: 'Velvet Light artwork with glowing magenta, peach, and electric cyan light ribbons winding through a midnight skyline.' },
+    { slug: 'vision-dancing-daisy-collage', title: 'Vision Dancing — Daisy Pop Collage', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Pop-art illustration of Lily Bell wearing a denim jacket with white daisies woven through her hair and glowing neon notes.' },
+    { slug: 'vision-dancing-comic-spread', title: 'Vision Dancing — 6-Panel Comic Spread', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Vibrant multi-panel pop comic spread showing Lily Bell in a pastel rainbow dress surrounded by DANCE! and WOWE! bursts.' },
+    { slug: 'vision-dancing-sunburst', title: 'Vision Dancing — Sunburst Portrait', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Smiling pop-art portrait of Lily Bell with daisies in her hair, daisy-embroidered denim, and glowing treble clefs.' },
+    { slug: 'vision-dancing-marquee', title: 'Vision Dancing — Marquee Lights', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Broadway bulb marquee framing Vision Dancing above Lily Bell with comic starbursts and neon musical staves.' },
+    { slug: 'vision-dancing-starburst', title: 'Vision Dancing — Starburst Edition', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Illuminated marquee letters above Lily Bell smiling skyward with daisies in her flowing hair and rainbow musical trails.' },
+    { slug: 'vision-dancing-rainbow-pop', title: 'Vision Dancing — Prism Pop Art', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Bold rainbow-shaded pop-art edition of Vision Dancing with glowing pastel music staves.' },
+    { slug: 'vision-dancing-halftone', title: 'Vision Dancing — Halftone Smile', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Ben-Day halftone comic edition of Lily Bell beaming amidst pink, cyan, and gold starburst panels.' },
+    { slug: 'vision-dancing-electric-aura', title: 'Vision Dancing — Electric Aura', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Centered comic portrait of Lily Bell glowing with neon musical staves and daisy blossoms.' },
+    { slug: 'enchanted-castle-waltz', title: 'Enchanted Castle Waltz', cat: 'fairytale', label: 'Fairytale', desc: 'Fairytale illustration of Lily Bell in an iridescent pastel gown dancing in a sunlit flower meadow before a storybook castle.' },
+    { slug: 'sunset-shore-duet', title: 'Sunset Shore Duet', cat: 'fairytale', label: 'Fairytale', desc: 'Romantic illustrated scene of a couple dancing hand-in-hand along pastel ocean waves at golden sunset.' },
+    { slug: 'fairy-dust-convertible', title: 'Fairy Dust Cruise', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'A winged fairy driving a vintage silver convertible along a sunlit Beverly Hills palm boulevard trailing golden stardust.' },
+    { slug: 'beverly-hills-rolls', title: 'Beverly Hills White Dawn', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Lily Bell cruising in a white Rolls-Royce convertible down a palm-lined Beverly Hills street.' },
+    { slug: 'rodeo-drive-glow', title: 'Rodeo Drive Stroll', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Lily Bell walking along sunny Rodeo Drive past luxury boutiques in Beverly Hills.' },
+    { slug: 'white-grand-piano', title: 'Conservatory Grand Piano', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Lily Bell standing beside a gleaming white grand piano inside a sunlit marble conservatory framed by palms.' },
+    { slug: 'skyline-infinity-pool', title: 'Hollywood Hills Infinity Pool', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Swimming across a crystal-clear turquoise infinity pool overlooking the sunlit Hollywood Hills.' },
+    { slug: 'glass-villa-sanctuary', title: 'Glass Villa Sanctuary', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Architectural white glass estate and poolside terrace framed by California palms.' },
+    { slug: 'champagne-closet-atelier', title: 'Dream Closet Atelier', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Lily Bell in a flowing white robe inside an illuminated designer walk-in dressing room opening onto an infinity pool.' },
+    { slug: 'twilight-villa-arrival', title: 'Twilight Villa Arrival', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Evening silhouette of Lily Bell in a black dress walking up the lantern-lit stone path of a Mediterranean estate.' },
+    { slug: 'golden-palm-avenue', title: 'Golden Palm Avenue', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Iconic Los Angeles palm-tree boulevard glowing in warm California afternoon light.' },
+    { slug: 'pastel-heart-portrait', title: 'Pastel Heart Aura', cat: 'portraits', label: 'Portrait', desc: 'Real portrait of Lily Bell wearing dark sunglasses centered inside a layered pastel rainbow heart.' },
+    { slug: 'pier-sunset-portrait', title: 'Santa Monica Pier Dusk', cat: 'portraits', label: 'Portrait', desc: 'Candid sunset portrait of Lily Bell on a glowing California oceanfront pier at cotton-candy dusk.' },
+  ];
+
+  const TRACKS = [
+    {
+      id: 'poolside-paradise',
+      title: 'Poolside Paradise (Ambient Synth)',
+      subtitle: 'Lily Bell · Villa Soundscape',
+      src: 'assets/audio/poolside-paradise.mp3',
+      cover: 'assets/images/living-in-a-dream-cover-640.webp',
+      era: 'dream',
+    },
+    {
+      id: 'la-morning',
+      title: 'Golden Hour in Los Angeles',
+      subtitle: 'Lily Bell · Sunrise Breeze',
+      src: 'assets/audio/la-morning.mp3',
+      cover: 'assets/images/golden-palm-avenue-640.webp',
+      era: 'vision',
+    },
+    {
+      id: 'villa-dream',
+      title: 'Villa After Dusk',
+      subtitle: 'Lily Bell · Midnight Suite',
+      src: 'assets/audio/villa-dream.mp3',
+      cover: 'assets/images/velvet-light-cover-640.webp',
+      era: 'velvet',
+    },
+  ];
+
+  const YOUTUBE_SINGLES = {
+    dream: {
+      title: '“Living in a Dream” — Official Music Video (2:01)',
+      embedId: 'vZqWUq6WP1E',
+      watchUrl: 'https://www.youtube.com/watch?v=vZqWUq6WP1E',
+    },
+    vision: {
+      title: '“Vision Dancing” — Love Story Official Video (1:51)',
+      embedId: '3ClnylENM_s',
+      watchUrl: 'https://www.youtube.com/watch?v=3ClnylENM_s',
+    },
+    la: {
+      title: '“Living in Los Angeles” — Official Short (0:31)',
+      embedId: '73B0sO0cHFQ',
+      watchUrl: 'https://www.youtube.com/shorts/73B0sO0cHFQ',
+    },
+  };
+
+  // --------------------------------------------------------------------------
+  // 2. Reduced Motion & Top-Layer Dialog Helpers (Modern Web Guidance)
+  // --------------------------------------------------------------------------
+  let supportsDisplayTransition;
+  function canTransitionDisplay() {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+      supportsDisplayTransition = false;
+      return false;
+    }
+    const probe = document.createElement('div');
+    probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = 'none';
+    supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+    probe.remove();
+    return supportsDisplayTransition;
+  }
+
+  function supportsTopLayerExit() {
+    return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+  }
+
+  async function closeTopLayer(dialog) {
+    if (!dialog?.open) return;
+    if (!supportsTopLayerExit()) {
+      dialog.setAttribute('data-closing', '');
+      const animations = dialog.getAnimations({ subtree: true });
+      if (animations.length > 0) {
+        await Promise.race([
+          Promise.allSettled(animations.map((a) => a.finished)),
+          new Promise((r) => setTimeout(r, 450)),
+        ]);
+      }
+      if (!dialog.hasAttribute('data-closing')) return;
+      dialog.removeAttribute('data-closing');
+    }
+    dialog.close();
+  }
+
+  function wireDialogEnhancements(dialog) {
+    if (!dialog) return;
+
+    // Intercept Esc / request-close so exit transitions animate smoothly
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeTopLayer(dialog);
+    });
+
+    // Fallback for browsers without closedby="any"
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const isOutside = (e) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutside(e);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e)) closeTopLayer(dialog);
+      });
+    }
+
+    dialog.addEventListener('close', () => {
+      dialog.removeAttribute('data-closing');
+      dialog.returnValue = '';
+    });
+  }
+
+  // Sync reduced motion on autoplaying background video
+  function syncReducedMotion(isReduced) {
+    for (const video of document.querySelectorAll('video[data-bg-autoplay]')) {
+      if (isReduced) {
+        video.removeAttribute('autoplay');
+        video.pause();
+      } else if (!video.paused) {
+        // already playing
+      } else {
+        video.setAttribute('autoplay', '');
+        video.play().catch(() => {});
+      }
+    }
+  }
+  syncReducedMotion(prefersReducedMotion());
+  reducedMotionQuery.addEventListener('change', (e) => syncReducedMotion(e.matches));
+
+  // Lazy media fallback when native <video loading="lazy"> is unsupported
+  if (!Object.hasOwn(HTMLMediaElement.prototype, 'loading')) {
+    const lazyVideos = document.querySelectorAll('video[loading="lazy"]');
+    if (lazyVideos.length > 0 && 'IntersectionObserver' in window) {
+      const vidObserver = new IntersectionObserver((entries, obs) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const v = entry.target;
+          if (v.dataset.poster) {
+            v.poster = v.dataset.poster;
+            delete v.dataset.poster;
+          }
+          if (v.dataset.preload) {
+            v.preload = v.dataset.preload;
+            delete v.dataset.preload;
+          }
+          v.load();
+          obs.unobserve(v);
+        }
+      }, { rootMargin: '250px 0px' });
+
+      for (const v of lazyVideos) {
+        if (v.hasAttribute('poster')) {
+          v.dataset.poster = v.getAttribute('poster');
+          v.removeAttribute('poster');
+        }
+        if (v.hasAttribute('preload') && v.getAttribute('preload') !== 'none') {
+          v.dataset.preload = v.getAttribute('preload');
+        }
+        v.preload = 'none';
+        vidObserver.observe(v);
+      }
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 3. Scroll-Driven Animation Fallbacks (Only when native CSS unsupported)
+  // --------------------------------------------------------------------------
+  const progressEl = document.getElementById('scroll-progress');
+  const headerEl = document.getElementById('site-header');
+
+  if (!CSS.supports('animation-timeline', 'scroll()') && progressEl) {
+    const updateProgress = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(1, Math.max(0, window.scrollY / max));
+      progressEl.style.transform = `scaleX(${pct})`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  if (!CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)') && headerEl) {
+    const updateHeader = () => {
+      headerEl.classList.toggle('is-condensed', window.scrollY > 40);
+    };
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
+  }
+
+  if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') && !prefersReducedMotion()) {
+    const wrappers = document.querySelectorAll('.parallax-wrapper');
+    const activeWrappers = new Set();
+
+    const updateParallax = () => {
+      const vh = window.innerHeight;
+      for (const w of activeWrappers) {
+        const rect = w.getBoundingClientRect();
+        const ratio = (vh - rect.top) / (vh + rect.height);
+        const clamped = Math.min(1, Math.max(0, ratio));
+        w.querySelectorAll('.parallax-layer').forEach((layer, idx) => {
+          const offset = idx % 2 === 0 ? 24 : 46;
+          const y = offset * (1 - clamped * 1.45);
+          layer.style.transform = `translateY(${y.toFixed(1)}px)`;
+        });
+      }
+    };
+
+    const pObserver = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) activeWrappers.add(e.target);
+        else activeWrappers.delete(e.target);
+      }
+      if (activeWrappers.size > 0) updateParallax();
+    }, { threshold: 0 });
+
+    wrappers.forEach((w) => pObserver.observe(w));
+    window.addEventListener('scroll', () => {
+      if (activeWrappers.size > 0) updateParallax();
+    }, { passive: true });
+
+    // Carousel WAAPI scale fallback
+    const scroller = document.querySelector('.carousel-scroller');
+    const items = document.querySelectorAll('.carousel-scroller > .carousel-item');
+    if (scroller && items.length > 0) {
+      const anims = new Map();
+      items.forEach((item) => {
+        const a = item.animate(
+          { transform: ['scale(0.86)', 'scale(1)', 'scale(0.86)'], opacity: [0.72, 1, 0.72] },
+          { duration: 1, fill: 'both' }
+        );
+        a.pause();
+        anims.set(item, a);
+      });
+      const tickCarousel = () => {
+        const sr = scroller.getBoundingClientRect();
+        items.forEach((item) => {
+          const r = item.getBoundingClientRect();
+          const p = Math.min(1, Math.max(0, (r.left + r.width / 2 - sr.left) / sr.width));
+          anims.get(item).currentTime = p;
+        });
+      };
+      scroller.addEventListener('scroll', tickCarousel, { passive: true });
+      tickCarousel();
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 4. Era Mood Theme Switcher (View Transitions + Persisted Choice)
+  // --------------------------------------------------------------------------
+  const eraButtons = document.querySelectorAll('[data-set-era]');
+
+  function runViewTransition(updateFn) {
+    if (document.startViewTransition && !prefersReducedMotion()) {
+      try {
+        const vt = document.startViewTransition(updateFn);
+        vt.ready?.catch(() => {});
+        vt.finished?.catch(() => {});
+        return;
+      } catch {
+        // fallback below
+      }
+    }
+    updateFn();
+  }
+
+  function setEra(era) {
+    const apply = () => {
+      document.documentElement.setAttribute('data-era', era);
+      eraButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.setEra === era));
+      });
+      try {
+        localStorage.setItem('lilybell-era', era);
+      } catch {
+        // storage disabled
+      }
+    };
+
+    runViewTransition(apply);
+  }
+
+  eraButtons.forEach((btn) => {
+    btn.addEventListener('click', () => setEra(btn.dataset.setEra));
+  });
+
+  try {
+    const savedEra = localStorage.getItem('lilybell-era');
+    if (savedEra && ['dream', 'vision', 'velvet'].includes(savedEra)) {
+      setEra(savedEra);
+    }
+  } catch {
+    // ignore
+  }
+
+  // --------------------------------------------------------------------------
+  // 5. Sparkle & Fairy-Dust Particle Canvas (Pauseable + Offscreen Smart)
+  // --------------------------------------------------------------------------
+  const canvas = document.getElementById('sparkle-canvas');
+  const heroSection = document.getElementById('hero');
+  const sparkleToggleBtn = document.getElementById('toggle-sparkles');
+  let sparklesUserEnabled = true;
+
+  if (canvas && heroSection) {
+    const ctx = canvas.getContext('2d');
+    const particles = [];
+    let rafId = null;
+    let heroVisible = true;
+    const palette = ['#ff69b4', '#ffd86b', '#c084fc', '#ffffff', '#7dd3fc'];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = heroSection.clientWidth * dpr;
+      canvas.height = heroSection.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawnParticle(x, y, burst = false) {
+      if (particles.length > 85) particles.shift();
+      particles.push({
+        x: x ?? Math.random() * heroSection.clientWidth,
+        y: y ?? Math.random() * heroSection.clientHeight,
+        vx: (Math.random() - 0.5) * (burst ? 1.8 : 0.45),
+        vy: burst ? -Math.random() * 1.8 - 0.4 : -Math.random() * 0.55 - 0.15,
+        size: Math.random() * 3.2 + 1.5,
+        alpha: 0.9,
+        decay: burst ? 0.018 : 0.004,
+        color: palette[Math.floor(Math.random() * palette.length)],
+      });
+    }
+
+    function drawStar(p) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.fillStyle = p.color;
+      ctx.translate(p.x, p.y);
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        ctx.rotate(Math.PI / 2);
+        ctx.lineTo(0, p.size * 2.1);
+        ctx.quadraticCurveTo(0, 0, p.size * 2.1, 0);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function tickParticles() {
+      if (!heroVisible || !sparklesUserEnabled || prefersReducedMotion()) {
+        rafId = null;
+        return;
+      }
+      ctx.clearRect(0, 0, heroSection.clientWidth, heroSection.clientHeight);
+      if (particles.length < 34 && Math.random() < 0.35) {
+        spawnParticle();
+      }
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0 || p.y < -12) {
+          particles.splice(i, 1);
+        } else {
+          drawStar(p);
+        }
+      }
+      rafId = requestAnimationFrame(tickParticles);
+    }
+
+    function startSparkles() {
+      if (rafId || !heroVisible || !sparklesUserEnabled || prefersReducedMotion()) return;
+      resizeCanvas();
+      rafId = requestAnimationFrame(tickParticles);
+    }
+
+    function stopSparkles() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      ctx.clearRect(0, 0, heroSection.clientWidth, heroSection.clientHeight);
+    }
+
+    heroSection.addEventListener('pointermove', (e) => {
+      if (!sparklesUserEnabled || prefersReducedMotion() || Math.random() > 0.35) return;
+      const rect = heroSection.getBoundingClientRect();
+      spawnParticle(e.clientX - rect.left, e.clientY - rect.top, true);
+    }, { passive: true });
+
+    const heroObserver = new IntersectionObserver((entries) => {
+      heroVisible = entries[0]?.isIntersecting ?? true;
+      if (heroVisible) startSparkles();
+      else stopSparkles();
+    }, { threshold: 0.05 });
+    heroObserver.observe(heroSection);
+
+    heroSection.addEventListener('contentvisibilityautostatechange', (e) => {
+      heroVisible = !e.skipped;
+      if (heroVisible) startSparkles();
+      else stopSparkles();
+    });
+
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    reducedMotionQuery.addEventListener('change', (e) => {
+      if (e.matches) stopSparkles();
+      else startSparkles();
+    });
+
+    if (sparkleToggleBtn) {
+      sparkleToggleBtn.addEventListener('click', () => {
+        sparklesUserEnabled = !sparklesUserEnabled;
+        sparkleToggleBtn.textContent = sparklesUserEnabled ? 'Pause Sparkles' : 'Play Sparkles';
+        if (sparklesUserEnabled) startSparkles();
+        else stopSparkles();
+      });
+    }
+
+    startSparkles();
+  }
+
+  // --------------------------------------------------------------------------
+  // 6. Music Jukebox, Autoplay Attempt & Web Audio Equalizer
+  // --------------------------------------------------------------------------
+  const audio = document.getElementById('jukebox-audio');
+  const vinylDock = document.getElementById('vinyl-dock');
+  const heroStage = document.getElementById('hero-stage');
+  const deckVisual = document.getElementById('deck-visual');
+  const dockTitle = document.getElementById('dock-title');
+  const dockSub = document.getElementById('dock-sub');
+  const dockCover = document.getElementById('dock-cover');
+  const deckTitle = document.getElementById('deck-title');
+  const deckSub = document.getElementById('deck-sub');
+  const deckVinylImg = document.getElementById('deck-vinyl-img');
+  const dockPrompt = document.getElementById('dock-prompt');
+  const volumeSlider = document.getElementById('dock-volume');
+  const eqBars = Array.from(document.querySelectorAll('#eq-bars .eq-bar'));
+  const playToggleButtons = [
+    document.getElementById('dock-play-btn'),
+    document.getElementById('hero-play-btn'),
+    document.getElementById('header-sound-btn'),
+  ].filter(Boolean);
+
+  let currentTrackIndex = 0;
+  let userExplicitlyPaused = false;
+  let audioCtx = null;
+  let analyser = null;
+  let eqData = null;
+  let eqRaf = null;
+
+  function setupAnalyser() {
+    if (audioCtx || !audio) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      const srcNode = audioCtx.createMediaElementSource(audio);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 32;
+      srcNode.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      eqData = new Uint8Array(analyser.frequencyBinCount);
+    } catch {
+      analyser = null;
+    }
+  }
+
+  function animateEq() {
+    if (!audio || audio.paused) {
+      eqBars.forEach((b) => { b.style.height = '20%'; });
+      eqRaf = null;
+      return;
+    }
+    if (analyser && eqData) {
+      analyser.getByteFrequencyData(eqData);
+      eqBars.forEach((b, i) => {
+        const val = eqData[i % eqData.length] || 40;
+        const pct = Math.max(18, Math.min(100, (val / 255) * 100));
+        b.style.height = `${pct.toFixed(0)}%`;
+      });
+    } else {
+      const t = performance.now() * 0.006;
+      eqBars.forEach((b, i) => {
+        const pct = 28 + Math.abs(Math.sin(t + i * 0.85)) * 68;
+        b.style.height = `${pct.toFixed(0)}%`;
+      });
+    }
+    eqRaf = requestAnimationFrame(animateEq);
+  }
+
+  function syncPlayUI(isPlaying) {
+    vinylDock?.classList.toggle('is-playing', isPlaying);
+    heroStage?.classList.toggle('is-playing', isPlaying);
+    deckVisual?.classList.toggle('is-playing', isPlaying);
+
+    const dockBtn = document.getElementById('dock-play-btn');
+    if (dockBtn) {
+      dockBtn.innerHTML = isPlaying
+        ? '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+        : '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+      dockBtn.setAttribute('aria-label', isPlaying ? 'Pause music' : 'Play music');
+    }
+    const heroBtn = document.getElementById('hero-play-btn');
+    if (heroBtn) {
+      heroBtn.textContent = isPlaying ? 'Pause Music' : 'Drop the Needle · Play Music';
+    }
+    const headerBtn = document.getElementById('header-sound-btn');
+    if (headerBtn) {
+      headerBtn.textContent = isPlaying ? '♪ Music On' : '♪ Play Music';
+    }
+    if (dockPrompt) {
+      dockPrompt.textContent = isPlaying
+        ? '♪ Now playing Lily Bell’s dreamworld soundtrack'
+        : '✨ Tap anywhere or press Play for Lily Bell’s music';
+    }
+    if (isPlaying && !eqRaf && !prefersReducedMotion()) {
+      eqRaf = requestAnimationFrame(animateEq);
+    }
+  }
+
+  function loadTrack(index, shouldPlay = false) {
+    currentTrackIndex = (index + TRACKS.length) % TRACKS.length;
+    const t = TRACKS[currentTrackIndex];
+    if (!audio) return;
+
+    audio.src = t.src;
+    if (dockTitle) dockTitle.textContent = t.title;
+    if (dockSub) dockSub.textContent = t.subtitle;
+    if (dockCover) dockCover.src = t.cover;
+    if (deckTitle) deckTitle.textContent = t.title;
+    if (deckSub) deckSub.textContent = t.subtitle;
+    if (deckVinylImg) deckVinylImg.src = t.cover;
+
+    document.querySelectorAll('.track-row').forEach((row, idx) => {
+      row.setAttribute('aria-current', String(idx === currentTrackIndex));
+    });
+
+    if (shouldPlay) {
+      playAudio();
+    }
+  }
+
+  async function playAudio(fromUserGesture = true) {
+    if (!audio) return;
+    userExplicitlyPaused = false;
+    // Pause any playing local video so audio tracks don't clash
+    document.querySelectorAll('.cinema-video').forEach((v) => v.pause());
+
+    if (fromUserGesture) {
+      setupAnalyser();
+      if (audioCtx?.state === 'suspended') {
+        await audioCtx.resume().catch(() => {});
+      }
+    }
+    try {
+      await audio.play();
+      if (!audioCtx && fromUserGesture) setupAnalyser();
+      syncPlayUI(true);
+    } catch {
+      syncPlayUI(false);
+    }
+  }
+
+  function pauseAudio(byUser = true) {
+    if (!audio) return;
+    if (byUser) userExplicitlyPaused = true;
+    audio.pause();
+    syncPlayUI(false);
+  }
+
+  playToggleButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (audio.paused) playAudio();
+      else pauseAudio(true);
+    });
+  });
+
+  document.getElementById('dock-prev-btn')?.addEventListener('click', () => loadTrack(currentTrackIndex - 1, true));
+  document.getElementById('dock-next-btn')?.addEventListener('click', () => loadTrack(currentTrackIndex + 1, true));
+  document.getElementById('dock-minimize-btn')?.addEventListener('click', () => vinylDock?.classList.add('is-minimized'));
+  document.getElementById('dock-expand-btn')?.addEventListener('click', () => vinylDock?.classList.remove('is-minimized'));
+
+  document.querySelectorAll('.track-row').forEach((row, idx) => {
+    row.addEventListener('click', () => loadTrack(idx, true));
+  });
+
+  document.querySelectorAll('[data-play-track]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.playTrack) || 0;
+      loadTrack(idx, true);
+    });
+  });
+
+  if (volumeSlider && audio) {
+    audio.volume = Number(volumeSlider.value);
+    volumeSlider.addEventListener('input', () => {
+      audio.volume = Number(volumeSlider.value);
+    });
+  }
+
+  if (audio) {
+    audio.addEventListener('play', () => syncPlayUI(true));
+    audio.addEventListener('pause', () => syncPlayUI(false));
+    loadTrack(0, false);
+
+    // Attempt autoplay; if browser blocks unmuted autoplay, arm first-gesture unlock
+    playAudio(false).then(() => {
+      if (audio.paused && !userExplicitlyPaused) {
+        const unlockOnGesture = (e) => {
+          if (userExplicitlyPaused) return;
+          if (e.target.closest('.cinema-video') || e.target.closest('#dock-play-btn')) return;
+          playAudio(true);
+        };
+        window.addEventListener('pointerdown', unlockOnGesture, { once: true });
+      }
+    });
+  }
+
+  // Pause background jukebox when a user plays a Cinema video reel
+  document.querySelectorAll('.cinema-video').forEach((video) => {
+    video.addEventListener('play', () => {
+      if (audio && !audio.paused) pauseAudio(false);
+    });
+  });
+
+  // --------------------------------------------------------------------------
+  // 7. Filterable Lookbook + Lightbox Gallery (<dialog closedby="any">)
+  // --------------------------------------------------------------------------
+  const lookbookGrid = document.getElementById('lookbook-grid');
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const lightboxDialog = document.getElementById('lightbox-dialog');
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxDesc = document.getElementById('lightbox-desc');
+  const lightboxCat = document.getElementById('lightbox-cat');
+
+  wireDialogEnhancements(lightboxDialog);
+
+  let activeFilter = 'all';
+  let currentArtIndex = 0;
+
+  function visibleArtworks() {
+    return activeFilter === 'all'
+      ? ARTWORKS
+      : ARTWORKS.filter((a) => a.cat === activeFilter);
+  }
+
+  function renderLightbox(slug) {
+    const idx = ARTWORKS.findIndex((a) => a.slug === slug);
+    if (idx === -1) return;
+    currentArtIndex = idx;
+    const item = ARTWORKS[idx];
+    if (lightboxTitle) lightboxTitle.textContent = item.title;
+    if (lightboxCat) lightboxCat.textContent = item.label;
+    if (lightboxDesc) lightboxDesc.textContent = item.desc;
+    if (lightboxImg) {
+      lightboxImg.src = `assets/images/${item.slug}.webp`;
+      lightboxImg.alt = item.desc;
+    }
+  }
+
+  function openLightbox(slug) {
+    renderLightbox(slug);
+    if (lightboxDialog && !lightboxDialog.open) {
+      lightboxDialog.showModal();
+    }
+  }
+
+  function stepLightbox(delta) {
+    const list = visibleArtworks();
+    const curItem = ARTWORKS[currentArtIndex];
+    const pos = Math.max(0, list.findIndex((a) => a.slug === curItem?.slug));
+    const nextItem = list[(pos + delta + list.length) % list.length];
+    if (nextItem) renderLightbox(nextItem.slug);
+  }
+
+  document.getElementById('lightbox-prev')?.addEventListener('click', () => stepLightbox(-1));
+  document.getElementById('lightbox-next')?.addEventListener('click', () => stepLightbox(1));
+  document.getElementById('lightbox-close')?.addEventListener('click', () => closeTopLayer(lightboxDialog));
+
+  lightboxDialog?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepLightbox(-1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepLightbox(1);
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-open-art]');
+    if (trigger) {
+      openLightbox(trigger.dataset.openArt);
+    }
+  });
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.filter;
+      const updateCards = () => {
+        filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        lookbookGrid?.querySelectorAll('.art-card').forEach((card) => {
+          const match = activeFilter === 'all' || card.dataset.cat === activeFilter;
+          card.hidden = !match;
+        });
+      };
+
+      runViewTransition(updateCards);
+    });
+  });
+
+  // Carousel scroll buttons
+  const carouselScroller = document.getElementById('vision-carousel');
+  document.getElementById('carousel-prev')?.addEventListener('click', () => {
+    carouselScroller?.scrollBy({ left: -320, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  });
+  document.getElementById('carousel-next')?.addEventListener('click', () => {
+    carouselScroller?.scrollBy({ left: 320, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  });
+
+  // --------------------------------------------------------------------------
+  // 8. Official Music Video Modal (<dialog closedby="any">)
+  // --------------------------------------------------------------------------
+  const videoDialog = document.getElementById('video-dialog');
+  const videoDialogTitle = document.getElementById('video-dialog-title');
+  const ytContainer = document.getElementById('yt-embed-container');
+  const ytExternalLink = document.getElementById('yt-external-link');
+
+  wireDialogEnhancements(videoDialog);
+
+  function openOfficialVideo(key) {
+    const item = YOUTUBE_SINGLES[key];
+    if (!item || !videoDialog || !ytContainer) return;
+    pauseAudio(false);
+    document.querySelectorAll('.cinema-video').forEach((v) => v.pause());
+
+    if (videoDialogTitle) videoDialogTitle.textContent = item.title;
+    if (ytExternalLink) ytExternalLink.href = item.watchUrl;
+
+    ytContainer.innerHTML = '';
+    const iframe = document.createElement('iframe');
+    iframe.className = 'yt-embed-frame';
+    iframe.src = `https://www.youtube-nocookie.com/embed/${item.embedId}?autoplay=1&rel=0`;
+    iframe.title = item.title;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    ytContainer.appendChild(iframe);
+
+    videoDialog.showModal();
+  }
+
+  videoDialog?.addEventListener('close', () => {
+    if (ytContainer) ytContainer.innerHTML = '';
+  });
+
+  document.getElementById('video-dialog-close')?.addEventListener('click', () => closeTopLayer(videoDialog));
+
+  document.querySelectorAll('[data-open-yt]').forEach((btn) => {
+    btn.addEventListener('click', () => openOfficialVideo(btn.dataset.openYt));
+  });
+
+  // --------------------------------------------------------------------------
+  // 9. Mobile Navigation Drawer Dialog
+  // --------------------------------------------------------------------------
+  const mobileNavDialog = document.getElementById('mobile-nav-dialog');
+  wireDialogEnhancements(mobileNavDialog);
+
+  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+    mobileNavDialog?.showModal();
+  });
+  document.getElementById('mobile-nav-close')?.addEventListener('click', () => {
+    closeTopLayer(mobileNavDialog);
+  });
+  mobileNavDialog?.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => closeTopLayer(mobileNavDialog));
+  });
+
+  // --------------------------------------------------------------------------
+  // 10. Interactive Fan Era Postcard Studio (Client-Side PNG Export)
+  // --------------------------------------------------------------------------
+  const studioCanvas = document.getElementById('postcard-preview');
+  const studioArtSelect = document.getElementById('studio-artwork');
+  const studioQuoteInput = document.getElementById('studio-quote');
+  const studioDownloadBtn = document.getElementById('studio-download');
+
+  if (studioCanvas && studioArtSelect && studioQuoteInput) {
+    const sctx = studioCanvas.getContext('2d');
+    const imgCache = new Map();
+
+    function drawPostcard() {
+      const slug = studioArtSelect.value || 'living-in-a-dream-cover';
+      const quote = (studioQuoteInput.value || 'Living in a Dream ✨').slice(0, 44);
+      const art = ARTWORKS.find((a) => a.slug === slug) || ARTWORKS[0];
+      const src = `assets/images/${slug}.webp`;
+
+      const renderWithImg = (img) => {
+        const w = studioCanvas.width;
+        const h = studioCanvas.height;
+        const grad = sctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#ffd6ea');
+        grad.addColorStop(0.5, '#f3d9ff');
+        grad.addColorStop(1, '#ffe9b8');
+        sctx.fillStyle = grad;
+        sctx.fillRect(0, 0, w, h);
+
+        // Inner card frame with soft ambient background + crisp uncropped artwork
+        const pad = 28;
+        const boxW = w - pad * 2;
+        const boxH = h - 122;
+        sctx.save();
+        sctx.beginPath();
+        sctx.roundRect(pad, pad, boxW, boxH, 24);
+        sctx.clip();
+
+        const bgScale = Math.max(boxW / img.width, boxH / img.height);
+        sctx.save();
+        sctx.filter = 'blur(18px) brightness(0.92)';
+        sctx.drawImage(img, pad + (boxW - img.width * bgScale) / 2, pad + (boxH - img.height * bgScale) / 2, img.width * bgScale, img.height * bgScale);
+        sctx.restore();
+
+        const fitScale = Math.min(boxW / img.width, boxH / img.height);
+        const fw = img.width * fitScale;
+        const fh = img.height * fitScale;
+        sctx.drawImage(img, pad + (boxW - fw) / 2, pad + (boxH - fh) / 2, fw, fh);
+        sctx.restore();
+
+        // Signature caption bar
+        sctx.fillStyle = '#2b0f25';
+        sctx.font = 'italic 700 30px Georgia, serif';
+        sctx.textAlign = 'left';
+        sctx.fillText(quote, pad + 6, h - 56);
+
+        sctx.fillStyle = '#c41868';
+        sctx.font = '700 17px system-ui, sans-serif';
+        sctx.fillText(`LILY BELL · ${art.title.toUpperCase()}`, pad + 6, h - 26);
+
+        sctx.textAlign = 'right';
+        sctx.fillStyle = '#653358';
+        sctx.font = '700 16px system-ui, sans-serif';
+        sctx.fillText('lilybellmelody.com', w - pad - 4, h - 26);
+      };
+
+      if (imgCache.has(src)) {
+        renderWithImg(imgCache.get(src));
+      } else {
+        const img = new Image();
+        img.onload = () => {
+          imgCache.set(src, img);
+          renderWithImg(img);
+        };
+        img.src = src;
+      }
+    }
+
+    studioArtSelect.addEventListener('change', drawPostcard);
+    studioQuoteInput.addEventListener('input', drawPostcard);
+    studioDownloadBtn?.addEventListener('click', () => {
+      try {
+        const url = studioCanvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = `lily-bell-${studioArtSelect.value}.png`;
+        link.href = url;
+        link.click();
+      } catch {
+        // fallback ignored
+      }
+    });
+
+    drawPostcard();
+  }
+})();

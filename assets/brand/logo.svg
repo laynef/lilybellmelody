@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" fill="none">
+  <defs>
+    <linearGradient id="brand-g" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff4ea3"/>
+      <stop offset="55%" stop-color="#b97cff"/>
+      <stop offset="100%" stop-color="#f6c756"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="24" r="21" fill="url(#brand-g)"/>
+  <g transform="translate(24 24)">
+    <ellipse rx="2.9" ry="8.2" transform="rotate(0) translate(0 -8.2)" fill="#fff"/>
+    <ellipse rx="2.9" ry="8.2" transform="rotate(45) translate(0 -8.2)" fill="#fff"/>
+    <ellipse rx="2.9" ry="8.2" transform="rotate(90) translate(0 -8.2)" fill="#fff"/>
+    <ellipse rx="2.9" ry="8.2" transform="rotate(135) translate(0 -8.2)" fill="#fff"/>
+    <ellipse rx="2.9" ry="8.2" transform="rotate(180) translate(0 -8.2)" fill="#fff"/>
+    <ellipse rx="2.9" ry="8.2" transform="rotate(225) translate(0 -8.2)" fill="#fff"/>
+    <ellipse rx="2.9" ry="8.2" transform="rotate(270) translate(0 -8.2)" fill="#fff"/>
+    <ellipse rx="2.9" ry="8.2" transform="rotate(315) translate(0 -8.2)" fill="#fff"/>
+    <circle r="5" fill="#ffd86b"/>
+    <path d="M-1.5 2V-2.2L2.8-3V1.2" stroke="#9d174d" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="58" y="23" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="20" fill="#2d0f26">Lily Bell</text>
+  <text x="59" y="38" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="10.5" letter-spacing="3.2" fill="#9d174d">MELODY</text>
+</svg>
