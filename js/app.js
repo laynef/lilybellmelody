@@ -23,8 +23,8 @@
     { slug: 'vision-dancing-rainbow-pop', title: 'Vision Dancing — Prism Pop Art', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Bold rainbow-shaded pop-art edition of Vision Dancing with glowing pastel music staves.' },
     { slug: 'vision-dancing-halftone', title: 'Vision Dancing — Halftone Smile', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Ben-Day halftone comic edition of Lily Bell beaming amidst pink, cyan, and gold starburst panels.' },
     { slug: 'vision-dancing-electric-aura', title: 'Vision Dancing — Electric Aura', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Centered comic portrait of Lily Bell glowing with neon musical staves and daisy blossoms.' },
-    { slug: 'enchanted-castle-waltz', title: 'Enchanted Castle Waltz', cat: 'fairytale', label: 'Fairytale', desc: 'Fairytale illustration of Lily Bell in an iridescent pastel gown dancing in a sunlit flower meadow before a storybook castle.' },
-    { slug: 'sunset-shore-duet', title: 'Sunset Shore Duet', cat: 'fairytale', label: 'Fairytale', desc: 'Romantic illustrated scene of a couple dancing hand-in-hand along pastel ocean waves at golden sunset.' },
+    { slug: 'enchanted-castle-waltz', title: 'Enchanted Castle Waltz', cat: 'fairytale', label: 'Fantasy & Dusk', desc: 'Fantasy illustration of Lily Bell in an iridescent pastel gown dancing in a sunlit flower meadow before a castle.' },
+    { slug: 'sunset-shore-duet', title: 'Sunset Shore Duet', cat: 'fairytale', label: 'Fantasy & Dusk', desc: 'Romantic illustrated scene of a couple dancing hand-in-hand along pastel ocean waves at golden sunset.' },
     { slug: 'fairy-dust-convertible', title: 'Fairy Dust Cruise', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'A winged fairy driving a vintage silver convertible along a sunlit Beverly Hills palm boulevard trailing golden stardust.' },
     { slug: 'beverly-hills-rolls', title: 'Beverly Hills White Dawn', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Lily Bell cruising in a white Rolls-Royce convertible down a palm-lined Beverly Hills street.' },
     { slug: 'rodeo-drive-glow', title: 'Rodeo Drive Stroll', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Lily Bell walking along sunny Rodeo Drive past luxury boutiques in Beverly Hills.' },
@@ -301,9 +301,9 @@
   const eraButtons = document.querySelectorAll('[data-set-era]');
   const themeColorMeta = document.getElementById('theme-color-meta');
   const ERA_THEME_COLORS = {
-    dream: '#c41868',
-    vision: '#7e22ce',
-    velvet: '#14091e'
+    dream: '#825600',
+    vision: '#b5841c',
+    velvet: '#0b0d13'
   };
 
   function runViewTransition(updateFn) {
@@ -353,83 +353,135 @@
   }
 
   // --------------------------------------------------------------------------
-  // 5. Sparkle & Fairy-Dust Particle Canvas (Pauseable + Offscreen Smart)
+  // 5. Celestial Moons, Stars & Gold/Silver Glitter Dust Canvas
   // --------------------------------------------------------------------------
   const canvas = document.getElementById('sparkle-canvas');
-  const heroSection = document.getElementById('hero');
   const sparkleToggleBtn = document.getElementById('toggle-sparkles');
   let sparklesUserEnabled = true;
 
-  if (canvas && heroSection) {
+  if (canvas) {
     const ctx = canvas.getContext('2d');
     const particles = [];
     let rafId = null;
-    let heroVisible = true;
-    const palette = ['#ff69b4', '#ffd86b', '#c084fc', '#ffffff', '#7dd3fc'];
+    let pageVisible = !document.hidden;
+    const goldPalette = ['#ffe89e', '#f3c85c', '#d9a42e', '#b8860b'];
+    const silverPalette = ['#ffffff', '#eef2f8', '#cbd5e1', '#94a3b8'];
 
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = heroSection.clientWidth * dpr;
-      canvas.height = heroSection.clientHeight * dpr;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     function spawnParticle(x, y, burst = false) {
-      if (particles.length > 85) particles.shift();
+      if (particles.length > 125) particles.shift();
+      const roll = Math.random();
+      const kind = burst
+        ? (roll < 0.72 ? 'dust' : 'star')
+        : (roll < 0.14 ? 'moon' : roll < 0.42 ? 'star' : 'dust');
+      const useGold = Math.random() < 0.56;
+      const palette = useGold ? goldPalette : silverPalette;
+
       particles.push({
-        x: x ?? Math.random() * heroSection.clientWidth,
-        y: y ?? Math.random() * heroSection.clientHeight,
-        vx: (Math.random() - 0.5) * (burst ? 1.8 : 0.45),
-        vy: burst ? -Math.random() * 1.8 - 0.4 : -Math.random() * 0.55 - 0.15,
-        size: Math.random() * 3.2 + 1.5,
-        alpha: 0.9,
-        decay: burst ? 0.018 : 0.004,
+        kind,
+        x: x ?? Math.random() * window.innerWidth,
+        y: y ?? (burst ? window.innerHeight * 0.5 : window.innerHeight + Math.random() * 40),
+        vx: (Math.random() - 0.5) * (burst ? 1.8 : 0.36),
+        vy: burst ? -Math.random() * 1.6 - 0.4 : -(Math.random() * 0.45 + 0.14),
+        size: kind === 'moon'
+          ? Math.random() * 5.5 + 5.5
+          : kind === 'star'
+            ? Math.random() * 3.2 + 2.2
+            : Math.random() * 2.1 + 0.9,
+        angle: (Math.random() - 0.5) * 0.8,
+        spin: (Math.random() - 0.5) * 0.008,
+        alpha: burst ? 0.92 : Math.random() * 0.45 + 0.45,
+        phase: Math.random() * Math.PI * 2,
+        decay: burst ? 0.015 : 0.0014,
         color: palette[Math.floor(Math.random() * palette.length)],
       });
     }
 
-    function drawStar(p) {
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, p.alpha);
-      ctx.fillStyle = p.color;
-      ctx.translate(p.x, p.y);
+    function drawCrescentMoon(p) {
+      const r = p.size;
       ctx.beginPath();
-      for (let i = 0; i < 4; i++) {
+      ctx.arc(0, 0, r, -Math.PI * 0.35, Math.PI * 0.85, false);
+      ctx.quadraticCurveTo(-r * 0.18, r * 0.12, Math.cos(-Math.PI * 0.35) * r, Math.sin(-Math.PI * 0.35) * r);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawCelestialStar(p) {
+      const arms = 4;
+      const outer = p.size * 2.15;
+      ctx.beginPath();
+      for (let i = 0; i < arms; i++) {
         ctx.rotate(Math.PI / 2);
-        ctx.lineTo(0, p.size * 2.1);
-        ctx.quadraticCurveTo(0, 0, p.size * 2.1, 0);
+        ctx.lineTo(0, outer);
+        ctx.quadraticCurveTo(0, 0, outer, 0);
       }
       ctx.closePath();
       ctx.fill();
-      ctx.restore();
     }
 
-    function tickParticles() {
-      if (!heroVisible || !sparklesUserEnabled || prefersReducedMotion()) {
+    function drawGlitterDust(p, now) {
+      const twinkle = 0.45 + 0.55 * Math.abs(Math.sin(now * 0.004 + p.phase));
+      ctx.globalAlpha = Math.max(0, p.alpha * twinkle);
+      ctx.beginPath();
+      ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function seedInitialParticles() {
+      for (let i = 0; i < 65; i++) {
+        spawnParticle(Math.random() * window.innerWidth, Math.random() * window.innerHeight, false);
+      }
+    }
+
+    function tickParticles(now) {
+      if (!pageVisible || !sparklesUserEnabled || prefersReducedMotion()) {
         rafId = null;
         return;
       }
-      ctx.clearRect(0, 0, heroSection.clientWidth, heroSection.clientHeight);
-      if (particles.length < 34 && Math.random() < 0.35) {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      if (particles.length < 78 && Math.random() < 0.48) {
         spawnParticle();
       }
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
+        p.angle += p.spin;
         p.alpha -= p.decay;
-        if (p.alpha <= 0 || p.y < -12) {
+
+        if (p.alpha <= 0 || p.y < -28 || p.x < -28 || p.x > w + 28) {
           particles.splice(i, 1);
-        } else {
-          drawStar(p);
+          continue;
         }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = p.kind === 'dust' ? 4 : 8;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        if (p.kind === 'moon') drawCrescentMoon(p);
+        else if (p.kind === 'star') drawCelestialStar(p);
+        else drawGlitterDust(p, now);
+        ctx.restore();
       }
       rafId = requestAnimationFrame(tickParticles);
     }
 
     function startSparkles() {
-      if (rafId || !heroVisible || !sparklesUserEnabled || prefersReducedMotion()) return;
+      if (rafId || !pageVisible || !sparklesUserEnabled || prefersReducedMotion()) return;
       resizeCanvas();
+      if (particles.length === 0) seedInitialParticles();
       rafId = requestAnimationFrame(tickParticles);
     }
 
@@ -438,25 +490,17 @@
         cancelAnimationFrame(rafId);
         rafId = null;
       }
-      ctx.clearRect(0, 0, heroSection.clientWidth, heroSection.clientHeight);
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
     }
 
-    heroSection.addEventListener('pointermove', (e) => {
+    window.addEventListener('pointermove', (e) => {
       if (!sparklesUserEnabled || prefersReducedMotion() || Math.random() > 0.35) return;
-      const rect = heroSection.getBoundingClientRect();
-      spawnParticle(e.clientX - rect.left, e.clientY - rect.top, true);
+      spawnParticle(e.clientX, e.clientY, true);
     }, { passive: true });
 
-    const heroObserver = new IntersectionObserver((entries) => {
-      heroVisible = entries[0]?.isIntersecting ?? true;
-      if (heroVisible) startSparkles();
-      else stopSparkles();
-    }, { threshold: 0.05 });
-    heroObserver.observe(heroSection);
-
-    heroSection.addEventListener('contentvisibilityautostatechange', (e) => {
-      heroVisible = !e.skipped;
-      if (heroVisible) startSparkles();
+    document.addEventListener('visibilitychange', () => {
+      pageVisible = !document.hidden;
+      if (pageVisible) startSparkles();
       else stopSparkles();
     });
 
@@ -469,7 +513,7 @@
     if (sparkleToggleBtn) {
       sparkleToggleBtn.addEventListener('click', () => {
         sparklesUserEnabled = !sparklesUserEnabled;
-        sparkleToggleBtn.textContent = sparklesUserEnabled ? 'Pause Sparkles' : 'Play Sparkles';
+        sparkleToggleBtn.textContent = sparklesUserEnabled ? 'Pause Stars & Dust' : 'Play Stars & Dust';
         if (sparklesUserEnabled) startSparkles();
         else stopSparkles();
       });
@@ -569,8 +613,8 @@
     }
     if (dockPrompt) {
       dockPrompt.textContent = isPlaying
-        ? '♪ Now playing Lily Bell’s dreamworld soundtrack'
-        : '✨ Tap anywhere or press Play for Lily Bell’s music';
+        ? '♪ Now playing Lily Bell’s silver & gold soundtrack'
+        : '✦ Tap anywhere or press Play for Lily Bell’s music';
     }
     if (isPlaying && !eqRaf && !prefersReducedMotion()) {
       eqRaf = requestAnimationFrame(animateEq);
@@ -896,7 +940,7 @@
 
     function drawPostcard() {
       const slug = studioArtSelect.value || 'living-in-a-dream-cover';
-      const quote = (studioQuoteInput.value || 'Living in a Dream ✨').slice(0, 44);
+      const quote = (studioQuoteInput.value || 'Living in a Dream · Abundance ✦').slice(0, 44);
       const art = ARTWORKS.find((a) => a.slug === slug) || ARTWORKS[0];
       const src = `assets/images/${slug}.webp`;
 
@@ -904,11 +948,15 @@
         const w = studioCanvas.width;
         const h = studioCanvas.height;
         const grad = sctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, '#ffd6ea');
-        grad.addColorStop(0.5, '#f3d9ff');
-        grad.addColorStop(1, '#ffe9b8');
+        grad.addColorStop(0, '#eef2f7');
+        grad.addColorStop(0.5, '#d5dce7');
+        grad.addColorStop(1, '#ede3c6');
         sctx.fillStyle = grad;
         sctx.fillRect(0, 0, w, h);
+
+        sctx.strokeStyle = '#c58d19';
+        sctx.lineWidth = 4;
+        sctx.strokeRect(10, 10, w - 20, h - 20);
 
         // Inner card frame with soft ambient background + crisp uncropped artwork
         const pad = 28;
@@ -931,18 +979,25 @@
         sctx.drawImage(img, pad + (boxW - fw) / 2, pad + (boxH - fh) / 2, fw, fh);
         sctx.restore();
 
+        // Gold hairline border around artwork
+        sctx.strokeStyle = '#d49b1a';
+        sctx.lineWidth = 2.5;
+        sctx.beginPath();
+        sctx.roundRect(pad, pad, boxW, boxH, 24);
+        sctx.stroke();
+
         // Signature caption bar
-        sctx.fillStyle = '#2b0f25';
+        sctx.fillStyle = '#111319';
         sctx.font = 'italic 700 30px Georgia, serif';
         sctx.textAlign = 'left';
         sctx.fillText(quote, pad + 6, h - 56);
 
-        sctx.fillStyle = '#c41868';
+        sctx.fillStyle = '#7a5200';
         sctx.font = '700 17px system-ui, sans-serif';
         sctx.fillText(`LILY BELL · ${art.title.toUpperCase()}`, pad + 6, h - 26);
 
         sctx.textAlign = 'right';
-        sctx.fillStyle = '#653358';
+        sctx.fillStyle = '#39404f';
         sctx.font = '700 16px system-ui, sans-serif';
         sctx.fillText('lilybellmelody.com', w - pad - 4, h - 26);
       };

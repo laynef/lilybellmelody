@@ -1,63 +1,69 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <style>
-      .halo-rim { stroke: #ffe6a8; stroke-opacity: 0.9; }
-      @media (prefers-color-scheme: dark) {
-        .halo-rim { stroke: #ffd86b; stroke-opacity: 1; }
-      }
-    </style>
-    <linearGradient id="lb-grad" x1="4" y1="6" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ff4ea3"/>
-      <stop offset="52%" stop-color="#a855f7"/>
-      <stop offset="100%" stop-color="#f5b841"/>
+    <radialGradient id="obsidianBg" cx="38%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#2c2416"/>
+      <stop offset="55%" stop-color="#141118"/>
+      <stop offset="100%" stop-color="#0a0b10"/>
+    </radialGradient>
+    <linearGradient id="goldBevel" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff3b0"/>
+      <stop offset="28%" stop-color="#f2c95d"/>
+      <stop offset="56%" stop-color="#b88116"/>
+      <stop offset="82%" stop-color="#fce085"/>
+      <stop offset="100%" stop-color="#8a5a08"/>
     </linearGradient>
-    <radialGradient id="lb-pearl" cx="35%" cy="28%" r="65%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
-      <stop offset="55%" stop-color="#ffc2e2" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="#581c87" stop-opacity="0.22"/>
-    </radialGradient>
-    <radialGradient id="lb-gold" cx="40%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#fff4b8"/>
-      <stop offset="55%" stop-color="#ffd15c"/>
-      <stop offset="100%" stop-color="#e58d1a"/>
-    </radialGradient>
-    <linearGradient id="lb-petal" x1="0" y1="-12" x2="0" y2="12" gradientUnits="userSpaceOnUse">
+    <linearGradient id="goldWarm" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff8d4"/>
+      <stop offset="45%" stop-color="#e7b643"/>
+      <stop offset="100%" stop-color="#a26f0d"/>
+    </linearGradient>
+    <linearGradient id="diamondTop" x1="20" y1="17" x2="44" y2="33" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#ffe8f4"/>
+      <stop offset="55%" stop-color="#e7f2ff"/>
+      <stop offset="100%" stop-color="#b8cce0"/>
+    </linearGradient>
+    <linearGradient id="diamondMid" x1="16" y1="26" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fbff"/>
+      <stop offset="50%" stop-color="#cbd8e8"/>
+      <stop offset="100%" stop-color="#8da2bd"/>
     </linearGradient>
   </defs>
 
-  <!-- Jewel vinyl-pearl outer medallion -->
-  <circle cx="32" cy="32" r="30" fill="url(#lb-grad)"/>
-  <circle cx="32" cy="32" r="30" fill="url(#lb-pearl)"/>
-  <circle class="halo-rim" cx="32" cy="32" r="29" stroke-width="1.6"/>
+  <!-- Outer Onyx + Double Beveled 24k Gold Crest -->
+  <circle cx="32" cy="32" r="30.5" fill="url(#obsidianBg)"/>
+  <circle cx="32" cy="32" r="29.5" stroke="url(#goldBevel)" stroke-width="2.6"/>
+  <circle cx="32" cy="32" r="25.2" stroke="url(#goldBevel)" stroke-opacity="0.7" stroke-width="1"/>
 
-  <!-- Subtle vinyl record grooves -->
-  <circle cx="32" cy="32" r="25.8" stroke="#ffffff" stroke-opacity="0.22" stroke-width="0.9"/>
-  <circle cx="32" cy="32" r="22.8" stroke="#ffffff" stroke-opacity="0.16" stroke-width="0.75"/>
+  <!-- Geometric Gold Octagram Prongs Behind Diamond -->
+  <rect x="13" y="13" width="38" height="38" rx="4" transform="rotate(45 32 32)" stroke="url(#goldWarm)" stroke-width="1.35" stroke-opacity="0.88"/>
+  <rect x="15.5" y="15.5" width="33" height="33" rx="3" stroke="url(#goldBevel)" stroke-width="1" stroke-opacity="0.55"/>
 
-  <!-- 8-petal Pop Daisy motif -->
-  <g transform="translate(32 32)">
-    <ellipse rx="4.6" ry="12.2" transform="rotate(0) translate(0 -11.5)" fill="url(#lb-petal)"/>
-    <ellipse rx="4.6" ry="12.2" transform="rotate(45) translate(0 -11.5)" fill="url(#lb-petal)"/>
-    <ellipse rx="4.6" ry="12.2" transform="rotate(90) translate(0 -11.5)" fill="url(#lb-petal)"/>
-    <ellipse rx="4.6" ry="12.2" transform="rotate(135) translate(0 -11.5)" fill="url(#lb-petal)"/>
-    <ellipse rx="4.6" ry="12.2" transform="rotate(180) translate(0 -11.5)" fill="url(#lb-petal)"/>
-    <ellipse rx="4.6" ry="12.2" transform="rotate(225) translate(0 -11.5)" fill="url(#lb-petal)"/>
-    <ellipse rx="4.6" ry="12.2" transform="rotate(270) translate(0 -11.5)" fill="url(#lb-petal)"/>
-    <ellipse rx="4.6" ry="12.2" transform="rotate(315) translate(0 -11.5)" fill="url(#lb-petal)"/>
+  <!-- Brilliant-Cut White Diamond Set in Gold Bezels -->
+  <!-- Crown -->
+  <polygon points="22,19 42,19 49,28 15,28" fill="url(#diamondTop)" stroke="url(#goldBevel)" stroke-width="1.35" stroke-linejoin="round"/>
+  <!-- Pavilion -->
+  <polygon points="15,28 49,28 32,50" fill="url(#diamondMid)" stroke="url(#goldBevel)" stroke-width="1.35" stroke-linejoin="round"/>
+  <!-- Internal Facets -->
+  <polygon points="25,19 39,19 41,28 23,28" fill="#ffffff" fill-opacity="0.88"/>
+  <polygon points="22,19 25,19 23,28 15,28" fill="#d9e8f7" fill-opacity="0.78"/>
+  <polygon points="39,19 42,19 49,28 41,28" fill="#eef6ff" fill-opacity="0.92"/>
+  <polygon points="23,28 41,28 32,50" fill="#ffffff" fill-opacity="0.72"/>
+  <polygon points="15,28 23,28 32,50" fill="#9eb4ce" fill-opacity="0.72"/>
+  <polygon points="41,28 49,28 32,50" fill="#b7cae0" fill-opacity="0.8"/>
+  <line x1="25" y1="19" x2="23" y2="28" stroke="#99b0c9" stroke-width="0.75" stroke-opacity="0.85"/>
+  <line x1="39" y1="19" x2="41" y2="28" stroke="#99b0c9" stroke-width="0.75" stroke-opacity="0.85"/>
+  <line x1="15" y1="28" x2="49" y2="28" stroke="url(#goldBevel)" stroke-width="1.15"/>
+  <line x1="23" y1="28" x2="32" y2="50" stroke="#859bb5" stroke-width="0.8"/>
+  <line x1="41" y1="28" x2="32" y2="50" stroke="#a6bad2" stroke-width="0.8"/>
 
-    <!-- Sunlit golden heart -->
-    <circle r="9.4" fill="url(#lb-gold)" stroke="#ff8cc8" stroke-width="0.8" stroke-opacity="0.45"/>
+  <!-- 4 Cardinal Gold Diamond Prongs -->
+  <polygon points="32,7 34,11 32,15 30,11" fill="url(#goldBevel)"/>
+  <polygon points="32,51.5 34,54.5 32,57.5 30,54.5" fill="url(#goldBevel)"/>
+  <polygon points="7.5,32 10.5,30 13.5,32 10.5,34" fill="#ffffff" fill-opacity="0.95"/>
+  <polygon points="50.5,32 53.5,30 56.5,32 53.5,34" fill="#ffffff" fill-opacity="0.95"/>
 
-    <!-- Bold beamed eighth note for Lily Bell Melody -->
-    <path d="M-2.4 3.5V-3.6L4.3-5.1V2.0" stroke="#880e4f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M-2.4 -1.9L4.3 -3.4" stroke="#880e4f" stroke-width="1.9" stroke-linecap="round"/>
-    <circle cx="-3.9" cy="3.6" r="2.15" fill="#880e4f"/>
-    <circle cx="2.8" cy="2.1" r="2.15" fill="#880e4f"/>
-  </g>
-
-  <!-- Fairy stardust 4-point sparkles -->
-  <path d="M51 9L52.3 12.7L56 14L52.3 15.3L51 19L49.7 15.3L46 14L49.7 12.7Z" fill="#fff7d6"/>
-  <path d="M13 47L14 49.5L16.5 50.5L14 51.5L13 54L12 51.5L9.5 50.5L12 49.5Z" fill="#fff7d6" opacity="0.95"/>
+  <!-- Celestial Micro Spark Glints -->
+  <path d="M48 13 L49 16 L52 17 L49 18 L48 21 L47 18 L44 17 L47 16 Z" fill="#fff7cc"/>
+  <circle cx="15" cy="17" r="1.2" fill="#fce48b"/>
+  <circle cx="48" cy="47" r="1.1" fill="#ffffff"/>
 </svg>

@@ -1,41 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="lb-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ff4ea3"/>
-      <stop offset="52%" stop-color="#9d4edd"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
-    </linearGradient>
-    <radialGradient id="lb-shine" cx="30%" cy="24%" r="72%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#3b0764" stop-opacity="0.22"/>
+    <radialGradient id="maskBg" cx="38%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#2b2316"/>
+      <stop offset="55%" stop-color="#14131a"/>
+      <stop offset="100%" stop-color="#090a0f"/>
     </radialGradient>
-    <radialGradient id="lb-gold2" cx="40%" cy="35%" r="65%">
+    <linearGradient id="goldBevelM" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#fff4b8"/>
-      <stop offset="58%" stop-color="#ffd15c"/>
-      <stop offset="100%" stop-color="#e58d1a"/>
-    </radialGradient>
+      <stop offset="35%" stop-color="#f0c451"/>
+      <stop offset="70%" stop-color="#b88116"/>
+      <stop offset="100%" stop-color="#ffe58f"/>
+    </linearGradient>
+    <linearGradient id="diamTopM" x1="22" y1="19" x2="42" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cfe0f2"/>
+    </linearGradient>
+    <linearGradient id="diamBotM" x1="18" y1="29" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f2f7ff"/>
+      <stop offset="100%" stop-color="#8da2bd"/>
+    </linearGradient>
   </defs>
-  <rect width="64" height="64" fill="url(#lb-bg)"/>
-  <rect width="64" height="64" fill="url(#lb-shine)"/>
-  <circle cx="32" cy="32" r="24" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9"/>
-  <circle cx="32" cy="32" r="20.5" stroke="#ffffff" stroke-opacity="0.14" stroke-width="0.8"/>
 
-  <!-- Scaled inside safe zone (~70%) for Apple touch & Android maskable icons -->
-  <g transform="translate(32 32) scale(0.78)">
-    <ellipse rx="4.7" ry="12.4" transform="rotate(0) translate(0 -11.5)" fill="#ffffff"/>
-    <ellipse rx="4.7" ry="12.4" transform="rotate(45) translate(0 -11.5)" fill="#ffeef7"/>
-    <ellipse rx="4.7" ry="12.4" transform="rotate(90) translate(0 -11.5)" fill="#ffffff"/>
-    <ellipse rx="4.7" ry="12.4" transform="rotate(135) translate(0 -11.5)" fill="#ffeef7"/>
-    <ellipse rx="4.7" ry="12.4" transform="rotate(180) translate(0 -11.5)" fill="#ffffff"/>
-    <ellipse rx="4.7" ry="12.4" transform="rotate(225) translate(0 -11.5)" fill="#ffeef7"/>
-    <ellipse rx="4.7" ry="12.4" transform="rotate(270) translate(0 -11.5)" fill="#ffffff"/>
-    <ellipse rx="4.7" ry="12.4" transform="rotate(315) translate(0 -11.5)" fill="#ffeef7"/>
-    <circle r="9.6" fill="url(#lb-gold2)"/>
-    <path d="M-2.4 3.5V-3.6L4.3-5.1V2.0" stroke="#880e4f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M-2.4 -1.9L4.3 -3.4" stroke="#880e4f" stroke-width="1.9" stroke-linecap="round"/>
-    <circle cx="-3.9" cy="3.6" r="2.2" fill="#880e4f"/>
-    <circle cx="2.8" cy="2.1" r="2.2" fill="#880e4f"/>
-  </g>
-  <path d="M51 11L52.2 14.3L55.5 15.5L52.2 16.7L51 20L49.8 16.7L46.5 15.5L49.8 14.3Z" fill="#fff7d6"/>
-  <path d="M13 46L14 48.5L16.5 49.5L14 50.5L13 53L12 50.5L9.5 49.5L12 48.5Z" fill="#fff7d6"/>
+  <rect width="64" height="64" fill="url(#maskBg)"/>
+  <circle cx="32" cy="32" r="22.5" stroke="url(#goldBevelM)" stroke-width="2.2"/>
+  <rect x="17.5" y="17.5" width="29" height="29" rx="3" transform="rotate(45 32 32)" stroke="url(#goldBevelM)" stroke-width="1.2" stroke-opacity="0.85"/>
+
+  <polygon points="24,22 40,22 45.5,29 18.5,29" fill="url(#diamTopM)" stroke="url(#goldBevelM)" stroke-width="1.25" stroke-linejoin="round"/>
+  <polygon points="18.5,29 45.5,29 32,46" fill="url(#diamBotM)" stroke="url(#goldBevelM)" stroke-width="1.25" stroke-linejoin="round"/>
+  <polygon points="26.5,22 37.5,22 39,29 25,29" fill="#ffffff" fill-opacity="0.9"/>
+  <polygon points="25,29 39,29 32,46" fill="#ffffff" fill-opacity="0.72"/>
+  <line x1="18.5" y1="29" x2="45.5" y2="29" stroke="url(#goldBevelM)" stroke-width="1"/>
+  <path d="M44 15 L44.8 17.4 L47.2 18.2 L44.8 19 L44 21.4 L43.2 19 L40.8 18.2 L43.2 17.4 Z" fill="#fff4b8"/>
 </svg>

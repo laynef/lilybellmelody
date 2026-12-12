@@ -4,13 +4,13 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://lilybellmelody.com/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://lilybellmelody.com/assets/brand/og-cover.jpg</image:loc>
-      <image:title>Lily Bell Melody — Official Artist Dreamworld</image:title>
-      <image:caption>Golden hour palm avenue in Los Angeles illuminated by an ethereal fairy scattering stardust for Lily Bell Melody.</image:caption>
+      <image:title>Lily Bell Melody — Silver Foil, 24k Gold &amp; Diamonds Showcase</image:title>
+      <image:caption>Silver foil and 24k gold Open Graph card featuring the gold and diamond crest, infinity-pool cinema, and Living in a Dream for Lily Bell Melody.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://lilybellmelody.com/assets/images/living-in-a-dream-cover.jpg</image:loc>
@@ -133,7 +133,7 @@
       <image:caption>Candid sunset portrait of Lily Bell on a glowing California oceanfront pier with cotton-candy skies behind her.</image:caption>
     </image:image>
     <video:video>
-      <video:thumbnail_loc>https://lilybellmelody.com/assets/images/la-morning-poster.webp</video:thumbnail_loc>
+      <video:thumbnail_loc>https://lilybellmelody.com/assets/images/la-morning-poster.jpg</video:thumbnail_loc>
       <video:title>Golden Hour in Los Angeles</video:title>
       <video:description>Palm-lined Beverly Hills avenue, downtown LA skyline at dusk, and morning coffee overlooking the hills.</video:description>
       <video:content_loc>https://lilybellmelody.com/assets/video/la-morning.mp4</video:content_loc>
@@ -141,7 +141,7 @@
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://lilybellmelody.com/assets/images/villa-dream-poster.webp</video:thumbnail_loc>
+      <video:thumbnail_loc>https://lilybellmelody.com/assets/images/villa-dream-poster.jpg</video:thumbnail_loc>
       <video:title>Villa After Dusk</video:title>
       <video:description>Evening arrival at a Spanish-style Los Angeles estate, marble soaking bath, and white silk canopy suite.</video:description>
       <video:content_loc>https://lilybellmelody.com/assets/video/villa-dream.mp4</video:content_loc>
@@ -149,7 +149,7 @@
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://lilybellmelody.com/assets/images/poolside-paradise-poster.webp</video:thumbnail_loc>
+      <video:thumbnail_loc>https://lilybellmelody.com/assets/images/poolside-paradise-poster.jpg</video:thumbnail_loc>
       <video:title>Poolside Paradise</video:title>
       <video:description>Floating in a Hollywood Hills infinity pool, sunlit refreshments, and panoramic glass dining room.</video:description>
       <video:content_loc>https://lilybellmelody.com/assets/video/poolside-paradise.mp4</video:content_loc>
@@ -157,7 +157,7 @@
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://lilybellmelody.com/assets/images/dream-closet-poster.webp</video:thumbnail_loc>
+      <video:thumbnail_loc>https://lilybellmelody.com/assets/images/dream-closet-poster.jpg</video:thumbnail_loc>
       <video:title>Dream Closet &amp; Bouquet Suite</video:title>
       <video:description>Walking through a sunlit designer closet overlooking the infinity pool, trying on a crystal gown, perfume at the vanity mirror, and welcoming a fresh bouquet.</video:description>
       <video:content_loc>https://lilybellmelody.com/assets/video/dream-closet.mp4</video:content_loc>
@@ -165,7 +165,7 @@
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://lilybellmelody.com/assets/images/living-in-a-dream-montage-poster.webp</video:thumbnail_loc>
+      <video:thumbnail_loc>https://lilybellmelody.com/assets/images/living-in-a-dream-montage-poster.jpg</video:thumbnail_loc>
       <video:title>Living in a Dream — Combined Story Film</video:title>
       <video:description>All four Los Angeles villa, palm avenue, dream closet, poolside paradise, and twilight estate chapters combined into one seamless 90-second story film.</video:description>
       <video:content_loc>https://lilybellmelody.com/assets/video/living-in-a-dream-montage.mp4</video:content_loc>
