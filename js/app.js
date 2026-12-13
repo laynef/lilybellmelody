@@ -1238,8 +1238,19 @@
     aiToPostcardBtn?.addEventListener('click', () => {
       const studioQuote = document.getElementById('studio-quote');
       if (!studioQuote) return;
-      const line = (lastGeneratedLines[0] || sanitizeFocus(aiInput.value)).slice(0, 44);
-      studioQuote.value = line;
+      const fallbackSlogans = {
+        wealth: 'I Attract Abundance & Wealth ✦',
+        meditation: 'Still Mind · Inner Luxury ☾',
+        confidence: 'Poised Strength & Clarity ◆',
+        rest: 'Moonlit Peace & Gratitude ☾',
+      };
+      const focus = sanitizeFocus(aiInput.value);
+      const shortClaim = focus.length <= 32 ? `I Welcome ${focus} ✦` : '';
+      const rawLine = shortClaim || fallbackSlogans[aiMode.value] || 'Living in a Dream · Abundance ✦';
+      const clipped = rawLine.length <= 44
+        ? rawLine
+        : rawLine.slice(0, 44).replace(/\s+\S*$/, '').trim();
+      studioQuote.value = clipped || rawLine.slice(0, 44);
       studioQuote.dispatchEvent(new Event('input'));
       document.getElementById('connect')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     });
