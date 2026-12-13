@@ -970,8 +970,8 @@ html[data-era="velvet"] .hero-title em {
   padding: clamp(1.25rem, 3vw, 2rem);
   border-radius: var(--radius-lg);
   background: linear-gradient(135deg, color-mix(in oklab, var(--bg-tint) 75%, var(--bg-elevated)), color-mix(in oklab, var(--bg-lilac) 75%, var(--bg-elevated)));
-  border: 1px solid var(--border-soft);
-  box-shadow: var(--shadow-dream);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-dream), inset 0 1px 0 rgba(255, 255, 255, 0.45);
   display: grid;
   gap: 1.5rem;
   align-items: center;
@@ -1083,6 +1083,11 @@ html[data-era="velvet"] .hero-title em {
   gap: 1.35rem;
 }
 
+.affirmations-studio :focus-visible {
+  outline: 3px solid #ffe89e;
+  outline-offset: 3px;
+}
+
 .affirmations-head {
   display: flex;
   flex-wrap: wrap;
@@ -1131,6 +1136,15 @@ html[data-era="velvet"] .hero-title em {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.affirmation-item:hover,
+.affirmation-item[aria-pressed="true"] {
+  background: rgba(235, 192, 88, 0.12);
+  border-color: rgba(235, 192, 88, 0.72);
 }
 
 .affirmation-item-tag {
@@ -1153,22 +1167,159 @@ html[data-era="velvet"] .hero-title em {
   color: #cbd5e1;
 }
 
-.affirmations-actions {
+/* Interactive AI Affirmation & Meditation Composer */
+.ai-composer {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.2rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(235, 192, 88, 0.42);
+}
+
+.ai-composer-row {
+  display: grid;
+  gap: 0.85rem;
+}
+
+@media (min-width: 52rem) {
+  .ai-composer-row {
+    grid-template-columns: 1.4fr 0.85fr auto;
+    align-items: end;
+  }
+}
+
+.affirmations-studio .field-group label {
+  color: #f3c85c;
+}
+
+.affirmations-studio .field-group input,
+.affirmations-studio .field-group select {
+  background: rgba(11, 13, 19, 0.9);
+  border-color: rgba(235, 192, 88, 0.48);
+  color: #f8fafc;
+}
+
+.affirmations-studio .field-group input::placeholder {
+  color: #94a3b8;
+}
+
+.ai-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ai-chip-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-right: 0.25rem;
+}
+
+.ai-chip {
+  min-block-size: 2.25rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(235, 192, 88, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ai-chip:hover {
+  background: rgba(235, 192, 88, 0.2);
+  border-color: #f3c85c;
+}
+
+.ai-output-card {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(155deg, rgba(16, 20, 29, 0.96), rgba(28, 25, 19, 0.92));
+  border: 1px solid rgba(235, 192, 88, 0.56);
+}
+
+.ai-output-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
+  gap: 0.65rem;
 }
 
+.ai-output-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+  color: #ffe89e;
+}
+
+.ai-breath-pill {
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(235, 192, 88, 0.48);
+  background: rgba(235, 192, 88, 0.14);
+  color: #ffe89e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ai-script-intro,
+.ai-script-closing {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.ai-affirmations-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.55rem;
+  color: #f8fafc;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.ai-affirmations-list li::marker {
+  color: #eec259;
+  font-weight: 800;
+}
+
+.ai-output-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-top: 0.25rem;
+}
+
+.ai-output-actions .btn-glass,
 .affirmations-actions .btn-glass {
   background: rgba(255, 255, 255, 0.08);
   color: #f8fafc;
   border-color: rgba(235, 192, 88, 0.45);
 }
 
+.ai-output-actions .btn-glass:hover,
 .affirmations-actions .btn-glass:hover {
-  background: rgba(235, 192, 88, 0.16);
+  background: rgba(235, 192, 88, 0.18);
+}
+
+.affirmations-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
 }
 
 /* ==========================================================================
@@ -1408,8 +1559,8 @@ html[data-era="velvet"] .hero-title em {
   margin-bottom: 1.75rem;
   border-radius: var(--radius-lg);
   background: var(--surface-glass-strong);
-  border: 1px solid var(--border-soft);
-  box-shadow: var(--shadow-dream);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-dream), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 @media (min-width: 52rem) {
@@ -1477,8 +1628,8 @@ html[data-era="velvet"] .hero-title em {
   padding: clamp(1.15rem, 2.5vw, 1.75rem);
   border-radius: var(--radius-lg);
   background: var(--surface-glass-strong);
-  border: 1px solid var(--border-soft);
-  box-shadow: var(--shadow-dream);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-dream), inset 0 1px 0 rgba(255, 255, 255, 0.45);
   display: grid;
   gap: 1.1rem;
 }
@@ -1713,8 +1864,8 @@ html[data-era="velvet"] .hero-title em {
   padding: clamp(1.25rem, 3vw, 2rem);
   border-radius: var(--radius-lg);
   background: var(--surface-glass-strong);
-  border: 1px solid var(--border-soft);
-  box-shadow: var(--shadow-dream);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-dream), inset 0 1px 0 rgba(255, 255, 255, 0.45);
   display: grid;
   gap: 1rem;
 }

@@ -375,30 +375,32 @@
     }
 
     function spawnParticle(x, y, burst = false) {
-      if (particles.length > 125) particles.shift();
+      const cap = window.innerWidth < 640 ? 96 : 155;
+      if (particles.length > cap) particles.shift();
       const roll = Math.random();
       const kind = burst
-        ? (roll < 0.72 ? 'dust' : 'star')
-        : (roll < 0.14 ? 'moon' : roll < 0.42 ? 'star' : 'dust');
+        ? (roll < 0.78 ? 'dust' : 'star')
+        : (roll < 0.13 ? 'moon' : roll < 0.36 ? 'star' : 'dust');
       const useGold = Math.random() < 0.56;
       const palette = useGold ? goldPalette : silverPalette;
 
       particles.push({
         kind,
+        points: roll > 0.25 ? 6 : 4,
         x: x ?? Math.random() * window.innerWidth,
         y: y ?? (burst ? window.innerHeight * 0.5 : window.innerHeight + Math.random() * 40),
         vx: (Math.random() - 0.5) * (burst ? 1.8 : 0.36),
-        vy: burst ? -Math.random() * 1.6 - 0.4 : -(Math.random() * 0.45 + 0.14),
+        vy: burst ? -Math.random() * 1.6 - 0.4 : -(Math.random() * 0.48 + 0.14),
         size: kind === 'moon'
-          ? Math.random() * 5.5 + 5.5
+          ? Math.random() * 5.8 + 5.8
           : kind === 'star'
-            ? Math.random() * 3.2 + 2.2
-            : Math.random() * 2.1 + 0.9,
+            ? Math.random() * 3.1 + 2.1
+            : Math.random() * 2.2 + 0.85,
         angle: (Math.random() - 0.5) * 0.8,
         spin: (Math.random() - 0.5) * 0.008,
-        alpha: burst ? 0.92 : Math.random() * 0.45 + 0.45,
+        alpha: burst ? 0.94 : Math.random() * 0.48 + 0.42,
         phase: Math.random() * Math.PI * 2,
-        decay: burst ? 0.015 : 0.0014,
+        decay: burst ? 0.015 : 0.0012,
         color: palette[Math.floor(Math.random() * palette.length)],
       });
     }
@@ -413,20 +415,21 @@
     }
 
     function drawCelestialStar(p) {
-      const arms = 4;
+      const arms = p.points || 4;
       const outer = p.size * 2.15;
+      const inner = p.size * 0.42;
       ctx.beginPath();
       for (let i = 0; i < arms; i++) {
-        ctx.rotate(Math.PI / 2);
+        ctx.rotate((Math.PI * 2) / arms);
         ctx.lineTo(0, outer);
-        ctx.quadraticCurveTo(0, 0, outer, 0);
+        ctx.quadraticCurveTo(inner * 0.4, inner * 0.4, outer * 0.72, 0);
       }
       ctx.closePath();
       ctx.fill();
     }
 
     function drawGlitterDust(p, now) {
-      const twinkle = 0.45 + 0.55 * Math.abs(Math.sin(now * 0.004 + p.phase));
+      const twinkle = 0.42 + 0.58 * Math.abs(Math.sin(now * 0.0045 + p.phase));
       ctx.globalAlpha = Math.max(0, p.alpha * twinkle);
       ctx.beginPath();
       ctx.arc(0, 0, p.size, 0, Math.PI * 2);
@@ -434,7 +437,8 @@
     }
 
     function seedInitialParticles() {
-      for (let i = 0; i < 65; i++) {
+      const seedCount = window.innerWidth < 640 ? 58 : 96;
+      for (let i = 0; i < seedCount; i++) {
         spawnParticle(Math.random() * window.innerWidth, Math.random() * window.innerHeight, false);
       }
     }
@@ -448,7 +452,8 @@
       const h = window.innerHeight;
       ctx.clearRect(0, 0, w, h);
 
-      if (particles.length < 78 && Math.random() < 0.48) {
+      const target = w < 640 ? 64 : 114;
+      if (particles.length < target && Math.random() < 0.6) {
         spawnParticle();
       }
       for (let i = particles.length - 1; i >= 0; i--) {
@@ -466,8 +471,10 @@
         ctx.save();
         ctx.globalAlpha = Math.max(0, p.alpha);
         ctx.fillStyle = p.color;
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = p.kind === 'dust' ? 4 : 8;
+        if (p.kind !== 'dust') {
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 7;
+        }
         ctx.translate(p.x, p.y);
         ctx.rotate(p.angle);
         if (p.kind === 'moon') drawCrescentMoon(p);
@@ -1029,5 +1036,245 @@
     });
 
     drawPostcard();
+  }
+
+  // --------------------------------------------------------------------------
+  // 11. Interactive AI Affirmation & Guided Meditation Composer
+  // --------------------------------------------------------------------------
+  const aiForm = document.getElementById('ai-composer-form');
+  const aiInput = document.getElementById('ai-intention-input');
+  const aiMode = document.getElementById('ai-mode-select');
+  const aiOutputTitle = document.getElementById('ai-output-title');
+  const aiBreathPill = document.getElementById('ai-breath-pill');
+  const aiScriptIntro = document.getElementById('ai-script-intro');
+  const aiAffirmationsList = document.getElementById('ai-affirmations-list');
+  const aiScriptClosing = document.getElementById('ai-script-closing');
+  const aiSpeakBtn = document.getElementById('ai-speak-btn');
+  const aiCopyBtn = document.getElementById('ai-copy-btn');
+  const aiToPostcardBtn = document.getElementById('ai-to-postcard-btn');
+  const aiPresetButtons = document.querySelectorAll('[data-ai-preset]');
+  const aiChipButtons = document.querySelectorAll('[data-ai-chip]');
+
+  if (aiForm && aiInput && aiMode && aiAffirmationsList) {
+    let lastGeneratedLines = [];
+    let lastFullScript = '';
+    let isSpeakingSession = false;
+    let breathTimer = null;
+    let savedAudioVolume = null;
+
+    const MODE_TEMPLATES = {
+      wealth: {
+        label: 'Wealth & Abundance Session',
+        intro: (focus) => `Drop your shoulders away from your ears, inhale slowly for four seconds, and focus your mind on ${focus}.`,
+        lines: (focus) => [
+          `I welcome consistent financial abundance, clean agreements, and high-value opportunities aligned with ${focus}.`,
+          'Money circulates toward me smoothly as I deliver disciplined, creative work with calm executive clarity.',
+          'I release scarcity habits and make clear, confident decisions that strengthen my long-term prosperity.',
+          'Every room I enter reflects dignity, self-respect, and mutual abundance.',
+          `My daily rituals naturally turn vision into tangible results centered around ${focus}.`,
+        ],
+        closing: 'Exhale slowly for six seconds. Keep one calm, decisive next step in front of you today.',
+      },
+      meditation: {
+        label: 'Guided Luxury Meditation',
+        intro: (focus) => `Close your eyes softly or rest your gaze on a steady point. Let each breath anchor you in peaceful clarity around ${focus}.`,
+        lines: (focus) => [
+          `With every slow exhale, tension leaves my body and my mind settles into stillness around ${focus}.`,
+          'I do not need to rush what is already unfolding through steady focus and quiet composure.',
+          'My nervous system is balanced, grounded, and receptive to clear insight.',
+          'I give myself permission to rest cleanly without guilt and move only from aligned strength.',
+          `Silence fuels my clearest vision as I cultivate ${focus} from a place of ease.`,
+        ],
+        closing: 'Complete three slow 4-4-6 breaths in silence before returning to your day.',
+      },
+      confidence: {
+        label: 'Executive Confidence Reset',
+        intro: (focus) => `Sit tall, soften your jaw, and breathe deeply into your diaphragm while claiming clarity over ${focus}.`,
+        lines: (focus) => [
+          `I carry poised, unshakeable self-respect in everything connected to ${focus}.`,
+          'My voice, craft, and standards require no exaggeration — my consistency speaks cleanly.',
+          'I honor my time, protect my boundaries, and invest energy only where it compounds.',
+          'Obstacles are simply clarity checkpoints; I respond with composure and sharp discernment.',
+          `I walk forward today grounded, focused, and ready to elevate ${focus}.`,
+        ],
+        closing: 'Take one steady breath in gratitude for the discipline you already embody.',
+      },
+      rest: {
+        label: 'Midnight Sterling Evening Unwind',
+        intro: (focus) => `Dim your surroundings beneath silver moonlight. Release today’s noise and soften your attention around ${focus}.`,
+        lines: (focus) => [
+          `Everything required of me today is complete; I surrender stress and rest peacefully with ${focus}.`,
+          'My mind slows effortlessly while deep sleep restores my focus, creativity, and energy.',
+          'I release comparisons and trust the unhurried rhythm of my growth.',
+          'Quiet gratitude fills this evening space as my body unwinds completely.',
+          `Tomorrow greets me refreshed, lucid, and effortlessly aligned with ${focus}.`,
+        ],
+        closing: 'Let your shoulders drop heavily as the instrumental soundscape carries you into rest.',
+      },
+    };
+
+    function sanitizeFocus(raw) {
+      const cleaned = (raw || '').replace(/[\r\n<>]+/g, ' ').replace(/\s+/g, ' ').trim();
+      return cleaned.slice(0, 72) || 'financial abundance and serene confidence';
+    }
+
+    function detectAutoThemeNote(focus) {
+      const lower = focus.toLowerCase();
+      if (/money|wealth|income|rich|cash|prosper|million|luxur|career|business/.test(lower)) {
+        return 'Prosperity Focus · 24k Gold Series';
+      }
+      if (/sleep|rest|night|calm|peace|anxiety|stress|heal|meditat/.test(lower)) {
+        return 'Evening Rest · Sterling Moon Series';
+      }
+      return 'Personalized · Silver & Gold Studio';
+    }
+
+    function renderAiSession() {
+      const focus = sanitizeFocus(aiInput.value);
+      const modeKey = MODE_TEMPLATES[aiMode.value] ? aiMode.value : 'wealth';
+      const tpl = MODE_TEMPLATES[modeKey];
+      const intro = tpl.intro(focus);
+      const lines = tpl.lines(focus);
+      const closing = tpl.closing;
+
+      lastGeneratedLines = lines;
+      lastFullScript = `${tpl.label}. ${intro} ${lines.join(' ')} ${closing}`;
+
+      if (aiOutputTitle) aiOutputTitle.textContent = `${tpl.label} · ${detectAutoThemeNote(focus)}`;
+      if (aiBreathPill && !isSpeakingSession) aiBreathPill.textContent = '4-4-6 Breath · Ready';
+      if (aiScriptIntro) aiScriptIntro.textContent = intro;
+      if (aiScriptClosing) aiScriptClosing.textContent = closing;
+
+      aiAffirmationsList.textContent = '';
+      lines.forEach((line) => {
+        const li = document.createElement('li');
+        li.textContent = line;
+        aiAffirmationsList.appendChild(li);
+      });
+    }
+
+    function stopBreathGuide() {
+      if (breathTimer) {
+        clearInterval(breathTimer);
+        breathTimer = null;
+      }
+      if (aiBreathPill) aiBreathPill.textContent = '4-4-6 Breath · Ready';
+    }
+
+    function startBreathGuide() {
+      stopBreathGuide();
+      const phases = ['Inhale · 4s', 'Inhale · 4s', 'Hold · 4s', 'Hold · 4s', 'Exhale · 6s', 'Exhale · 6s', 'Exhale · 6s'];
+      let step = 0;
+      if (aiBreathPill) aiBreathPill.textContent = phases[0];
+      breathTimer = setInterval(() => {
+        step = (step + 1) % phases.length;
+        if (aiBreathPill) aiBreathPill.textContent = phases[step];
+      }, 2000);
+    }
+
+    function restoreAmbientVolume() {
+      if (audio && savedAudioVolume !== null) {
+        audio.volume = savedAudioVolume;
+        savedAudioVolume = null;
+      }
+    }
+
+    function stopSpokenSession() {
+      isSpeakingSession = false;
+      stopBreathGuide();
+      restoreAmbientVolume();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (aiSpeakBtn) aiSpeakBtn.textContent = '▶ Listen Over Ambient Audio';
+    }
+
+    aiSpeakBtn?.addEventListener('click', () => {
+      if (isSpeakingSession) {
+        stopSpokenSession();
+        return;
+      }
+      if (!lastFullScript) renderAiSession();
+      isSpeakingSession = true;
+      aiSpeakBtn.textContent = '■ Stop Guided Session';
+      startBreathGuide();
+
+      if (audio) {
+        savedAudioVolume = audio.volume;
+        audio.volume = Math.min(audio.volume, 0.22);
+        if (audio.paused) {
+          const preferredTrack = aiMode.value === 'rest' ? 2 : 0;
+          loadTrack(preferredTrack, true);
+        }
+      }
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(lastFullScript);
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find((v) => /en/i.test(v.lang) && /samantha|serena|ava|allison|karen|google us english/i.test(v.name))
+          || voices.find((v) => /en-US|en/i.test(v.lang));
+        if (preferred) utter.voice = preferred;
+        utter.rate = 0.88;
+        utter.pitch = 0.98;
+        utter.onend = () => stopSpokenSession();
+        utter.onerror = () => stopSpokenSession();
+        window.speechSynthesis.speak(utter);
+      }
+    });
+
+    aiCopyBtn?.addEventListener('click', async () => {
+      if (!lastFullScript) renderAiSession();
+      try {
+        await navigator.clipboard.writeText(lastFullScript);
+        const orig = aiCopyBtn.textContent;
+        aiCopyBtn.textContent = 'Copied Script ✓';
+        setTimeout(() => { aiCopyBtn.textContent = orig; }, 2200);
+      } catch {
+        // clipboard blocked silently
+      }
+    });
+
+    aiToPostcardBtn?.addEventListener('click', () => {
+      const studioQuote = document.getElementById('studio-quote');
+      if (!studioQuote) return;
+      const line = (lastGeneratedLines[0] || sanitizeFocus(aiInput.value)).slice(0, 44);
+      studioQuote.value = line;
+      studioQuote.dispatchEvent(new Event('input'));
+      document.getElementById('connect')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    });
+
+    aiForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (isSpeakingSession) stopSpokenSession();
+      renderAiSession();
+    });
+
+    aiMode.addEventListener('change', () => {
+      if (isSpeakingSession) stopSpokenSession();
+      renderAiSession();
+    });
+
+    aiChipButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (isSpeakingSession) stopSpokenSession();
+        aiInput.value = btn.dataset.aiChip || '';
+        renderAiSession();
+      });
+    });
+
+    aiPresetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (isSpeakingSession) stopSpokenSession();
+        aiPresetButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        if (btn.dataset.aiPreset) aiMode.value = btn.dataset.aiPreset;
+        if (btn.dataset.aiTopic) aiInput.value = btn.dataset.aiTopic;
+        renderAiSession();
+      });
+    });
+
+    window.addEventListener('beforeunload', stopSpokenSession);
+    renderAiSession();
   }
 })();
