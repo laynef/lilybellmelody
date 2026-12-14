@@ -364,8 +364,11 @@
     const particles = [];
     let rafId = null;
     let pageVisible = !document.hidden;
-    const goldPalette = ['#ffe89e', '#f3c85c', '#d9a42e', '#b8860b'];
-    const silverPalette = ['#ffffff', '#eef2f8', '#cbd5e1', '#94a3b8'];
+    const isDarkTheme = () => document.documentElement.getAttribute('data-era') === 'velvet';
+    const goldLight = ['#c58d19', '#a87209', '#d9a42e', '#f3c85c'];
+    const silverLight = ['#64748b', '#94a3b8', '#ffffff', '#e2e8f0'];
+    const goldDark = ['#ffe89e', '#f3c85c', '#d9a42e', '#e7ba4b'];
+    const silverDark = ['#ffffff', '#eef2f8', '#cbd5e1', '#94a3b8'];
 
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -382,7 +385,9 @@
         ? (roll < 0.78 ? 'dust' : 'star')
         : (roll < 0.13 ? 'moon' : roll < 0.36 ? 'star' : 'dust');
       const useGold = Math.random() < 0.56;
-      const palette = useGold ? goldPalette : silverPalette;
+      const palette = isDarkTheme()
+        ? (useGold ? goldDark : silverDark)
+        : (useGold ? goldLight : silverLight);
 
       particles.push({
         kind,
@@ -398,9 +403,10 @@
             : Math.random() * 2.2 + 0.85,
         angle: (Math.random() - 0.5) * 0.8,
         spin: (Math.random() - 0.5) * 0.008,
-        alpha: burst ? 0.94 : Math.random() * 0.48 + 0.42,
+        alpha: burst ? 0.94 : Math.random() * 0.48 + 0.46,
         phase: Math.random() * Math.PI * 2,
         decay: burst ? 0.015 : 0.0012,
+        useGold,
         color: palette[Math.floor(Math.random() * palette.length)],
       });
     }

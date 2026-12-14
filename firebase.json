@@ -4,6 +4,7 @@
     "ignore": [
       "firebase.json",
       "**/.*",
+      ".firebase/**",
       "**/node_modules/**",
       "CNAME",
       "*.MOV",
