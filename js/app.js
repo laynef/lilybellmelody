@@ -389,8 +389,8 @@
 
       sunState = {
         x: w * 0.79,
-        baseY: h * 0.145,
-        r: small ? 18 : 25,
+        baseY: small ? 96 : Math.min(116, h * 0.125),
+        r: small ? 16 : 23,
         vx: small ? 0.24 : 0.34,
         phaseAngle: 0.4,
       };
@@ -398,15 +398,15 @@
       lunarBodies.length = 0;
       const seeds = small
         ? [
-            { x: w * 0.18, y: h * 0.22, r: 15, phase: 0.16, vx: 0.30, amp: 24, speed: 0.00055, isGold: false },
-            { x: w * 0.56, y: h * 0.54, r: 12, phase: 0.48, vx: 0.24, amp: 20, speed: 0.00048, isGold: true },
-            { x: w * 0.82, y: h * 0.78, r: 12, phase: 0.78, vx: 0.28, amp: 22, speed: 0.00052, isGold: false },
+            { x: w * 0.20, y: 102, r: 14, phase: 0.16, vx: 0.30, amp: 14, speed: 0.00055, isGold: false, alpha: 0.88 },
+            { x: w * 0.72, y: h * 0.56, r: 11, phase: 0.48, vx: 0.24, amp: 16, speed: 0.00048, isGold: true, alpha: 0.58 },
+            { x: w * 0.86, y: h * 0.80, r: 11, phase: 0.78, vx: 0.28, amp: 16, speed: 0.00052, isGold: false, alpha: 0.58 },
           ]
         : [
-            { x: w * 0.47, y: h * 0.16, r: 21, phase: 0.18, vx: 0.38, amp: 28, speed: 0.00056, isGold: false },
-            { x: w * 0.16, y: h * 0.46, r: 14.5, phase: 0.46, vx: 0.31, amp: 24, speed: 0.00050, isGold: true },
-            { x: w * 0.86, y: h * 0.68, r: 14, phase: 0.74, vx: 0.34, amp: 22, speed: 0.00052, isGold: false },
-            { x: w * 0.31, y: h * 0.83, r: 12.5, phase: 0.90, vx: 0.27, amp: 18, speed: 0.00046, isGold: true },
+            { x: w * 0.50, y: Math.min(126, h * 0.135), r: 19, phase: 0.18, vx: 0.38, amp: 16, speed: 0.00056, isGold: false, alpha: 0.90 },
+            { x: w * 0.05, y: h * 0.46, r: 13.5, phase: 0.46, vx: 0.31, amp: 20, speed: 0.00050, isGold: true, alpha: 0.62 },
+            { x: w * 0.94, y: h * 0.66, r: 13, phase: 0.74, vx: 0.34, amp: 18, speed: 0.00052, isGold: false, alpha: 0.62 },
+            { x: w * 0.28, y: h * 0.86, r: 12, phase: 0.90, vx: 0.27, amp: 14, speed: 0.00046, isGold: true, alpha: 0.60 },
           ];
       seeds.forEach((s, idx) => {
         lunarBodies.push({
@@ -530,6 +530,7 @@
       const steps = 28;
 
       ctx.save();
+      ctx.globalAlpha = m.alpha ?? 0.85;
       ctx.translate(m.x, m.y);
       ctx.rotate(-0.18);
 
@@ -653,7 +654,7 @@
       if (sunState) {
         sunState.x += sunState.vx * dt;
         if (sunState.x > w + sunState.r * 3) sunState.x = -sunState.r * 3;
-        sunState.y = h * 0.145 - Math.sin((Math.max(0, Math.min(w, sunState.x)) / Math.max(1, w)) * Math.PI) * Math.min(44, h * 0.055);
+        sunState.y = sunState.baseY - Math.sin((Math.max(0, Math.min(w, sunState.x)) / Math.max(1, w)) * Math.PI) * Math.min(28, h * 0.032);
         drawMovingSun(sunState, now);
         if (Math.random() < 0.25) {
           spawnGoldenDust(

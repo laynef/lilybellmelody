@@ -326,7 +326,7 @@
 
   <header class="site-header" id="site-header">
     <div class="wrap header-inner">
-      <a class="brand-link" href="#hero" aria-label="Lily Bell Melody — Home">
+      <a class="brand-link" href="#hero" aria-label="Lily Bell MELODY — Home">
         <svg class="brand-logo-svg" viewBox="0 0 228 109" width="228" height="109" fill="none" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="hdrGFace" x1="10" y1="8" x2="218" y2="96" gradientUnits="userSpaceOnUse">
@@ -347,8 +347,43 @@
               <stop offset="45%" stop-color="#dbeafe"/>
               <stop offset="100%" stop-color="#64748b"/>
             </linearGradient>
-            <filter id="hdrGDrop" x="-12%" y="-15%" width="128%" height="145%">
-              <feDropShadow dx="0" dy="3.2" stdDeviation="2.4" flood-color="#0b0d13" flood-opacity="0.52"/>
+            <filter id="hdrGExtrude" x="-16%" y="-20%" width="136%" height="156%">
+              <feOffset in="SourceAlpha" dx="0.9" dy="1.1" result="off1"/>
+              <feFlood flood-color="#a87010" result="c1"/><feComposite in="c1" in2="off1" operator="in" result="l1"/>
+              <feOffset in="SourceAlpha" dx="1.8" dy="2.3" result="off2"/>
+              <feFlood flood-color="#7a4e07" result="c2"/><feComposite in="c2" in2="off2" operator="in" result="l2"/>
+              <feOffset in="SourceAlpha" dx="2.7" dy="3.4" result="off3"/>
+              <feFlood flood-color="#523304" result="c3"/><feComposite in="c3" in2="off3" operator="in" result="l3"/>
+              <feOffset in="SourceAlpha" dx="3.6" dy="4.6" result="off4"/>
+              <feFlood flood-color="#321e02" result="c4"/><feComposite in="c4" in2="off4" operator="in" result="l4"/>
+              <feGaussianBlur in="l4" stdDeviation="2.4" result="blur4"/>
+              <feOffset in="blur4" dx="0" dy="3.2" result="shOff"/>
+              <feFlood flood-color="#0b0d13" flood-opacity="0.52" result="shCol"/>
+              <feComposite in="shCol" in2="shOff" operator="in" result="sh"/>
+              <feMerge>
+                <feMergeNode in="sh"/>
+                <feMergeNode in="l4"/>
+                <feMergeNode in="l3"/>
+                <feMergeNode in="l2"/>
+                <feMergeNode in="l1"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            <filter id="hdrMExtrude" x="-14%" y="-20%" width="132%" height="156%">
+              <feOffset in="SourceAlpha" dx="1.2" dy="1.6" result="m1off"/>
+              <feFlood flood-color="#6d4405" result="mc1"/><feComposite in="mc1" in2="m1off" operator="in" result="ml1"/>
+              <feOffset in="SourceAlpha" dx="2.4" dy="3.1" result="m2off"/>
+              <feFlood flood-color="#321e02" result="mc2"/><feComposite in="mc2" in2="m2off" operator="in" result="ml2"/>
+              <feGaussianBlur in="ml2" stdDeviation="2.0" result="mblur"/>
+              <feOffset in="mblur" dx="0" dy="2.8" result="mshOff"/>
+              <feFlood flood-color="#0b0d13" flood-opacity="0.48" result="mshCol"/>
+              <feComposite in="mshCol" in2="mshOff" operator="in" result="msh"/>
+              <feMerge>
+                <feMergeNode in="msh"/>
+                <feMergeNode in="ml2"/>
+                <feMergeNode in="ml1"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
             </filter>
             <g id="hdrBigDia">
               <circle cx="0" cy="0" r="10.4" fill="#4f3302" stroke="#fff6be" stroke-width="1.3"/>
@@ -364,20 +399,8 @@
               <line x1="6.6" y1="6.6" x2="3.6" y2="3.6" stroke="#475569" stroke-width="0.8"/>
             </g>
           </defs>
-          <g filter="url(#hdrGDrop)">
-            <g font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="60" letter-spacing="0.5">
-              <text x="16" y="57" fill="#321e02" transform="translate(3.6, 4.6)">Lily Bell</text>
-              <text x="16" y="57" fill="#523304" transform="translate(2.7, 3.4)">Lily Bell</text>
-              <text x="16" y="57" fill="#7a4e07" transform="translate(1.8, 2.3)">Lily Bell</text>
-              <text x="16" y="57" fill="#a87010" transform="translate(0.9, 1.1)">Lily Bell</text>
-              <text x="16" y="57" fill="url(#hdrGFace)" stroke="#fff8d4" stroke-width="0.9">Lily Bell</text>
-            </g>
-            <g font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="18.5" letter-spacing="11.8">
-              <text x="20" y="95" fill="#321e02" transform="translate(2.4, 3.1)">MELODY</text>
-              <text x="20" y="95" fill="#6d4405" transform="translate(1.2, 1.6)">MELODY</text>
-              <text x="20" y="95" fill="url(#hdrGBevel)" stroke="#fff8d4" stroke-width="0.6">MELODY</text>
-            </g>
-          </g>
+          <text x="16" y="57" filter="url(#hdrGExtrude)" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="60" letter-spacing="0.5" fill="url(#hdrGFace)" stroke="#fff8d4" stroke-width="0.9">Lily Bell </text>
+          <text x="20" y="95" filter="url(#hdrMExtrude)" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="18.5" letter-spacing="11.8" fill="url(#hdrGBevel)" stroke="#fff8d4" stroke-width="0.6">MELODY</text>
           <use href="#hdrBigDia" transform="translate(27, 53.5) scale(0.84)"/>
           <use href="#hdrBigDia" transform="translate(58.5, 20) scale(0.86)"/>
           <use href="#hdrBigDia" transform="translate(132.5, 23) scale(0.86)"/>
@@ -438,7 +461,7 @@
 
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">◆ Silver Foil · 3D Gold &amp; Diamonds</span>
+          <span class="eyebrow">◆ Silver Foil · Gold &amp; Diamonds</span>
           <h1 id="main-content" class="hero-title" tabindex="-1">
             Living in a <em>Dream</em> with Lily Bell
           </h1>
