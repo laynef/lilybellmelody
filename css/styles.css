@@ -699,7 +699,7 @@ html[data-era="velvet"] .hero-title em {
 .hero-main-card img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 6 / 5;
   object-fit: cover;
 }
 
@@ -734,7 +734,7 @@ html[data-era="velvet"] .hero-title em {
   position: absolute;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 2px solid rgba(248, 250, 252, 0.92);
+  border: 2px solid rgba(212, 162, 56, 0.72);
   box-shadow: var(--shadow-dream);
   z-index: 3;
 }

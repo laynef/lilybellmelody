@@ -1182,7 +1182,7 @@
         const grad = sctx.createLinearGradient(0, 0, w, h);
         grad.addColorStop(0, '#eef2f7');
         grad.addColorStop(0.5, '#d5dce7');
-        grad.addColorStop(1, '#ede3c6');
+        grad.addColorStop(1, '#c7d0df');
         sctx.fillStyle = grad;
         sctx.fillRect(0, 0, w, h);
 
