@@ -4,13 +4,13 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://lilybellmelody.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://lilybellmelody.com/assets/brand/og-cover.jpg</image:loc>
-      <image:title>Lily Bell Melody — Silver Foil, 24k Gold &amp; Diamonds Showcase</image:title>
-      <image:caption>Sterling silver foil Open Graph card featuring a 3D gold and diamond crest, celestial sun and moon phases, infinity-pool villa, conservatory piano, and Beverly Hills Rolls-Royce for Lily Bell Melody.</image:caption>
+      <image:title>Lily Bell Melody — Official Music &amp; Luxury Showcase</image:title>
+      <image:caption>Official showcase card for Lily Bell Melody featuring the Hollywood Hills infinity-pool villa, conservatory grand piano, Beverly Hills convertible, and Living in a Dream.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://lilybellmelody.com/assets/images/living-in-a-dream-cover.jpg</image:loc>
@@ -20,12 +20,7 @@
     <image:image>
       <image:loc>https://lilybellmelody.com/assets/images/living-in-a-dream-poster.jpg</image:loc>
       <image:title>Living in a Dream — Vertical Poster</image:title>
-      <image:caption>Vertical edition artwork for Living in a Dream by Lily Bell featuring tall California palms at sunset and golden fairy shimmer.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://lilybellmelody.com/assets/images/velvet-light-cover.jpg</image:loc>
-      <image:title>Velvet Light — Neon Skyline Artwork</image:title>
-      <image:caption>Velvet Light standalone visual artwork with glowing magenta, peach, and electric cyan light ribbons winding through a midnight city silhouette.</image:caption>
+      <image:caption>Vertical edition artwork for Living in a Dream by Lily Bell featuring tall California palms at sunset and golden starlight.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://lilybellmelody.com/assets/images/vision-dancing-daisy-collage.jpg</image:loc>

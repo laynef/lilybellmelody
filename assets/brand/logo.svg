@@ -1,59 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 109" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 116" fill="none">
   <defs>
-    <linearGradient id="gFace" x1="10" y1="8" x2="218" y2="96" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fff8cc"/>
-      <stop offset="16%" stop-color="#f6cc5e"/>
-      <stop offset="36%" stop-color="#b57a0d"/>
-      <stop offset="56%" stop-color="#fff3b0"/>
-      <stop offset="76%" stop-color="#ce911a"/>
-      <stop offset="100%" stop-color="#fce084"/>
-    </linearGradient>
-    <linearGradient id="gBevel" x1="20" y1="74" x2="196" y2="101" gradientUnits="userSpaceOnUse">
+    <linearGradient id="gFace" x1="12" y1="10" x2="252" y2="106" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#fffbe0"/>
-      <stop offset="45%" stop-color="#f2c44e"/>
-      <stop offset="100%" stop-color="#8b5a06"/>
+      <stop offset="16%" stop-color="#fad468"/>
+      <stop offset="35%" stop-color="#b87a0c"/>
+      <stop offset="52%" stop-color="#fff6bd"/>
+      <stop offset="72%" stop-color="#d4951c"/>
+      <stop offset="88%" stop-color="#fce186"/>
+      <stop offset="100%" stop-color="#9e6608"/>
     </linearGradient>
-    <linearGradient id="diaPavilion" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="gBevel" x1="20" y1="76" x2="236" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fffbe0"/>
+      <stop offset="45%" stop-color="#f5c954"/>
+      <stop offset="100%" stop-color="#946006"/>
+    </linearGradient>
+    <linearGradient id="diaPav" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="45%" stop-color="#dbeafe"/>
+      <stop offset="45%" stop-color="#e0f2fe"/>
       <stop offset="100%" stop-color="#64748b"/>
     </linearGradient>
-    <filter id="goldDrop" x="-12%" y="-15%" width="128%" height="145%">
-      <feDropShadow dx="0" dy="3.5" stdDeviation="2.6" flood-color="#0b0d13" flood-opacity="0.54"/>
+    <filter id="g3d" x="-16%" y="-20%" width="136%" height="156%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.5" result="thick"/>
+      <feOffset in="thick" dx="0.9" dy="1.2" result="o1"/>
+      <feFlood flood-color="#b87b12" result="f1"/><feComposite in="f1" in2="o1" operator="in" result="l1"/>
+      <feOffset in="thick" dx="1.8" dy="2.4" result="o2"/>
+      <feFlood flood-color="#875407" result="f2"/><feComposite in="f2" in2="o2" operator="in" result="l2"/>
+      <feOffset in="thick" dx="2.7" dy="3.6" result="o3"/>
+      <feFlood flood-color="#5c3804" result="f3"/><feComposite in="f3" in2="o3" operator="in" result="l3"/>
+      <feOffset in="thick" dx="3.6" dy="4.8" result="o4"/>
+      <feFlood flood-color="#351e02" result="f4"/><feComposite in="f4" in2="o4" operator="in" result="l4"/>
+      <feGaussianBlur in="l4" stdDeviation="2.4" result="b4"/>
+      <feOffset in="b4" dx="0" dy="3.2" result="shOff"/>
+      <feFlood flood-color="#0b0d13" flood-opacity="0.50" result="shCol"/>
+      <feComposite in="shCol" in2="shOff" operator="in" result="sh"/>
+      <feMerge>
+        <feMergeNode in="sh"/>
+        <feMergeNode in="l4"/>
+        <feMergeNode in="l3"/>
+        <feMergeNode in="l2"/>
+        <feMergeNode in="l1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
     </filter>
-    <g id="bigDiamond">
-      <circle cx="0" cy="0" r="10.4" fill="#4f3302" stroke="#fff6be" stroke-width="1.3"/>
-      <polygon points="0,-9.4 6.6,-6.6 9.4,0 6.6,6.6 0,9.4 -6.6,6.6 -9.4,0 -6.6,-6.6" fill="url(#diaPavilion)" stroke="#94a3b8" stroke-width="0.6"/>
-      <polygon points="0,-5.1 3.6,-3.6 5.1,0 3.6,3.6 0,5.1 -3.6,3.6 -5.1,0 -3.6,-3.6" fill="#ffffff" stroke="#93c5fd" stroke-width="0.55"/>
-      <line x1="0" y1="-9.4" x2="0" y2="-5.1" stroke="#ffffff" stroke-width="0.9"/>
-      <line x1="0" y1="5.1" x2="0" y2="9.4" stroke="#64748b" stroke-width="0.8"/>
-      <line x1="-9.4" y1="0" x2="-5.1" y2="0" stroke="#ffffff" stroke-width="0.9"/>
-      <line x1="5.1" y1="0" x2="9.4" y2="0" stroke="#64748b" stroke-width="0.8"/>
-      <line x1="-6.6" y1="-6.6" x2="-3.6" y2="-3.6" stroke="#ffffff" stroke-width="0.8"/>
-      <line x1="6.6" y1="-6.6" x2="3.6" y2="-3.6" stroke="#cbd5e1" stroke-width="0.8"/>
-      <line x1="-6.6" y1="6.6" x2="-3.6" y2="3.6" stroke="#94a3b8" stroke-width="0.8"/>
-      <line x1="6.6" y1="6.6" x2="3.6" y2="3.6" stroke="#475569" stroke-width="0.8"/>
+    <filter id="m3d" x="-14%" y="-20%" width="132%" height="156%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="0.7" result="mthick"/>
+      <feOffset in="mthick" dx="1.1" dy="1.5" result="m1"/>
+      <feFlood flood-color="#7c4e06" result="mf1"/><feComposite in="mf1" in2="m1" operator="in" result="ml1"/>
+      <feOffset in="mthick" dx="2.3" dy="3.0" result="m2"/>
+      <feFlood flood-color="#362002" result="mf2"/><feComposite in="mf2" in2="m2" operator="in" result="ml2"/>
+      <feGaussianBlur in="ml2" stdDeviation="2.0" result="mb"/>
+      <feOffset in="mb" dx="0" dy="2.6" result="msho"/>
+      <feFlood flood-color="#0b0d13" flood-opacity="0.46" result="mshc"/>
+      <feComposite in="mshc" in2="msho" operator="in" result="msh"/>
+      <feMerge>
+        <feMergeNode in="msh"/>
+        <feMergeNode in="ml2"/>
+        <feMergeNode in="ml1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <g id="inDia">
+      <circle cx="0" cy="0" r="5.3" fill="#633f04" stroke="#fff6be" stroke-width="0.85"/>
+      <polygon points="0,-4.7 3.3,-3.3 4.7,0 3.3,3.3 0,4.7 -3.3,3.3 -4.7,0 -3.3,-3.3" fill="url(#diaPav)" stroke="#94a3b8" stroke-width="0.4"/>
+      <polygon points="0,-2.55 1.8,-1.8 2.55,0 1.8,1.8 0,2.55 -1.8,1.8 -2.55,0 -1.8,-1.8" fill="#ffffff" stroke="#bae6fd" stroke-width="0.4"/>
+      <line x1="0" y1="-4.7" x2="0" y2="-2.55" stroke="#ffffff" stroke-width="0.65"/>
+      <line x1="0" y1="2.55" x2="0" y2="4.7" stroke="#64748b" stroke-width="0.6"/>
+      <line x1="-4.7" y1="0" x2="-2.55" y2="0" stroke="#ffffff" stroke-width="0.65"/>
+      <line x1="2.55" y1="0" x2="4.7" y2="0" stroke="#64748b" stroke-width="0.6"/>
+      <line x1="-3.3" y1="-3.3" x2="-1.8" y2="-1.8" stroke="#ffffff" stroke-width="0.6"/>
+      <line x1="3.3" y1="-3.3" x2="1.8" y2="-1.8" stroke="#cbd5e1" stroke-width="0.6"/>
+      <line x1="-3.3" y1="3.3" x2="-1.8" y2="1.8" stroke="#94a3b8" stroke-width="0.6"/>
+      <line x1="3.3" y1="3.3" x2="1.8" y2="1.8" stroke="#475569" stroke-width="0.6"/>
     </g>
   </defs>
 
-  <g filter="url(#goldDrop)">
-    <g font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="60" letter-spacing="0.5">
-      <text x="16" y="57" fill="#321e02" transform="translate(3.6, 4.6)">Lily Bell</text>
-      <text x="16" y="57" fill="#523304" transform="translate(2.7, 3.4)">Lily Bell</text>
-      <text x="16" y="57" fill="#7a4e07" transform="translate(1.8, 2.3)">Lily Bell</text>
-      <text x="16" y="57" fill="#a87010" transform="translate(0.9, 1.1)">Lily Bell</text>
-      <text x="16" y="57" fill="url(#gFace)" stroke="#fff8d4" stroke-width="0.9">Lily Bell</text>
-    </g>
-    <g font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="18.5" letter-spacing="11.8">
-      <text x="20" y="95" fill="#321e02" transform="translate(2.4, 3.1)">MELODY</text>
-      <text x="20" y="95" fill="#6d4405" transform="translate(1.2, 1.6)">MELODY</text>
-      <text x="20" y="95" fill="url(#gBevel)" stroke="#fff8d4" stroke-width="0.6">MELODY</text>
-    </g>
-  </g>
+  <text x="16" y="60" filter="url(#g3d)" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="64" letter-spacing="0.8" fill="url(#gFace)" stroke="#fad468" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke">Lily Bell </text>
+  <text x="20" y="101" filter="url(#m3d)" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="22" letter-spacing="11" fill="url(#gBevel)" stroke="#f5c954" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">MELODY</text>
 
-  <use href="#bigDiamond" transform="translate(27, 53.5) scale(0.84)"/>
-  <use href="#bigDiamond" transform="translate(58.5, 20) scale(0.86)"/>
-  <use href="#bigDiamond" transform="translate(132.5, 23) scale(0.86)"/>
-  <use href="#bigDiamond" transform="translate(199, 19) scale(0.84)"/>
-  <use href="#bigDiamond" transform="translate(101.2, 88) scale(0.82)"/>
+  <use href="#inDia" transform="translate(27.5, 38.5) scale(0.88)"/>
+  <use href="#inDia" transform="translate(56.5, 37.5) scale(0.82)"/>
+  <use href="#inDia" transform="translate(95.5, 55.5) scale(0.86)"/>
+  <use href="#inDia" transform="translate(138.0, 36.5) scale(0.88)"/>
+  <use href="#inDia" transform="translate(189.2, 44.0) scale(0.82)"/>
+  <use href="#inDia" transform="translate(205.2, 44.0) scale(0.82)"/>
+  <use href="#inDia" transform="translate(24.2, 91.5) scale(0.56)"/>
+  <use href="#inDia" transform="translate(78.8, 95.5) scale(0.54)"/>
+  <use href="#inDia" transform="translate(134.8, 92.0) scale(0.56)"/>
 </svg>

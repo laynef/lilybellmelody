@@ -1,14 +1,14 @@
 {
   "id": "/",
-  "name": "Lily Bell Melody — Official Music, Silver & Gold Affirmations",
+  "name": "Lily Bell Melody — Official Music, Affirmations & Sanctuary",
   "short_name": "Lily Bell",
-  "description": "Official silver foil & 24k gold music, luxury poolside cinema, abundance affirmations, and artwork gallery of Los Angeles artist Lily Bell.",
+  "description": "Official music sanctuary, luxury poolside cinema, abundance affirmations, and 23-piece artwork gallery of Los Angeles artist Lily Bell.",
   "lang": "en-US",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#cfd7e3",
+  "background_color": "#eef3fa",
   "theme_color": "#825600",
   "categories": [
     "music",

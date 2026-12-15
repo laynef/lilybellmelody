@@ -1,16 +1,16 @@
 # Lily Bell Melody
 
-> Official website for Los Angeles recording artist Lily Bell (https://lilybellmelody.com/), featuring music releases, Infinity Pool & Beverly Hills cinema reels, a 24-piece visual artwork gallery, a Sterling Silver & 24k Gold keepsake postcard studio, and a client-side Interactive AI Affirmation & Guided Meditation Composer.
+> Official website for Los Angeles recording artist Lily Bell (https://lilybellmelody.com/), featuring music releases, Infinity Pool & Beverly Hills cinema reels, a 23-piece visual artwork gallery, a keepsake postcard studio, and an Interactive Affirmations & Guided Meditations Studio.
 
 ## Releases & Singles
 - **Living in a Dream**: Flagship single anchored in prosperity mindset and Los Angeles visual storytelling (`#music`).
 - **Vision Dancing**: Upbeat pop-dance single with animated beach duet video (`#vision-pop`).
 - **Living in Los Angeles**: Palm-lined Beverly Hills and coastal dusk short (`#music`).
-- **Wealth & Abundance Affirmations & Guided Meditations**: Interactive AI intention composer (`#affirmations`) with live ambient synth pairing and upcoming recorded commercial studio editions.
+- **Wealth & Abundance Affirmations & Guided Meditations**: Personalized intention ritual studio (`#affirmations`) with ambient music pairing and upcoming recorded studio editions.
 
 ## Cinema & Media
 - [90-Second Combined Story Film & 4 HD Reels](https://lilybellmelody.com/#cinema): *Poolside Paradise*, *Golden Hour in Los Angeles*, *Dream Closet & Bouquet Suite*, and *Villa After Dusk*.
-- [Complete 24-Art Lookbook](https://lilybellmelody.com/#lookbook): Song covers, pop-art editions, portraits, and standalone skyline visual artwork (*Velvet Light*).
+- [Complete 23-Art Lookbook](https://lilybellmelody.com/#lookbook): Song covers, pop-art editions, architectural villa scenes, and portraits.
 
 ## Feeds & Discovery
 - [Sitemap XML](https://lilybellmelody.com/sitemap.xml)

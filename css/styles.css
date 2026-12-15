@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Lily Bell Melody — Silver Foil, Gold & Diamonds Luxury Stylesheet
+   Lily Bell Melody — Luxury Metallic Stylesheet
    ========================================================================== */
 
 /* Self-hosted Web Fonts (Zero third-party font dependency) */
@@ -47,30 +47,30 @@
 
 :root {
   color-scheme: light;
-  --bg-base: #cfd7e3;
-  --bg-elevated: #e5ebf3;
-  --bg-tint: #bbc6d7;
-  --bg-lilac: #dde4ef;
+  --bg-base: #eef3fa;
+  --bg-elevated: #f9fbff;
+  --bg-tint: #dde6f3;
+  --bg-lilac: #ffffff;
   --foil-url: url('../assets/brand/silver-foil.webp');
   --silver-foil-url: url('../assets/brand/silver-foil.webp');
   --gold-foil-url: url('../assets/brand/gold-foil.webp');
-  --surface-glass: rgba(220, 228, 240, 0.72);
-  --surface-glass-strong: rgba(230, 237, 247, 0.80);
+  --surface-glass: rgba(246, 249, 255, 0.72);
+  --surface-glass-strong: rgba(252, 253, 255, 0.86);
   --surface-foil-glass:
-    linear-gradient(155deg, rgba(236, 242, 250, 0.78) 0%, rgba(208, 217, 231, 0.74) 100%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(228, 236, 248, 0.44) 38%, rgba(255, 255, 255, 0.74) 66%, rgba(218, 228, 242, 0.52) 100%),
     var(--silver-foil-url);
-  --ink: #0f131a;
-  --ink-muted: #2b3444;
+  --ink: #0c1018;
+  --ink-muted: #242d3d;
   --accent: #7a5200;
   --accent-ink: #171002;
   --accent-bright: #e7ba4b;
-  --accent-2: #475569;
+  --accent-2: #3a4659;
   --gold: #b8860b;
   --gold-glow: #fff0a8;
-  --border-soft: rgba(118, 132, 154, 0.44);
+  --border-soft: rgba(255, 255, 255, 0.88);
   --border-strong: rgba(168, 126, 28, 0.62);
-  --shadow-dream: 0 24px 56px -18px rgba(15, 19, 26, 0.30), 0 4px 18px rgba(184, 134, 11, 0.18);
-  --shadow-card: 0 12px 30px -12px rgba(15, 19, 26, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.72);
+  --shadow-dream: 0 24px 56px -18px rgba(15, 23, 42, 0.24), 0 4px 18px rgba(184, 134, 11, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --shadow-card: 0 14px 34px -12px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.86), inset 0 1px 0 rgba(255, 255, 255, 0.94);
   --radius-sm: 0.75rem;
   --radius-md: 1.25rem;
   --radius-lg: 2rem;
@@ -82,28 +82,28 @@
   --focus-ring: 0 0 0 3px #f8fafc, 0 0 0 5px #7a5200;
 }
 
-/* Interactive Luxury Palette Themes (Silver Foil Foundation) */
+/* Interactive Glamorous Metallic Themes */
 html[data-era="vision"] {
-  --bg-base: #d4dbe6;
-  --bg-elevated: #e8edf5;
-  --bg-tint: #c3ccd9;
-  --bg-lilac: #efe1b8;
+  --bg-base: #f0f4fa;
+  --bg-elevated: #ffffff;
+  --bg-tint: #e2eaf6;
+  --bg-lilac: #fff4d2;
   --foil-url: url('../assets/brand/silver-foil.webp');
-  --surface-glass: rgba(226, 232, 242, 0.74);
-  --surface-glass-strong: rgba(236, 241, 248, 0.82);
+  --surface-glass: rgba(249, 251, 255, 0.76);
+  --surface-glass-strong: rgba(255, 255, 255, 0.88);
   --surface-foil-glass:
-    linear-gradient(155deg, rgba(238, 242, 248, 0.78) 0%, rgba(214, 222, 234, 0.74) 100%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(235, 240, 249, 0.48) 42%, rgba(255, 248, 224, 0.62) 100%),
     var(--silver-foil-url);
   --accent: #724900;
   --accent-ink: #171002;
   --accent-bright: #f0c250;
-  --accent-2: #475569;
+  --accent-2: #3a4659;
   --gold: #b8860b;
   --gold-glow: #fff3b8;
   --border-strong: rgba(184, 134, 11, 0.78);
 }
 
-html[data-era="velvet"] {
+html[data-era="midnight"] {
   color-scheme: dark;
   --bg-base: #0b0d13;
   --bg-elevated: #141824;
@@ -160,9 +160,9 @@ body {
   overflow-x: clip;
   background-color: var(--bg-base);
   background-image:
-    radial-gradient(65rem 42rem at 8% -5%, color-mix(in oklab, var(--bg-lilac) 30%, transparent), transparent 65%),
-    radial-gradient(58rem 38rem at 92% 12%, color-mix(in oklab, var(--bg-tint) 34%, transparent), transparent 65%),
-    linear-gradient(180deg, color-mix(in oklab, var(--bg-base) 20%, transparent) 0%, color-mix(in oklab, var(--bg-base) 32%, transparent) 100%),
+    radial-gradient(65rem 42rem at 8% -5%, color-mix(in oklab, var(--bg-lilac) 26%, transparent), transparent 65%),
+    radial-gradient(58rem 38rem at 92% 12%, color-mix(in oklab, var(--bg-tint) 22%, transparent), transparent 65%),
+    linear-gradient(135deg, color-mix(in oklab, #ffffff 18%, transparent) 0%, color-mix(in oklab, var(--bg-base) 12%, transparent) 100%),
     var(--foil-url);
   background-size: auto, auto, auto, 380px 380px;
   background-repeat: no-repeat, no-repeat, no-repeat, repeat;
@@ -329,14 +329,14 @@ a {
 
 .brand-logo-svg {
   display: block;
-  width: clamp(6.9rem, 18vw, 9.2rem);
+  width: clamp(7.2rem, 18vw, 9.6rem);
   height: auto;
   flex-shrink: 0;
   transition: transform 0.25s ease, width 0.25s ease;
 }
 
 .site-header.is-condensed .brand-logo-svg {
-  width: clamp(6.4rem, 15vw, 8.2rem);
+  width: clamp(6.6rem, 15vw, 8.6rem);
 }
 
 .brand-link:hover .brand-logo-svg {
@@ -386,8 +386,13 @@ a {
   gap: 0.25rem;
   padding: 0.22rem;
   border-radius: var(--radius-pill);
-  background: color-mix(in oklab, var(--bg-tint) 65%, var(--bg-elevated));
-  border: 1px solid var(--border-soft);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(236, 242, 251, 0.86));
+  border: 1px solid rgba(184, 134, 11, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+html[data-era="midnight"] .era-pills {
+  background: color-mix(in oklab, var(--bg-tint) 80%, var(--bg-elevated));
 }
 
 .era-pill {
@@ -490,15 +495,25 @@ a {
 }
 
 .btn-glass {
-  background: var(--surface-glass-strong);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 241, 250, 0.84) 100%);
   color: var(--ink);
   border-color: var(--border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
 }
 
 .btn-glass:hover {
-  background: var(--bg-elevated);
+  background: #ffffff;
   border-color: var(--accent);
+}
+
+html[data-era="midnight"] .btn-glass {
+  background: rgba(20, 24, 35, 0.88);
+  color: #f8fafc;
+}
+
+html[data-era="midnight"] .btn-glass:hover {
+  background: rgba(30, 36, 52, 0.96);
 }
 
 .btn-sm {
@@ -524,13 +539,19 @@ a {
   max-width: 100%;
   padding: 0.35rem 0.9rem;
   border-radius: var(--radius-pill);
-  background: color-mix(in oklab, var(--accent) 12%, var(--bg-elevated));
-  border: 1px solid var(--border-soft);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(236, 242, 251, 0.86) 100%);
+  border: 1px solid rgba(184, 134, 11, 0.38);
   color: var(--accent);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+html[data-era="midnight"] .eyebrow {
+  background: rgba(235, 192, 88, 0.14);
+  border-color: rgba(235, 192, 88, 0.42);
 }
 
 /* ==========================================================================
@@ -566,11 +587,11 @@ a {
   inset: 0;
   z-index: -2;
   background:
-    radial-gradient(50rem 40rem at 20% 25%, rgba(226, 234, 246, 0.72), rgba(212, 221, 235, 0.34) 55%, rgba(207, 215, 227, 0.52)),
-    linear-gradient(180deg, rgba(226, 234, 246, 0.24) 0%, rgba(207, 215, 227, 0.42) 70%, color-mix(in oklab, var(--bg-base) 72%, transparent) 100%);
+    radial-gradient(50rem 40rem at 20% 25%, rgba(255, 255, 255, 0.62), rgba(235, 241, 250, 0.32) 55%, rgba(238, 243, 250, 0.44)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(238, 243, 250, 0.36) 70%, color-mix(in oklab, var(--bg-base) 60%, transparent) 100%);
 }
 
-html[data-era="velvet"] .hero-veil {
+html[data-era="midnight"] .hero-veil {
   background:
     radial-gradient(50rem 40rem at 20% 25%, rgba(18, 22, 34, 0.82), rgba(11, 13, 19, 0.58) 60%),
     linear-gradient(180deg, rgba(11, 13, 19, 0.36) 0%, rgba(11, 13, 19, 0.82) 76%, color-mix(in oklab, var(--bg-base) 90%, transparent) 100%);
@@ -612,7 +633,7 @@ html[data-era="velvet"] .hero-veil {
   box-shadow: var(--shadow-dream), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-html[data-era="velvet"] .hero-copy {
+html[data-era="midnight"] .hero-copy {
   border-color: rgba(235, 192, 88, 0.45);
   box-shadow: var(--shadow-dream), inset 0 1px 0 rgba(255, 240, 168, 0.14);
 }
@@ -636,7 +657,7 @@ html[data-era="velvet"] .hero-copy {
   color: transparent;
 }
 
-html[data-era="velvet"] .hero-title em {
+html[data-era="midnight"] .hero-title em {
   background: linear-gradient(135deg, #fff3ba 0%, #eec259 50%, #f8fafc 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -901,24 +922,23 @@ html[data-era="velvet"] .hero-title em {
   border: 1px solid rgba(184, 134, 11, 0.34);
 }
 
-html[data-era="velvet"] .era-card.is-gold .era-tag {
+html[data-era="midnight"] .era-card.is-gold .era-tag {
   background: rgba(235, 192, 88, 0.16);
   color: #f3c85c;
   border-color: rgba(235, 192, 88, 0.4);
 }
 
-.era-card.is-velvet {
-  background:
-    linear-gradient(155deg, rgba(21, 25, 36, 0.94) 0%, rgba(11, 13, 19, 0.96) 100%),
-    url('../assets/brand/silver-foil-dark.webp');
+.era-card.is-platinum {
+  background: var(--surface-foil-glass);
   background-size: auto, 340px 340px;
-  color: #f8fafc;
-  border-color: rgba(235, 192, 88, 0.48);
+  color: var(--ink);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-card), inset 0 0 0 1px rgba(184, 134, 11, 0.28);
 }
 
-.era-card.is-velvet .era-desc,
-.era-card.is-velvet .era-tags {
-  color: #cfd6e4;
+.era-card.is-platinum .era-desc,
+.era-card.is-platinum .era-tags {
+  color: var(--ink-muted);
 }
 
 .era-cover-wrap {
@@ -954,7 +974,13 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
   color: var(--accent);
 }
 
-.era-card.is-velvet .era-tag {
+.era-card.is-platinum .era-tag {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(235, 241, 250, 0.85));
+  color: var(--accent);
+  border: 1px solid rgba(184, 134, 11, 0.36);
+}
+
+html[data-era="midnight"] .era-card.is-platinum .era-tag {
   background: rgba(235, 192, 88, 0.18);
   color: #f3c85c;
 }
@@ -1095,13 +1121,11 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
   margin-top: 2rem;
   padding: clamp(1.15rem, 3vw, 2.2rem);
   border-radius: var(--radius-lg);
-  background:
-    linear-gradient(145deg, rgba(20, 24, 35, 0.94) 0%, rgba(12, 14, 21, 0.96) 100%),
-    url('../assets/brand/silver-foil-dark.webp');
-  background-size: auto, 380px 380px;
-  border: 1px solid rgba(235, 192, 88, 0.52);
-  color: #f8fafc;
-  box-shadow: var(--shadow-dream);
+  background: var(--surface-foil-glass);
+  background-size: auto, 360px 360px;
+  border: 1.5px solid rgba(184, 134, 11, 0.68);
+  color: var(--ink);
+  box-shadow: var(--shadow-dream), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.35rem;
@@ -1116,7 +1140,7 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
 }
 
 .affirmations-studio :focus-visible {
-  outline: 3px solid #ffe89e;
+  outline: 3px solid #7a5200;
   outline-offset: 3px;
 }
 
@@ -1128,24 +1152,18 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
   gap: 1rem;
 }
 
-.affirmations-studio .eyebrow {
-  background: rgba(235, 192, 88, 0.16);
-  border-color: rgba(235, 192, 88, 0.45);
-  color: #f3c85c;
-}
-
 .affirmations-head h3 {
   margin: 0.55rem 0 0;
   font-family: var(--font-display);
   font-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.35rem);
   line-height: 1.08;
-  color: #f8fafc;
+  color: var(--ink);
 }
 
 .affirmations-lead {
   margin: 0;
   max-width: 66ch;
-  color: #cfd6e4;
+  color: var(--ink-muted);
   font-size: 0.96rem;
 }
 
@@ -1164,8 +1182,9 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
 .affirmation-item {
   padding: 1.1rem 1.2rem;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(235, 192, 88, 0.28);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(238, 243, 252, 0.72) 100%);
+  border: 1px solid rgba(184, 134, 11, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
@@ -1176,8 +1195,8 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
 
 .affirmation-item:hover,
 .affirmation-item[aria-pressed="true"] {
-  background: rgba(235, 192, 88, 0.12);
-  border-color: rgba(235, 192, 88, 0.72);
+  background: linear-gradient(135deg, rgba(255, 252, 238, 0.96) 0%, rgba(248, 236, 198, 0.86) 100%);
+  border-color: rgba(184, 134, 11, 0.82);
 }
 
 .affirmation-item-tag {
@@ -1185,30 +1204,31 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #f3c85c;
+  color: var(--accent);
 }
 
 .affirmation-item strong {
   font-family: var(--font-display);
   font-size: 1.32rem;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .affirmation-item p {
   margin: 0;
   font-size: 0.88rem;
-  color: #cbd5e1;
+  color: var(--ink-muted);
 }
 
-/* Interactive AI Affirmation & Meditation Composer */
+/* Interactive Affirmation & Meditation Ritual Studio */
 .ai-composer {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.1rem;
   padding: clamp(0.95rem, 2.5vw, 1.2rem);
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(235, 192, 88, 0.42);
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(184, 134, 11, 0.44);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
   min-width: 0;
 }
 
@@ -1226,18 +1246,18 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
 }
 
 .affirmations-studio .field-group label {
-  color: #f3c85c;
+  color: var(--accent);
 }
 
 .affirmations-studio .field-group input,
 .affirmations-studio .field-group select {
-  background: rgba(11, 13, 19, 0.9);
-  border-color: rgba(235, 192, 88, 0.48);
-  color: #f8fafc;
+  background: #ffffff;
+  border-color: rgba(184, 134, 11, 0.55);
+  color: var(--ink);
 }
 
 .affirmations-studio .field-group input::placeholder {
-  color: #94a3b8;
+  color: #5b677d;
 }
 
 .ai-chip-row {
@@ -1250,7 +1270,7 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
 .ai-chip-label {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #cbd5e1;
+  color: var(--ink-muted);
   margin-right: 0.25rem;
 }
 
@@ -1258,9 +1278,9 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
   min-block-size: 2.25rem;
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(235, 192, 88, 0.4);
-  background: rgba(255, 255, 255, 0.06);
-  color: #f8fafc;
+  border: 1px solid rgba(184, 134, 11, 0.45);
+  background: linear-gradient(135deg, #ffffff 0%, #eaf0f8 100%);
+  color: var(--ink);
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
@@ -1268,8 +1288,8 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
 }
 
 .ai-chip:hover {
-  background: rgba(235, 192, 88, 0.2);
-  border-color: #f3c85c;
+  background: linear-gradient(135deg, #fffbe6 0%, #f7dfa0 100%);
+  border-color: #9f6f0c;
 }
 
 .ai-output-card {
@@ -1277,8 +1297,10 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
   gap: 0.9rem;
   padding: 1.25rem;
   border-radius: var(--radius-md);
-  background: linear-gradient(155deg, rgba(16, 20, 29, 0.96), rgba(28, 25, 19, 0.92));
-  border: 1px solid rgba(235, 192, 88, 0.56);
+  background: var(--surface-foil-glass);
+  background-size: auto, 320px 320px;
+  border: 1.5px solid rgba(184, 134, 11, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .ai-output-head {
@@ -1293,15 +1315,15 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
-  color: #ffe89e;
+  color: var(--ink);
 }
 
 .ai-breath-pill {
   padding: 0.3rem 0.8rem;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(235, 192, 88, 0.48);
-  background: rgba(235, 192, 88, 0.14);
-  color: #ffe89e;
+  border: 1px solid rgba(184, 134, 11, 0.55);
+  background: rgba(255, 248, 224, 0.85);
+  color: #6e4700;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -1311,7 +1333,7 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
 .ai-script-closing {
   margin: 0;
   font-size: 0.92rem;
-  color: #cbd5e1;
+  color: var(--ink-muted);
   line-height: 1.55;
 }
 
@@ -1320,14 +1342,14 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
   padding-left: 1.25rem;
   display: grid;
   gap: 0.55rem;
-  color: #f8fafc;
+  color: var(--ink);
   font-size: 0.98rem;
   font-weight: 600;
   line-height: 1.5;
 }
 
 .ai-affirmations-list li::marker {
-  color: #eec259;
+  color: #9e6a08;
   font-weight: 800;
 }
 
@@ -1340,14 +1362,51 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
 
 .ai-output-actions .btn-glass,
 .affirmations-actions .btn-glass {
-  background: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
-  border-color: rgba(235, 192, 88, 0.45);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 241, 250, 0.84) 100%);
+  color: var(--ink);
+  border-color: rgba(184, 134, 11, 0.45);
 }
 
 .ai-output-actions .btn-glass:hover,
 .affirmations-actions .btn-glass:hover {
-  background: rgba(235, 192, 88, 0.18);
+  background: #ffffff;
+  border-color: #9f6f0c;
+}
+
+html[data-era="midnight"] .affirmation-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(235, 192, 88, 0.34);
+}
+
+html[data-era="midnight"] .affirmation-item:hover,
+html[data-era="midnight"] .affirmation-item[aria-pressed="true"] {
+  background: rgba(235, 192, 88, 0.14);
+}
+
+html[data-era="midnight"] .ai-composer {
+  background: rgba(14, 18, 28, 0.72);
+}
+
+html[data-era="midnight"] .affirmations-studio .field-group input,
+html[data-era="midnight"] .affirmations-studio .field-group select {
+  background: rgba(11, 13, 19, 0.92);
+  color: #f8fafc;
+}
+
+html[data-era="midnight"] .ai-chip {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+}
+
+html[data-era="midnight"] .ai-breath-pill {
+  background: rgba(235, 192, 88, 0.16);
+  color: #ffe89e;
+}
+
+html[data-era="midnight"] .ai-output-actions .btn-glass,
+html[data-era="midnight"] .affirmations-actions .btn-glass {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
 }
 
 .affirmations-actions {
@@ -1392,23 +1451,24 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
 }
 
 .parallax-wrapper.chapter-midnight {
-  background:
-    radial-gradient(circle at 80% 20%, rgba(235, 192, 88, 0.22), transparent 55%),
-    linear-gradient(145deg, rgba(20, 24, 35, 0.94) 0%, rgba(11, 13, 19, 0.96) 100%),
-    url('../assets/brand/silver-foil-dark.webp');
-  background-size: auto, auto, 380px 380px;
-  color: #f8fafc;
-  border-color: rgba(235, 192, 88, 0.46);
+  background: var(--surface-foil-glass);
+  background-size: auto, 360px 360px;
+  color: var(--ink);
+  border: 1.5px solid rgba(184, 134, 11, 0.62);
 }
 
 .parallax-wrapper.chapter-midnight .chapter-copy p {
-  color: #cfd6e4;
+  color: var(--ink-muted);
 }
 
-.parallax-wrapper.chapter-midnight .eyebrow {
-  background: rgba(235, 192, 88, 0.16);
-  border-color: rgba(235, 192, 88, 0.42);
-  color: #f3c85c;
+.parallax-wrapper.chapter-midnight .parallax-layer {
+  background: var(--bg-elevated);
+  border-color: var(--border-soft);
+}
+
+.parallax-wrapper.chapter-midnight .parallax-layer figcaption {
+  background: var(--surface-glass-strong);
+  color: var(--ink);
 }
 
 .chapter-copy {
@@ -1453,11 +1513,6 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
   cursor: pointer;
 }
 
-.chapter-midnight .parallax-layer {
-  background: rgba(15, 18, 26, 0.92);
-  border-color: rgba(235, 192, 88, 0.36);
-}
-
 .parallax-layer picture {
   flex: 1 1 auto;
   display: block;
@@ -1481,11 +1536,6 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
   font-weight: 700;
   background: var(--surface-glass-strong);
   color: var(--ink);
-}
-
-.chapter-midnight .parallax-layer figcaption {
-  background: rgba(15, 18, 26, 0.9);
-  color: #f8fafc;
 }
 
 /* Native CSS Scroll-Driven Parallax + Entry/Exit Reveals */
@@ -1793,13 +1843,17 @@ html[data-era="velvet"] .era-card.is-gold .era-tag {
   min-block-size: 2.55rem;
   padding: 0.45rem 1.05rem;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-soft);
-  background: var(--surface-glass-strong);
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(236, 242, 251, 0.84) 100%);
   color: var(--ink);
   font-weight: 700;
   font-size: 0.85rem;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+html[data-era="midnight"] .filter-btn {
+  background: var(--surface-glass-strong);
 }
 
 .filter-btn[aria-pressed="true"] {
@@ -2306,10 +2360,15 @@ dialog[open]:where(:not([data-closing]))::backdrop {
   display: block;
   padding: 0.8rem 1rem;
   border-radius: var(--radius-md);
-  background: var(--bg-tint);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(236, 242, 251, 0.84) 100%);
+  border: 1px solid var(--border-soft);
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
+}
+
+html[data-era="midnight"] .mobile-nav-list a {
+  background: var(--bg-tint);
 }
 
 /* ==========================================================================
@@ -2331,7 +2390,7 @@ dialog[open]:where(:not([data-closing]))::backdrop {
 
 .footer-logo-svg {
   display: block;
-  width: clamp(13rem, 32vw, 17.5rem);
+  width: clamp(14rem, 34vw, 18.5rem);
   height: auto;
   filter: drop-shadow(0 8px 22px rgba(15, 19, 26, 0.22));
 }

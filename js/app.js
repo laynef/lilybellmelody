@@ -13,8 +13,7 @@
   // --------------------------------------------------------------------------
   const ARTWORKS = [
     { slug: 'living-in-a-dream-cover', title: 'Living in a Dream — Single Cover', cat: 'covers', label: 'Single Cover', desc: 'Golden hour palm avenue in Los Angeles illuminated by an ethereal winged fairy scattering stardust above Living in a Dream.' },
-    { slug: 'living-in-a-dream-poster', title: 'Living in a Dream — Vertical Poster', cat: 'covers', label: 'Single Cover', desc: 'Vertical edition artwork for Living in a Dream featuring tall California palms at sunset and golden fairy shimmer.' },
-    { slug: 'velvet-light-cover', title: 'Velvet Light — Neon Skyline Artwork', cat: 'visuals', label: 'Visual Art', desc: 'Standalone midnight skyline artwork with glowing magenta, peach, and electric cyan light ribbons — separated from music per Lily Bell.' },
+    { slug: 'living-in-a-dream-poster', title: 'Living in a Dream — Vertical Poster', cat: 'covers', label: 'Single Cover', desc: 'Vertical edition artwork for Living in a Dream featuring tall California palms at sunset and golden sparkle.' },
     { slug: 'vision-dancing-daisy-collage', title: 'Vision Dancing — Official Cover (Daisy Pop)', cat: 'covers pop', label: 'Official Song Cover', desc: 'Official cover artwork for Vision Dancing featuring Lily Bell wearing a denim jacket with white daisies woven through her hair and glowing neon notes.' },
     { slug: 'vision-dancing-comic-spread', title: 'Vision Dancing — 6-Panel Comic Spread', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Vibrant multi-panel pop comic spread showing Lily Bell in a pastel rainbow dress surrounded by DANCE! and WOWE! bursts.' },
     { slug: 'vision-dancing-sunburst', title: 'Vision Dancing — Sunburst Portrait', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Smiling pop-art portrait of Lily Bell with daisies in her hair, daisy-embroidered denim, and glowing treble clefs.' },
@@ -61,7 +60,7 @@
       subtitle: 'Lily Bell · Midnight Suite',
       src: 'assets/audio/villa-dream.mp3',
       cover: 'assets/images/twilight-villa-arrival-640.webp',
-      era: 'velvet',
+      era: 'midnight',
     },
     {
       id: 'dream-closet',
@@ -303,7 +302,7 @@
   const ERA_THEME_COLORS = {
     dream: '#825600',
     vision: '#b5841c',
-    velvet: '#0b0d13'
+    midnight: '#0b0d13'
   };
 
   function runViewTransition(updateFn) {
@@ -345,7 +344,7 @@
 
   try {
     const savedEra = localStorage.getItem('lilybell-era');
-    if (savedEra && ['dream', 'vision', 'velvet'].includes(savedEra)) {
+    if (savedEra && ['dream', 'vision', 'midnight'].includes(savedEra)) {
       setEra(savedEra);
     }
   } catch {
@@ -369,10 +368,10 @@
     let lastFrameTime = 0;
     let pageVisible = !document.hidden;
 
-    const isDarkTheme = () => document.documentElement.getAttribute('data-era') === 'velvet';
-    const goldDustPalette = ['#fff5be', '#ffe066', '#f3c85c', '#eec259', '#d49b1a', '#b8860b'];
+    const isDarkTheme = () => document.documentElement.getAttribute('data-era') === 'midnight';
+    const goldDustPalette = ['#d49b1a', '#b8860b', '#e5ad22', '#9c6b06', '#f3c85c', '#ffe282'];
     const goldDustDark = ['#fff8cc', '#ffe89e', '#f3c85c', '#e7ba4b', '#d49b1a'];
-    const silverStarLight = ['#ffffff', '#e2e8f0', '#94a3b8'];
+    const silverStarLight = ['#ffffff', '#eef4fc', '#cbd5e1', '#f3c85c'];
     const silverStarDark = ['#ffffff', '#eef2f8', '#cbd5e1'];
 
     function resizeCanvas() {
@@ -615,6 +614,9 @@
       }
       ctx.closePath();
       ctx.fill();
+      ctx.lineWidth = 0.6;
+      ctx.strokeStyle = isDarkTheme() ? 'rgba(255, 255, 255, 0.24)' : 'rgba(138, 94, 10, 0.36)';
+      ctx.stroke();
       ctx.restore();
     }
 
@@ -745,7 +747,7 @@
     if (sparkleToggleBtn) {
       sparkleToggleBtn.addEventListener('click', () => {
         sparklesUserEnabled = !sparklesUserEnabled;
-        sparkleToggleBtn.textContent = sparklesUserEnabled ? 'Pause Celestial Sky' : 'Play Celestial Sky';
+        sparkleToggleBtn.textContent = sparklesUserEnabled ? 'Pause Shimmer' : 'Play Shimmer';
         if (sparklesUserEnabled) startSparkles();
         else stopSparkles();
       });
@@ -1264,7 +1266,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 11. Interactive AI Affirmation & Guided Meditation Composer
+  // 11. Interactive Guided Affirmations & Meditations Studio
   // --------------------------------------------------------------------------
   const aiForm = document.getElementById('ai-composer-form');
   const aiInput = document.getElementById('ai-intention-input');
@@ -1325,8 +1327,8 @@
         closing: 'Take one steady breath in gratitude for the discipline you already embody.',
       },
       rest: {
-        label: 'Midnight Sterling Evening Unwind',
-        intro: (focus) => `Dim your surroundings beneath silver moonlight. Release today’s noise and soften your attention around ${focus}.`,
+        label: 'Midnight Evening Unwind',
+        intro: (focus) => `Dim your surroundings beneath calm evening light. Release today’s noise and soften your attention around ${focus}.`,
         lines: (focus) => [
           `Everything required of me today is complete; I surrender stress and rest peacefully with ${focus}.`,
           'My mind slows effortlessly while deep sleep restores my focus, creativity, and energy.',
@@ -1349,9 +1351,9 @@
         return 'Prosperity Focus · 24k Gold Series';
       }
       if (/sleep|rest|night|calm|peace|anxiety|stress|heal|meditat/.test(lower)) {
-        return 'Evening Rest · Sterling Moon Series';
+        return 'Evening Rest · Signature Series';
       }
-      return 'Personalized · Silver & Gold Studio';
+      return 'Personalized · Lily Bell Edition';
     }
 
     function renderAiSession() {
