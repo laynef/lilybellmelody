@@ -839,7 +839,7 @@
     }
     const heroBtn = document.getElementById('hero-play-btn');
     if (heroBtn) {
-      heroBtn.textContent = isPlaying ? 'Pause Music' : 'Drop the Needle · Play Music';
+      heroBtn.textContent = isPlaying ? 'Pause Music' : '▶ Play Music';
     }
     const headerBtn = document.getElementById('header-sound-btn');
     if (headerBtn) {

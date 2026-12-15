@@ -25,10 +25,22 @@ test('Site Integrity: brand copy, no Velvet Light, no AI affirmation claims, no 
     /created\s+(by|using|with)\s+ai/i,
     /\bai[- ]generated/i,
     /affirmations\s+ai/i,
+    /ai\s+affirmations/i,
     /silver\s*foil/i,
     /gold\s*diamonds/i,
+    /gold\s*&\s*diamonds/i,
     /3d\s*gold\s*diamond/i,
-    /sun\s*moon\s*pha[sr]es/i,
+    /sun.*moon\s*pha[sr]es/i,
+    /ready\s*release/i,
+    /no\s*changes\s*needed/i,
+    /ready\s*song/i,
+    /1:51\s*ready\s*video/i,
+    /liked\s*pictures/i,
+    /midnight\s*sterling/i,
+    /from\s+beverly\s+hills\s+palms/i,
+    /executed\s+on/i,
+    /pause\s*celestial\s*sky/i,
+    /poolside\s*cinema\s*&\s*affirmations/i,
   ];
 
   // Ensure orphaned Velvet Light image files were purged from assets/
