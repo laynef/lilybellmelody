@@ -5,3 +5,5 @@
 A457487C-D20B-4300-BCC2-93C2830845AC.jpeg
 assets/manifest.json
 .firebase/
+node_modules/
+coverage/

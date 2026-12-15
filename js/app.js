@@ -529,7 +529,7 @@
       const steps = 28;
 
       ctx.save();
-      ctx.globalAlpha = m.alpha ?? 0.85;
+      ctx.globalAlpha = m.alpha;
       ctx.translate(m.x, m.y);
       ctx.rotate(-0.18);
 
@@ -597,7 +597,7 @@
 
     function drawCelestialStar(p, now) {
       const twinkle = 0.48 + 0.52 * Math.abs(Math.sin(now * 0.0034 + p.twinklePhase));
-      const arms = p.points || 4;
+      const arms = p.points;
       const outer = p.size * 2.15;
       const inner = p.size * 0.42;
 
@@ -786,7 +786,7 @@
   let eqRaf = null;
 
   function setupAnalyser() {
-    if (audioCtx || !audio) return;
+    if (audioCtx) return;
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -803,7 +803,7 @@
   }
 
   function animateEq() {
-    if (!audio || audio.paused) {
+    if (audio.paused) {
       eqBars.forEach((b) => { b.style.height = '20%'; });
       eqRaf = null;
       return;
@@ -878,7 +878,6 @@
   }
 
   async function playAudio(fromUserGesture = true) {
-    if (!audio) return;
     userExplicitlyPaused = false;
     // Pause any playing local video so audio tracks don't clash
     document.querySelectorAll('.cinema-video').forEach((v) => v.pause());
@@ -942,7 +941,7 @@
 
     // Attempt autoplay; if browser blocks unmuted autoplay, arm first-gesture unlock
     playAudio(false).then(() => {
-      if (audio.paused && !userExplicitlyPaused) {
+      if (audio.paused) {
         const unlockOnGesture = (e) => {
           if (userExplicitlyPaused) return;
           if (e.target.closest('.cinema-video') || e.target.closest('#dock-play-btn')) return;
@@ -1341,7 +1340,7 @@
     };
 
     function sanitizeFocus(raw) {
-      const cleaned = (raw || '').replace(/[\r\n<>]+/g, ' ').replace(/\s+/g, ' ').trim();
+      const cleaned = raw.replace(/[\r\n<>]+/g, ' ').replace(/\s+/g, ' ').trim();
       return cleaned.slice(0, 72) || 'financial abundance and serene confidence';
     }
 
@@ -1368,7 +1367,7 @@
       lastFullScript = `${tpl.label}. ${intro} ${lines.join(' ')} ${closing}`;
 
       if (aiOutputTitle) aiOutputTitle.textContent = `${tpl.label} · ${detectAutoThemeNote(focus)}`;
-      if (aiBreathPill && !isSpeakingSession) aiBreathPill.textContent = '4-4-6 Breath · Ready';
+      if (aiBreathPill) aiBreathPill.textContent = '4-4-6 Breath · Ready';
       if (aiScriptIntro) aiScriptIntro.textContent = intro;
       if (aiScriptClosing) aiScriptClosing.textContent = closing;
 
@@ -1421,7 +1420,6 @@
         stopSpokenSession();
         return;
       }
-      if (!lastFullScript) renderAiSession();
       isSpeakingSession = true;
       aiSpeakBtn.textContent = '■ Stop Guided Session';
       startBreathGuide();
@@ -1451,7 +1449,6 @@
     });
 
     aiCopyBtn?.addEventListener('click', async () => {
-      if (!lastFullScript) renderAiSession();
       try {
         await navigator.clipboard.writeText(lastFullScript);
         const orig = aiCopyBtn.textContent;
@@ -1474,10 +1471,7 @@
       const focus = sanitizeFocus(aiInput.value);
       const shortClaim = focus.length <= 32 ? `I Welcome ${focus} ✦` : '';
       const rawLine = shortClaim || fallbackSlogans[aiMode.value] || 'Living in a Dream · Abundance ✦';
-      const clipped = rawLine.length <= 44
-        ? rawLine
-        : rawLine.slice(0, 44).replace(/\s+\S*$/, '').trim();
-      studioQuote.value = clipped || rawLine.slice(0, 44);
+      studioQuote.value = rawLine.slice(0, 44);
       studioQuote.dispatchEvent(new Event('input'));
       document.getElementById('connect')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     });

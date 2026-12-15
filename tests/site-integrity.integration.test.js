@@ -1,0 +1,115 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { ROOT } = require('./harness');
+
+const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+
+test('Site Integrity: brand copy, no Velvet Light, no AI affirmation claims, no design-prompt captions', () => {
+  const docs = [
+    'index.html',
+    '404.html',
+    'css/styles.css',
+    'js/app.js',
+    'site.webmanifest',
+    'sitemap.xml',
+    'llms.txt',
+    'assets/brand/logo.svg',
+  ];
+
+  const forbidden = [
+    /velvet\s*light/i,
+    /created\s+(by|using|with)\s+ai/i,
+    /\bai[- ]generated/i,
+    /affirmations\s+ai/i,
+    /silver\s*foil/i,
+    /gold\s*diamonds/i,
+    /3d\s*gold\s*diamond/i,
+    /sun\s*moon\s*pha[sr]es/i,
+  ];
+
+  // Ensure orphaned Velvet Light image files were purged from assets/
+  const imgFiles = fs.readdirSync(path.join(ROOT, 'assets/images'));
+  assert.equal(imgFiles.some((f) => /velvet-light/i.test(f)), false, 'Orphaned velvet-light images should not exist');
+
+  for (const rel of docs) {
+    const text = read(rel);
+    // Allow CSS/JS asset filename reference silver-foil.webp / silver-foil-dark.webp in css/styles.css and sitemap? Wait: no silver-foil filenames in HTML visible text or SEO docs
+    const sanitized = rel === 'css/styles.css'
+      ? text.replace(/silver-foil(-dark)?\.webp/g, '')
+      : text;
+    for (const pattern of forbidden) {
+      assert.equal(
+        pattern.test(sanitized),
+        false,
+        `${rel} matched forbidden pattern ${pattern}`,
+      );
+    }
+  }
+});
+
+test('Site Integrity: index.html has unique IDs, valid JSON-LD (23 lookbook works), and all local asset URLs resolve', () => {
+  const html = read('index.html');
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(ids.length, new Set(ids).size, 'All HTML IDs must be unique');
+
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'JSON-LD script must exist');
+  const graph = JSON.parse(ldMatch[1])['@graph'];
+  const gallery = graph.find((node) => node['@type'] === 'ImageGallery');
+  assert.equal(gallery.numberOfItems, 23);
+
+  const cards = [...html.matchAll(/<article class="art-card[^"]*" data-cat="([^"]+)"/g)];
+  assert.equal(cards.length, 23);
+
+  // Verify every local asset referenced in HTML attributes exists on disk
+  const assetRefs = [...html.matchAll(/(?:src|poster|href)="(assets\/[^"]+)"/g)].map((m) => m[1]);
+  assert.ok(assetRefs.length > 40);
+  for (const rel of assetRefs) {
+    assert.equal(fs.existsSync(path.join(ROOT, rel)), true, `Missing asset referenced in HTML: ${rel}`);
+  }
+});
+
+test('Site Integrity: SVG 3D gold logos place diamonds inside letters and CSS preserves sterling silver foil across themes', () => {
+  const html = read('index.html');
+  const svg = read('assets/brand/logo.svg');
+  const css = read('css/styles.css');
+
+  for (const defId of ['hdrInDia', 'ftrInDia', 'hdrGExtrude', 'hdrMExtrude', 'ftrG3d', 'ftrM3d']) {
+    assert.equal(html.includes(`id="${defId}"`), true, `Missing SVG def #${defId} in index.html`);
+  }
+  assert.equal(svg.includes('id="inDia"'), true);
+  assert.equal(svg.includes('paint-order="stroke"'), true);
+  assert.equal(fs.existsSync(path.join(ROOT, 'assets/brand/silver-foil.webp')), true);
+  assert.equal(fs.existsSync(path.join(ROOT, 'assets/brand/silver-foil-dark.webp')), true);
+  assert.equal(fs.existsSync(path.join(ROOT, 'assets/brand/og-cover.jpg')), true);
+
+  // Ensure shiny silver base foundation (no leftover velvet era selector)
+  assert.equal(css.includes('[data-era="velvet"]'), false);
+  assert.equal(css.includes('silver-foil.webp'), true);
+  assert.equal(css.includes('silver-foil-dark.webp'), true);
+});
+
+test('Site Integrity: manifest, sitemap, robots, and llms.txt are valid and point to production origin', () => {
+  const manifest = JSON.parse(read('site.webmanifest'));
+  assert.equal(manifest.name, 'Lily Bell Melody — Official Music, Affirmations & Sanctuary');
+  assert.equal(manifest.short_name, 'Lily Bell');
+  for (const icon of manifest.icons) {
+    const clean = icon.src.replace(/^\//, '');
+    assert.equal(fs.existsSync(path.join(ROOT, clean)), true, `Missing icon ${clean}`);
+  }
+
+  const sitemap = read('sitemap.xml');
+  assert.equal(sitemap.includes('<loc>https://lilybellmelody.com/</loc>'), true);
+  assert.equal(sitemap.includes('velvet-light-cover'), false);
+
+  const robots = read('robots.txt');
+  assert.equal(robots.includes('https://lilybellmelody.com/sitemap.xml'), true);
+
+  const llms = read('llms.txt');
+  assert.equal(llms.includes('23-piece'), true);
+  assert.equal(/\bAI\b/.test(llms), false);
+});
