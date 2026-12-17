@@ -157,12 +157,39 @@ test('Features Integration: Music jukebox, blocked autoplay first-gesture unlock
     // Step equalizer RAF using AnalyserNode
     h2.stepRaf(50);
 
-    // Cinema video play pauses audio cleanly
-    const vid = h2.document.querySelector('.cinema-video');
+    // Muted autoplaying cinema reel keeps jukebox playing; unmuting or playing unmuted pauses jukebox
+    const vids = [...h2.document.querySelectorAll('.cinema-video')];
+    const vid = vids[0];
+    const vid2 = vids[1];
+    vid.muted = true;
+    vid.pausedState = false;
+    vid.dispatchEvent(new h2.window.Event('play'));
+    assert.equal(audio.paused, false);
+
+    // Unmuting an active reel pauses jukebox; volumechange while paused keeps audio playing
+    vid2.muted = true;
+    vid2.pausedState = true;
+    vid2.dispatchEvent(new h2.window.Event('volumechange'));
+    assert.equal(audio.paused, false);
+    vid2.muted = false;
+    vid2.pausedState = false;
+    vid2.dispatchEvent(new h2.window.Event('volumechange'));
+    assert.equal(audio.paused, true);
+
+    // Starting jukebox keeps muted reel running and pauses unmuted reel
+    h2.document.getElementById('hero-play-btn').click();
+    await wait(5);
+    assert.equal(audio.paused, false);
+    assert.equal(vid.paused, false);
+    assert.equal(vid2.paused, true);
+
+    // Firing cinema unmuted play when audio is already playing pauses audio; second fire hits !audio.paused false branch
+    vid.muted = false;
+    vid.pausedState = false;
     vid.dispatchEvent(new h2.window.Event('play'));
     assert.equal(audio.paused, true);
-    // Firing cinema play again when audio is already paused hits false branch cleanly
     vid.dispatchEvent(new h2.window.Event('play'));
+    vid.muted = true;
 
     // Next/prev track, minimize/expand, volume slider, track rows, data-play-track
     h2.document.getElementById('dock-next-btn').click();

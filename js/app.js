@@ -462,9 +462,9 @@
         y: y ?? (fromLeft ? Math.random() * h : h + 10 + Math.random() * 24),
         vx: burst ? (Math.random() - 0.2) * 2.6 + 0.9 : 0.85 + Math.random() * 1.45,
         vy: burst ? (Math.random() - 0.7) * 1.8 : -(0.12 + Math.random() * 0.42),
-        size: burst ? 1.15 + Math.random() * 1.45 : 0.95 + Math.random() * 1.35,
+        size: burst ? 0.95 + Math.random() * 1.15 : 0.78 + Math.random() * 1.05,
         streak: Math.random() < 0.36,
-        alpha: burst ? 0.96 : 0.65 + Math.random() * 0.33,
+        alpha: burst ? 0.95 : 0.62 + Math.random() * 0.34,
         phase: Math.random() * Math.PI * 2,
         decay: burst ? 0.014 : 0.00055,
         color: palette[Math.floor(Math.random() * palette.length)],
@@ -624,25 +624,25 @@
       const twinkle = 0.56 + 0.44 * Math.abs(Math.sin(now * 0.005 + p.phase));
       ctx.save();
       if (p.streak) {
-        ctx.globalAlpha = Math.max(0, p.alpha * twinkle * 0.28);
+        ctx.globalAlpha = Math.max(0, p.alpha * twinkle * 0.24);
         ctx.strokeStyle = p.color;
-        ctx.lineWidth = p.size * 1.8;
+        ctx.lineWidth = p.size * 1.45;
         ctx.beginPath();
-        ctx.moveTo(p.x - p.vx * 3.0, p.y - p.vy * 3.0);
+        ctx.moveTo(p.x - p.vx * 2.8, p.y - p.vy * 2.8);
         ctx.lineTo(p.x, p.y);
         ctx.stroke();
 
         ctx.globalAlpha = Math.max(0, p.alpha * twinkle);
-        ctx.lineWidth = Math.max(0.95, p.size * 0.8);
+        ctx.lineWidth = Math.max(0.85, p.size * 0.72);
         ctx.beginPath();
-        ctx.moveTo(p.x - p.vx * 2.4, p.y - p.vy * 2.4);
+        ctx.moveTo(p.x - p.vx * 2.2, p.y - p.vy * 2.2);
         ctx.lineTo(p.x, p.y);
         ctx.stroke();
       } else {
-        ctx.globalAlpha = Math.max(0, p.alpha * twinkle * 0.24);
+        ctx.globalAlpha = Math.max(0, p.alpha * twinkle * 0.20);
         ctx.fillStyle = p.color;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * 1.95, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.size * 1.65, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.globalAlpha = Math.max(0, p.alpha * twinkle);
@@ -892,8 +892,10 @@
 
   async function playAudio(fromUserGesture = true) {
     userExplicitlyPaused = false;
-    // Pause any playing local video so audio tracks don't clash
-    document.querySelectorAll('.cinema-video').forEach((v) => v.pause());
+    // Pause unmuted playing local video so audio tracks don't clash
+    document.querySelectorAll('.cinema-video').forEach((v) => {
+      if (!v.muted) v.pause();
+    });
 
     if (fromUserGesture) {
       setupAnalyser();
@@ -965,11 +967,13 @@
     });
   }
 
-  // Pause background jukebox when a user plays a Cinema video reel
+  // Ensure muted Cinema reels autoplay smoothly & pause jukebox only when unmuted
   document.querySelectorAll('.cinema-video').forEach((video) => {
-    video.addEventListener('play', () => {
-      if (audio && !audio.paused) pauseAudio(false);
-    });
+    const syncReelPauseAudio = () => {
+      if (!video.muted && !video.paused && audio && !audio.paused) pauseAudio(false);
+    };
+    video.addEventListener('play', syncReelPauseAudio);
+    video.addEventListener('volumechange', syncReelPauseAudio);
   });
 
   // --------------------------------------------------------------------------
