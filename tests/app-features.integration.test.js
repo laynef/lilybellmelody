@@ -22,6 +22,10 @@ test('Features Integration: Era theme switcher persists & updates meta/attribute
     assert.equal(h.document.documentElement.getAttribute('data-era'), 'vision');
     assert.equal(visionBtn.getAttribute('aria-pressed'), 'true');
     assert.equal(h.store.get('lilybell-era'), 'vision');
+    assert.deepEqual(
+      h.gtagEvents.find((e) => e.name === 'era_select'),
+      { cmd: 'event', name: 'era_select', params: { era: 'vision' } },
+    );
 
     // Also test unknown era value branch cleanly
     visionBtn.dataset.setEra = 'custom-unknown';
@@ -108,6 +112,8 @@ test('Features Integration: Celestial sky animates sun, all lunar phases, stars,
 
     assert.equal(h.canvasSpy.ops.includes('fill'), true);
     assert.equal(h.canvasSpy.ops.includes('stroke'), true);
+    const shimmerEvents = h.gtagEvents.filter((e) => e.name === 'shimmer_toggle').map((e) => e.params.enabled);
+    assert.deepEqual(shimmerEvents, [false, true]);
   } finally {
     Math.random = origRandom;
     await h.teardown();
@@ -221,6 +227,12 @@ test('Features Integration: Music jukebox, blocked autoplay first-gesture unlock
     h2.document.getElementById('dock-play-btn').click();
     await wait(5);
     assert.equal(audio.paused, false);
+
+    const eventNames = h2.gtagEvents.map((e) => e.name);
+    assert.equal(eventNames.includes('audio_play'), true);
+    assert.equal(eventNames.includes('audio_pause'), true);
+    assert.equal(eventNames.includes('track_select'), true);
+    assert.equal(eventNames.includes('cinema_unmute_play'), true);
   } finally {
     await h2.teardown();
   }
@@ -341,6 +353,12 @@ test('Features Integration: Lookbook 23-work filter, lightbox, carousel, cinema 
     h.document.getElementById('mobile-nav-close').click();
     await wait(5);
     assert.equal(navDialog.open, false);
+
+    const featureEventNames = new Set(h.gtagEvents.map((e) => e.name));
+    assert.equal(featureEventNames.has('lookbook_filter'), true);
+    assert.equal(featureEventNames.has('artwork_open'), true);
+    assert.equal(featureEventNames.has('montage_sync_toggle'), true);
+    assert.equal(featureEventNames.has('video_modal_open'), true);
   } finally {
     await h.teardown();
   }
@@ -477,6 +495,17 @@ test('Features Integration: Fan Postcard Studio + Guided Affirmations Studio (al
     assert.equal(copyBtn.textContent, 'Copied Script ✓');
     await wait(2250);
     assert.equal(copyBtn.textContent, 'Copy Script');
+
+    // Verify GA4 events fired with non-PII categorical payloads only (no custom intention/quote strings)
+    const names = new Set(h.gtagEvents.map((e) => e.name));
+    assert.equal(names.has('postcard_download'), true);
+    assert.equal(names.has('affirmation_generate'), true);
+    assert.equal(names.has('affirmation_listen'), true);
+    assert.equal(names.has('affirmation_send_to_postcard'), true);
+    assert.equal(names.has('affirmation_copy'), true);
+    const serializedPayloads = JSON.stringify(h.gtagEvents);
+    assert.equal(serializedPayloads.includes('beyond any horizon limit'), false);
+    assert.equal(serializedPayloads.includes('Pure Joy'), false);
   } finally {
     await h.teardown();
   }

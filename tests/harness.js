@@ -77,6 +77,7 @@ function createAppHarness(opts = {}) {
     canvasToDataUrlThrows = false,
     dialogAnimationsMode = 'none', // 'none' | 'fast' | 'hang' | 'cleared'
     simulateDisplayTransition = false,
+    hasGtag = true,
   } = opts;
 
   const html = customHtml ?? readHtml(htmlFile);
@@ -390,6 +391,15 @@ function createAppHarness(opts = {}) {
     return computed;
   };
 
+  const gtagEvents = [];
+  if (hasGtag) {
+    window.gtag = (cmd, name, params) => {
+      gtagEvents.push({ cmd, name, params });
+    };
+  } else {
+    delete window.gtag;
+  }
+
   // Bind required globals for app.js IIFE safely (handles getter-only globals like navigator)
   const injectedGlobals = {
     window,
@@ -447,6 +457,7 @@ function createAppHarness(opts = {}) {
     spokenUtterances,
     anchorDownloads,
     store,
+    gtagEvents,
     teardown,
   };
 }

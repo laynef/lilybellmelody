@@ -8,6 +8,12 @@
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const prefersReducedMotion = () => reducedMotionQuery.matches;
 
+  function trackEvent(eventName, params) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params);
+    }
+  }
+
   // --------------------------------------------------------------------------
   // 1. Artwork & Track Catalog (100% synced with assets/ in repo)
   // --------------------------------------------------------------------------
@@ -339,7 +345,11 @@
   }
 
   eraButtons.forEach((btn) => {
-    btn.addEventListener('click', () => setEra(btn.dataset.setEra));
+    btn.addEventListener('click', () => {
+      const era = btn.dataset.setEra;
+      setEra(era);
+      trackEvent('era_select', { era });
+    });
   });
 
   try {
@@ -763,6 +773,7 @@
         sparkleToggleBtn.textContent = sparklesUserEnabled ? 'Pause Shimmer' : 'Play Shimmer';
         if (sparklesUserEnabled) startSparkles();
         else stopSparkles();
+        trackEvent('shimmer_toggle', { enabled: sparklesUserEnabled });
       });
     }
 
@@ -886,6 +897,7 @@
     });
 
     if (shouldPlay) {
+      trackEvent('track_select', { track_id: t.id, era: t.era });
       playAudio();
     }
   }
@@ -907,6 +919,10 @@
       await audio.play();
       if (!audioCtx && fromUserGesture) setupAnalyser();
       syncPlayUI(true);
+      trackEvent('audio_play', {
+        track_id: TRACKS[currentTrackIndex].id,
+        user_initiated: fromUserGesture,
+      });
     } catch {
       syncPlayUI(false);
     }
@@ -917,6 +933,9 @@
     if (byUser) userExplicitlyPaused = true;
     audio.pause();
     syncPlayUI(false);
+    if (byUser) {
+      trackEvent('audio_pause', { track_id: TRACKS[currentTrackIndex].id });
+    }
   }
 
   playToggleButtons.forEach((btn) => {
@@ -970,7 +989,10 @@
   // Ensure muted Cinema reels autoplay smoothly & pause jukebox only when unmuted
   document.querySelectorAll('.cinema-video').forEach((video) => {
     const syncReelPauseAudio = () => {
-      if (!video.muted && !video.paused && audio && !audio.paused) pauseAudio(false);
+      if (!video.muted && !video.paused) {
+        if (audio && !audio.paused) pauseAudio(false);
+        trackEvent('cinema_unmute_play', { reel_poster: video.getAttribute('poster') });
+      }
     };
     video.addEventListener('play', syncReelPauseAudio);
     video.addEventListener('volumechange', syncReelPauseAudio);
@@ -1016,6 +1038,7 @@
     renderLightbox(slug);
     if (lightboxDialog && !lightboxDialog.open) {
       lightboxDialog.showModal();
+      trackEvent('artwork_open', { artwork_slug: slug });
     }
   }
 
@@ -1051,6 +1074,7 @@
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       activeFilter = btn.dataset.filter;
+      trackEvent('lookbook_filter', { filter: activeFilter });
       const updateCards = () => {
         filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         lookbookGrid?.querySelectorAll('.art-card').forEach((card) => {
@@ -1103,6 +1127,7 @@
     ytContainer.appendChild(iframe);
 
     videoDialog.showModal();
+    trackEvent('video_modal_open', { single_key: key, embed_id: item.embedId });
   }
 
   videoDialog?.addEventListener('close', () => {
@@ -1133,6 +1158,7 @@
     if (!montageSyncTray || !montageSyncFrameWrap) return;
     if (!montageSyncTray.hidden) {
       stopMontageSync();
+      trackEvent('montage_sync_toggle', { enabled: false });
       return;
     }
     pauseAudio(false);
@@ -1156,6 +1182,7 @@
       montageVideo.currentTime = 0;
       montageVideo.play().catch(() => {});
     }
+    trackEvent('montage_sync_toggle', { enabled: true });
   });
 
   montageSyncStop?.addEventListener('click', stopMontageSync);
@@ -1273,6 +1300,7 @@
         link.download = `lily-bell-${studioArtSelect.value}.png`;
         link.href = url;
         link.click();
+        trackEvent('postcard_download', { artwork_slug: studioArtSelect.value });
       } catch {
         // fallback ignored
       }
@@ -1440,6 +1468,7 @@
       isSpeakingSession = true;
       aiSpeakBtn.textContent = '■ Stop Guided Session';
       startBreathGuide();
+      trackEvent('affirmation_listen', { mode: aiMode.value });
 
       if (audio) {
         savedAudioVolume = audio.volume;
@@ -1468,6 +1497,7 @@
     aiCopyBtn?.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(lastFullScript);
+        trackEvent('affirmation_copy', { mode: aiMode.value });
         const orig = aiCopyBtn.textContent;
         aiCopyBtn.textContent = 'Copied Script ✓';
         setTimeout(() => { aiCopyBtn.textContent = orig; }, 2200);
@@ -1490,6 +1520,7 @@
       const rawLine = shortClaim || fallbackSlogans[aiMode.value] || 'Living in a Dream · Abundance ✦';
       studioQuote.value = rawLine.slice(0, 44);
       studioQuote.dispatchEvent(new Event('input'));
+      trackEvent('affirmation_send_to_postcard', { mode: aiMode.value });
       document.getElementById('connect')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     });
 
@@ -1497,11 +1528,13 @@
       e.preventDefault();
       if (isSpeakingSession) stopSpokenSession();
       renderAiSession();
+      trackEvent('affirmation_generate', { mode: aiMode.value, source: 'form' });
     });
 
     aiMode.addEventListener('change', () => {
       if (isSpeakingSession) stopSpokenSession();
       renderAiSession();
+      trackEvent('affirmation_generate', { mode: aiMode.value, source: 'mode_select' });
     });
 
     aiChipButtons.forEach((btn) => {
@@ -1509,6 +1542,7 @@
         if (isSpeakingSession) stopSpokenSession();
         aiInput.value = btn.dataset.aiChip || '';
         renderAiSession();
+        trackEvent('affirmation_generate', { mode: aiMode.value, source: 'chip' });
       });
     });
 
@@ -1520,6 +1554,7 @@
         if (btn.dataset.aiPreset) aiMode.value = btn.dataset.aiPreset;
         if (btn.dataset.aiTopic) aiInput.value = btn.dataset.aiTopic;
         renderAiSession();
+        trackEvent('affirmation_generate', { mode: aiMode.value, source: 'preset' });
       });
     });
 

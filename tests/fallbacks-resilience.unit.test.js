@@ -38,6 +38,7 @@ test('Fallbacks Unit: CSS fallbacks, IntersectionObserver lazy video, parallax, 
     dialogAnimationsMode: 'hang', // exercises 450ms animation timeout fallback
     clipboardRejects: true,
     canvasToDataUrlThrows: true,
+    hasGtag: false,
     voices: [{ lang: 'en-GB', name: 'Daniel' }], // hits second .find() fallback voice
   });
   try {

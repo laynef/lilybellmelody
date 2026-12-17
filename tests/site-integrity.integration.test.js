@@ -129,3 +129,32 @@ test('Site Integrity: manifest, sitemap, robots, and llms.txt are valid and poin
   assert.equal(llms.includes('23-piece'), true);
   assert.equal(/\bAI\b/.test(llms), false);
 });
+
+test('Site Integrity: Google Analytics 4 (G-4JHRM6WM31) & Firebase Web App metadata configured cleanly without stale cache tags', () => {
+  const indexHtml = read('index.html');
+  const notFoundHtml = read('404.html');
+
+  for (const [name, html] of [['index.html', indexHtml], ['404.html', notFoundHtml]]) {
+    assert.equal(
+      html.includes('https://www.googletagmanager.com/gtag/js?id=G-4JHRM6WM31'),
+      true,
+      `${name} must load official GA4 gtag.js for G-4JHRM6WM31`,
+    );
+    assert.equal(
+      html.includes("gtag('config', 'G-4JHRM6WM31'"),
+      true,
+      `${name} must configure G-4JHRM6WM31`,
+    );
+    assert.equal(
+      html.includes("firebase_app_id: '1:623327767355:web:51a508ad6ab9ed8b81a51e'"),
+      true,
+      `${name} must include Firebase Web App ID`,
+    );
+    assert.equal(
+      html.includes('?v=20261217b'),
+      false,
+      `${name} must not retain stale cache-bust query strings`,
+    );
+  }
+  assert.equal(notFoundHtml.includes("gtag('event', 'page_not_found'"), true);
+});
