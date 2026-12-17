@@ -369,7 +369,7 @@
     let pageVisible = !document.hidden;
 
     const isDarkTheme = () => document.documentElement.getAttribute('data-era') === 'midnight';
-    const goldDustPalette = ['#d49b1a', '#b8860b', '#e5ad22', '#9c6b06', '#f3c85c', '#ffe282'];
+    const goldDustPalette = ['#c98406', '#a46800', '#e3a812', '#f3c13a', '#ffe066', '#b87704', '#fff0a0'];
     const goldDustDark = ['#fff8cc', '#ffe89e', '#f3c85c', '#e7ba4b', '#d49b1a'];
     const silverStarLight = ['#ffffff', '#eef4fc', '#cbd5e1', '#f3c85c'];
     const silverStarDark = ['#ffffff', '#eef2f8', '#cbd5e1'];
@@ -438,7 +438,7 @@
       }
 
       dustParticles.length = 0;
-      const dustSeed = small ? 95 : 165;
+      const dustSeed = small ? 120 : 205;
       for (let i = 0; i < dustSeed; i++) {
         spawnGoldenDust(Math.random() * w, Math.random() * h, false);
       }
@@ -447,11 +447,11 @@
     function spawnGoldenDust(x, y, burst = false) {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const cap = w < 640 ? 115 : 195;
+      const cap = w < 640 ? 140 : 235;
       if (dustParticles.length >= cap) dustParticles.shift();
 
       const dark = isDarkTheme();
-      const useGold = Math.random() < 0.86;
+      const useGold = Math.random() < 0.94;
       const palette = dark
         ? (useGold ? goldDustDark : silverStarDark)
         : (useGold ? goldDustPalette : ['#ffffff', '#e2e8f0']);
@@ -462,9 +462,9 @@
         y: y ?? (fromLeft ? Math.random() * h : h + 10 + Math.random() * 24),
         vx: burst ? (Math.random() - 0.2) * 2.6 + 0.9 : 0.85 + Math.random() * 1.45,
         vy: burst ? (Math.random() - 0.7) * 1.8 : -(0.12 + Math.random() * 0.42),
-        size: burst ? 1.1 + Math.random() * 2.2 : 0.85 + Math.random() * 2.15,
-        streak: Math.random() < 0.38,
-        alpha: burst ? 0.95 : 0.48 + Math.random() * 0.46,
+        size: burst ? 1.15 + Math.random() * 1.45 : 0.95 + Math.random() * 1.35,
+        streak: Math.random() < 0.36,
+        alpha: burst ? 0.96 : 0.65 + Math.random() * 0.33,
         phase: Math.random() * Math.PI * 2,
         decay: burst ? 0.014 : 0.00055,
         color: palette[Math.floor(Math.random() * palette.length)],
@@ -621,18 +621,31 @@
     }
 
     function drawGoldenDust(p, now) {
-      const twinkle = 0.46 + 0.54 * Math.abs(Math.sin(now * 0.005 + p.phase));
+      const twinkle = 0.56 + 0.44 * Math.abs(Math.sin(now * 0.005 + p.phase));
       ctx.save();
-      ctx.globalAlpha = Math.max(0, p.alpha * twinkle);
-      ctx.fillStyle = p.color;
       if (p.streak) {
+        ctx.globalAlpha = Math.max(0, p.alpha * twinkle * 0.28);
         ctx.strokeStyle = p.color;
-        ctx.lineWidth = Math.max(0.8, p.size * 0.75);
+        ctx.lineWidth = p.size * 1.8;
         ctx.beginPath();
-        ctx.moveTo(p.x - p.vx * 2.2, p.y - p.vy * 2.2);
+        ctx.moveTo(p.x - p.vx * 3.0, p.y - p.vy * 3.0);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+
+        ctx.globalAlpha = Math.max(0, p.alpha * twinkle);
+        ctx.lineWidth = Math.max(0.95, p.size * 0.8);
+        ctx.beginPath();
+        ctx.moveTo(p.x - p.vx * 2.4, p.y - p.vy * 2.4);
         ctx.lineTo(p.x, p.y);
         ctx.stroke();
       } else {
+        ctx.globalAlpha = Math.max(0, p.alpha * twinkle * 0.24);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 1.95, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.globalAlpha = Math.max(0, p.alpha * twinkle);
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
@@ -688,7 +701,7 @@
         drawCelestialStar(s, now);
       }
 
-      const targetDust = w < 640 ? 95 : 165;
+      const targetDust = w < 640 ? 120 : 205;
       if (dustParticles.length < targetDust) {
         spawnGoldenDust();
       }

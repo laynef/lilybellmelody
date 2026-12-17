@@ -41,6 +41,10 @@ test('Site Integrity: brand copy, no Velvet Light, no AI affirmation claims, no 
     /executed\s+on/i,
     /pause\s*celestial\s*sky/i,
     /poolside\s*cinema\s*&\s*affirmations/i,
+    /complete\s*art\s*(&|&amp;)\s*photo\s*vault/i,
+    /every\s*cover,\s*comic\s*(&|&amp;)\s*portrait/i,
+    /browse\s*all\s*23\s*curated\s*pieces/i,
+    /full-screen\s*lightbox/i,
   ];
 
   // Ensure orphaned Velvet Light image files were purged from assets/
@@ -90,7 +94,7 @@ test('Site Integrity: SVG 3D gold logos place diamonds inside letters and CSS pr
   const svg = read('assets/brand/logo.svg');
   const css = read('css/styles.css');
 
-  for (const defId of ['hdrInDia', 'ftrInDia', 'hdrGExtrude', 'hdrMExtrude', 'ftrG3d', 'ftrM3d']) {
+  for (const defId of ['hdrInDia', 'heroInDia', 'ftrInDia', 'hdrGExtrude', 'hdrMExtrude', 'heroG3d', 'heroM3d', 'ftrG3d', 'ftrM3d']) {
     assert.equal(html.includes(`id="${defId}"`), true, `Missing SVG def #${defId} in index.html`);
   }
   assert.equal(svg.includes('id="inDia"'), true);

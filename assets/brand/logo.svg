@@ -1,37 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 116" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 112" fill="none">
   <defs>
-    <linearGradient id="gFace" x1="12" y1="10" x2="252" y2="106" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fffbe0"/>
-      <stop offset="16%" stop-color="#fad468"/>
-      <stop offset="35%" stop-color="#b87a0c"/>
-      <stop offset="52%" stop-color="#fff6bd"/>
-      <stop offset="72%" stop-color="#d4951c"/>
-      <stop offset="88%" stop-color="#fce186"/>
-      <stop offset="100%" stop-color="#9e6608"/>
+    <linearGradient id="gFace" x1="12" y1="8" x2="246" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fffef0"/>
+      <stop offset="14%" stop-color="#ffe27a"/>
+      <stop offset="32%" stop-color="#c4830b"/>
+      <stop offset="48%" stop-color="#fff9c8"/>
+      <stop offset="68%" stop-color="#dc9d1c"/>
+      <stop offset="86%" stop-color="#ffe88f"/>
+      <stop offset="100%" stop-color="#966006"/>
     </linearGradient>
     <linearGradient id="gBevel" x1="20" y1="76" x2="236" y2="108" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fffbe0"/>
-      <stop offset="45%" stop-color="#f5c954"/>
+      <stop offset="0%" stop-color="#fffce4"/>
+      <stop offset="45%" stop-color="#f7cf60"/>
       <stop offset="100%" stop-color="#946006"/>
     </linearGradient>
     <linearGradient id="diaPav" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="45%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#64748b"/>
+      <stop offset="42%" stop-color="#e0f2fe"/>
+      <stop offset="76%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <filter id="g3d" x="-16%" y="-20%" width="136%" height="156%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="1.5" result="thick"/>
-      <feOffset in="thick" dx="0.9" dy="1.2" result="o1"/>
-      <feFlood flood-color="#b87b12" result="f1"/><feComposite in="f1" in2="o1" operator="in" result="l1"/>
-      <feOffset in="thick" dx="1.8" dy="2.4" result="o2"/>
-      <feFlood flood-color="#875407" result="f2"/><feComposite in="f2" in2="o2" operator="in" result="l2"/>
-      <feOffset in="thick" dx="2.7" dy="3.6" result="o3"/>
-      <feFlood flood-color="#5c3804" result="f3"/><feComposite in="f3" in2="o3" operator="in" result="l3"/>
-      <feOffset in="thick" dx="3.6" dy="4.8" result="o4"/>
-      <feFlood flood-color="#351e02" result="f4"/><feComposite in="f4" in2="o4" operator="in" result="l4"/>
-      <feGaussianBlur in="l4" stdDeviation="2.4" result="b4"/>
-      <feOffset in="b4" dx="0" dy="3.2" result="shOff"/>
-      <feFlood flood-color="#0b0d13" flood-opacity="0.50" result="shCol"/>
+    <filter id="g3d" x="-14%" y="-18%" width="132%" height="150%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="0.65" result="thick"/>
+      <feOffset in="thick" dx="0.8" dy="1.0" result="o1"/>
+      <feFlood flood-color="#cc8d14" result="f1"/><feComposite in="f1" in2="o1" operator="in" result="l1"/>
+      <feOffset in="thick" dx="1.6" dy="2.1" result="o2"/>
+      <feFlood flood-color="#986108" result="f2"/><feComposite in="f2" in2="o2" operator="in" result="l2"/>
+      <feOffset in="thick" dx="2.4" dy="3.2" result="o3"/>
+      <feFlood flood-color="#663e03" result="f3"/><feComposite in="f3" in2="o3" operator="in" result="l3"/>
+      <feOffset in="thick" dx="3.2" dy="4.2" result="o4"/>
+      <feFlood flood-color="#3b2202" result="f4"/><feComposite in="f4" in2="o4" operator="in" result="l4"/>
+      <feGaussianBlur in="l4" stdDeviation="2.0" result="b4"/>
+      <feOffset in="b4" dx="0" dy="2.6" result="shOff"/>
+      <feFlood flood-color="#0b0d13" flood-opacity="0.34" result="shCol"/>
       <feComposite in="shCol" in2="shOff" operator="in" result="sh"/>
       <feMerge>
         <feMergeNode in="sh"/>
@@ -42,15 +43,15 @@
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <filter id="m3d" x="-14%" y="-20%" width="132%" height="156%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="0.7" result="mthick"/>
-      <feOffset in="mthick" dx="1.1" dy="1.5" result="m1"/>
-      <feFlood flood-color="#7c4e06" result="mf1"/><feComposite in="mf1" in2="m1" operator="in" result="ml1"/>
-      <feOffset in="mthick" dx="2.3" dy="3.0" result="m2"/>
-      <feFlood flood-color="#362002" result="mf2"/><feComposite in="mf2" in2="m2" operator="in" result="ml2"/>
-      <feGaussianBlur in="ml2" stdDeviation="2.0" result="mb"/>
-      <feOffset in="mb" dx="0" dy="2.6" result="msho"/>
-      <feFlood flood-color="#0b0d13" flood-opacity="0.46" result="mshc"/>
+    <filter id="m3d" x="-12%" y="-18%" width="128%" height="150%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="0.45" result="mthick"/>
+      <feOffset in="mthick" dx="1.0" dy="1.3" result="m1"/>
+      <feFlood flood-color="#8b5907" result="mf1"/><feComposite in="mf1" in2="m1" operator="in" result="ml1"/>
+      <feOffset in="mthick" dx="2.0" dy="2.6" result="m2"/>
+      <feFlood flood-color="#452802" result="mf2"/><feComposite in="mf2" in2="m2" operator="in" result="ml2"/>
+      <feGaussianBlur in="ml2" stdDeviation="1.6" result="mb"/>
+      <feOffset in="mb" dx="0" dy="2.0" result="msho"/>
+      <feFlood flood-color="#0b0d13" flood-opacity="0.32" result="mshc"/>
       <feComposite in="mshc" in2="msho" operator="in" result="msh"/>
       <feMerge>
         <feMergeNode in="msh"/>
@@ -60,30 +61,34 @@
       </feMerge>
     </filter>
     <g id="inDia">
-      <circle cx="0" cy="0" r="5.3" fill="#633f04" stroke="#fff6be" stroke-width="0.85"/>
-      <polygon points="0,-4.7 3.3,-3.3 4.7,0 3.3,3.3 0,4.7 -3.3,3.3 -4.7,0 -3.3,-3.3" fill="url(#diaPav)" stroke="#94a3b8" stroke-width="0.4"/>
-      <polygon points="0,-2.55 1.8,-1.8 2.55,0 1.8,1.8 0,2.55 -1.8,1.8 -2.55,0 -1.8,-1.8" fill="#ffffff" stroke="#bae6fd" stroke-width="0.4"/>
-      <line x1="0" y1="-4.7" x2="0" y2="-2.55" stroke="#ffffff" stroke-width="0.65"/>
-      <line x1="0" y1="2.55" x2="0" y2="4.7" stroke="#64748b" stroke-width="0.6"/>
-      <line x1="-4.7" y1="0" x2="-2.55" y2="0" stroke="#ffffff" stroke-width="0.65"/>
-      <line x1="2.55" y1="0" x2="4.7" y2="0" stroke="#64748b" stroke-width="0.6"/>
-      <line x1="-3.3" y1="-3.3" x2="-1.8" y2="-1.8" stroke="#ffffff" stroke-width="0.6"/>
-      <line x1="3.3" y1="-3.3" x2="1.8" y2="-1.8" stroke="#cbd5e1" stroke-width="0.6"/>
-      <line x1="-3.3" y1="3.3" x2="-1.8" y2="1.8" stroke="#94a3b8" stroke-width="0.6"/>
-      <line x1="3.3" y1="3.3" x2="1.8" y2="1.8" stroke="#475569" stroke-width="0.6"/>
+      <circle cx="0" cy="0" r="5.6" fill="#4f3102" stroke="#fff9d6" stroke-width="0.95"/>
+      <polygon points="0,-5.0 3.55,-3.55 5.0,0 3.55,3.55 0,5.0 -3.55,3.55 -5.0,0 -3.55,-3.55" fill="url(#diaPav)" stroke="#cbd5e1" stroke-width="0.45"/>
+      <polygon points="0,-2.8 2.0,-2.0 2.8,0 2.0,2.0 0,2.8 -2.0,2.0 -2.8,0 -2.0,-2.0" fill="#ffffff" stroke="#e0f2fe" stroke-width="0.45"/>
+      <line x1="0" y1="-5.0" x2="0" y2="-2.8" stroke="#ffffff" stroke-width="0.75"/>
+      <line x1="0" y1="2.8" x2="0" y2="5.0" stroke="#64748b" stroke-width="0.65"/>
+      <line x1="-5.0" y1="0" x2="-2.8" y2="0" stroke="#ffffff" stroke-width="0.75"/>
+      <line x1="2.8" y1="0" x2="5.0" y2="0" stroke="#64748b" stroke-width="0.65"/>
+      <line x1="-3.55" y1="-3.55" x2="-2.0" y2="-2.0" stroke="#ffffff" stroke-width="0.65"/>
+      <line x1="3.55" y1="-3.55" x2="2.0" y2="-2.0" stroke="#bae6fd" stroke-width="0.65"/>
+      <line x1="-3.55" y1="3.55" x2="-2.0" y2="2.0" stroke="#94a3b8" stroke-width="0.65"/>
+      <line x1="3.55" y1="3.55" x2="2.0" y2="2.0" stroke="#475569" stroke-width="0.65"/>
+      <path d="M0 -4.3 L0.75 -0.75 L4.3 0 L0.75 0.75 L0 4.3 L-0.75 0.75 L-4.3 0 L-0.75 -0.75 Z" fill="#ffffff" fill-opacity="0.92"/>
     </g>
   </defs>
 
-  <text x="16" y="60" filter="url(#g3d)" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="64" letter-spacing="0.8" fill="url(#gFace)" stroke="#fad468" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke">Lily Bell </text>
-  <text x="20" y="101" filter="url(#m3d)" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="22" letter-spacing="11" fill="url(#gBevel)" stroke="#f5c954" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">MELODY</text>
+  <text x="16" y="60" filter="url(#g3d)" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="64" letter-spacing="0.8" fill="url(#gFace)" stroke="#fce084" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke">Lily Bell </text>
+  <text x="20" y="101" filter="url(#m3d)" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="22" letter-spacing="11" fill="url(#gBevel)" stroke="#f5c954" stroke-width="1.9" stroke-linejoin="round" paint-order="stroke">MELODY</text>
 
-  <use href="#inDia" transform="translate(27.5, 38.5) scale(0.88)"/>
-  <use href="#inDia" transform="translate(56.5, 37.5) scale(0.82)"/>
-  <use href="#inDia" transform="translate(95.5, 55.5) scale(0.86)"/>
-  <use href="#inDia" transform="translate(138.0, 36.5) scale(0.88)"/>
-  <use href="#inDia" transform="translate(189.2, 44.0) scale(0.82)"/>
-  <use href="#inDia" transform="translate(205.2, 44.0) scale(0.82)"/>
-  <use href="#inDia" transform="translate(24.2, 91.5) scale(0.56)"/>
-  <use href="#inDia" transform="translate(78.8, 95.5) scale(0.54)"/>
-  <use href="#inDia" transform="translate(134.8, 92.0) scale(0.56)"/>
+  <use href="#inDia" transform="translate(27.5, 41.0) scale(0.84)"/>
+  <use href="#inDia" transform="translate(72.0, 38.0) scale(0.76)"/>
+  <use href="#inDia" transform="translate(95.5, 55.0) scale(0.80)"/>
+  <use href="#inDia" transform="translate(138.0, 39.5) scale(0.84)"/>
+  <use href="#inDia" transform="translate(195.5, 39.0) scale(0.76)"/>
+  <use href="#inDia" transform="translate(212.0, 39.0) scale(0.76)"/>
+  <use href="#inDia" transform="translate(23.0, 92.0) scale(0.54)"/>
+  <use href="#inDia" transform="translate(54.0, 92.0) scale(0.52)"/>
+  <use href="#inDia" transform="translate(77.8, 92.0) scale(0.52)"/>
+  <use href="#inDia" transform="translate(100.8, 92.0) scale(0.54)"/>
+  <use href="#inDia" transform="translate(130.8, 92.0) scale(0.54)"/>
+  <use href="#inDia" transform="translate(162.0, 95.5) scale(0.52)"/>
 </svg>
