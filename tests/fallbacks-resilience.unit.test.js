@@ -16,10 +16,12 @@ test('Fallbacks Unit: 404 / minimal DOM initializes safely with zero errors when
     audioContextMode: 'none',
     hasSpeechSynthesis: false,
     localStorageThrows: true,
+    initialSavedChime: 'muted',
   });
   try {
     assert.equal(h.document.title.includes('Page Not Found'), true);
     assert.equal(h.document.getElementById('sparkle-canvas'), null);
+    h.window.dispatchEvent(new h.window.MouseEvent('pointerdown', { bubbles: true, clientX: 20, clientY: 20 }));
   } finally {
     await h.teardown();
   }
@@ -42,6 +44,13 @@ test('Fallbacks Unit: CSS fallbacks, IntersectionObserver lazy video, parallax, 
     voices: [{ lang: 'en-GB', name: 'Daniel' }], // hits second .find() fallback voice
   });
   try {
+    // AudioContext constructor throwing on click chime
+    h.document.body.dispatchEvent(new h.window.MouseEvent('pointerdown', { bubbles: true, clientX: 100, clientY: 100 }));
+
+    // Toggle chime off with throwing localStorage
+    h.document.getElementById('chime-toggle-btn').click();
+    assert.equal(h.document.getElementById('chime-toggle-btn').textContent.trim(), '✦ Chime Muted');
+
     // Scroll down/up for progress bar, condensed header, parallax layer calculation, carousel WAAPI
     h.window.scrollY = 250;
     h.window.dispatchEvent(new h.window.Event('scroll'));
@@ -148,8 +157,11 @@ test('Fallbacks Unit: Supports native overlay & allow-discrete transitions, clea
     reducedMotion: true,
     localStorageThrows: false,
     initialSavedEra: 'not-an-era',
+    initialSavedChime: 'muted',
   });
   try {
+    // Also exercise muted localStorage restore branch without toggle button (`#chime-toggle-btn` absent in slim customHtml)
+    h.document.body.dispatchEvent(new h.window.MouseEvent('pointerdown', { bubbles: true, clientX: 15, clientY: 15 }));
     // Trigger lazy video IntersectionObserver entries (non-intersecting + intersecting with & without poster/preload)
     for (const io of h.ioInstances) {
       const targets = [...io.observed];
@@ -216,7 +228,8 @@ test('Fallbacks Unit: Supports native overlay & allow-discrete transitions, clea
     h2.document.getElementById('lightbox-close').click();
     await wait(10);
     assert.equal(dlg.open, true); // remained open because data-closing cleared before close
-    // Exercise !AC setupAnalyser branch (`audioContextMode: 'none'`) while audio starts paused
+    // Exercise !AC setupAnalyser & !AC playFairyChime branch (`audioContextMode: 'none'`)
+    h2.document.body.dispatchEvent(new h2.window.MouseEvent('pointerdown', { bubbles: true, clientX: 40, clientY: 40 }));
     h2.document.getElementById('dock-play-btn').click();
     await wait(5);
   } finally {

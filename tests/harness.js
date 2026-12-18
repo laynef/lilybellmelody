@@ -71,6 +71,7 @@ function createAppHarness(opts = {}) {
     audioContextMode = 'normal', // 'normal' | 'webkit' | 'suspended' | 'throw' | 'none'
     localStorageThrows = false,
     initialSavedEra = null,
+    initialSavedChime = null,
     hasSpeechSynthesis = true,
     voices = [{ lang: 'en-US', name: 'Samantha' }],
     clipboardRejects = false,
@@ -178,6 +179,7 @@ function createAppHarness(opts = {}) {
   // localStorage
   const store = new Map();
   if (initialSavedEra !== null) store.set('lilybell-era', initialSavedEra);
+  if (initialSavedChime !== null) store.set('lilybell-chime', initialSavedChime);
   Object.defineProperty(window, 'localStorage', {
     configurable: true,
     value: {
@@ -295,14 +297,34 @@ function createAppHarness(opts = {}) {
   };
 
   // AudioContext mock
+  const chimeNotesPlayed = [];
   const makeAudioCtx = (stateVal = 'running', rejectResume = false) => class MockAudioContext {
     constructor() {
       if (audioContextMode === 'throw') throw new Error('no audio ctx');
       this.state = stateVal;
+      this.currentTime = 0;
       this.destination = {};
     }
     resume() { return rejectResume ? Promise.reject(new Error('resume blocked')) : Promise.resolve(); }
     createMediaElementSource() { return { connect: () => {} }; }
+    createGain() {
+      return {
+        gain: {
+          setValueAtTime: () => {},
+          exponentialRampToValueAtTime: () => {},
+        },
+        connect: () => {},
+      };
+    }
+    createOscillator() {
+      return {
+        type: 'sine',
+        frequency: { setValueAtTime: (freq) => chimeNotesPlayed.push(freq) },
+        connect: () => {},
+        start: () => {},
+        stop: () => {},
+      };
+    }
     createAnalyser() {
       return {
         fftSize: 32,
@@ -458,6 +480,7 @@ function createAppHarness(opts = {}) {
     anchorDownloads,
     store,
     gtagEvents,
+    chimeNotesPlayed,
     teardown,
   };
 }

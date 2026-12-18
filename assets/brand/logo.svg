@@ -74,6 +74,8 @@
     </g>
   </defs>
 
+  <path d="M10 18 C 18 4, 42 4, 52 14 M192 14 C 204 4, 224 4, 232 18" stroke="url(#gBevel)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.72"/>
+  <path d="M16 106 C 68 112, 174 112, 226 106" stroke="url(#gBevel)" stroke-width="1.05" stroke-linecap="round" fill="none" opacity="0.68"/>
   <text x="16" y="60" filter="url(#g3d)" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="64" letter-spacing="0.8" fill="url(#gFace)" stroke="#8a5204" stroke-width="0.72" stroke-linejoin="round" paint-order="stroke">Lily Bell </text>
   <text x="20" y="101" filter="url(#m3d)" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="22" letter-spacing="11" fill="url(#gBevel)" stroke="#8a5204" stroke-width="0.6" stroke-linejoin="round" paint-order="stroke">MELODY</text>
 

@@ -98,24 +98,57 @@ test('Site Integrity: index.html has unique IDs, valid JSON-LD (23 lookbook work
   }
 });
 
-test('Site Integrity: SVG 3D gold logos place diamonds inside letters and CSS preserves sterling silver foil across themes', () => {
+test('Site Integrity: velvet emerald green palette, luxury gold frames, white lilies, 3D calligraphic logo & Secret Garden book', () => {
   const html = read('index.html');
   const svg = read('assets/brand/logo.svg');
   const css = read('css/styles.css');
 
-  for (const defId of ['hdrInDia', 'heroInDia', 'ftrInDia', 'hdrGExtrude', 'hdrMExtrude', 'heroG3d', 'heroM3d', 'ftrG3d', 'ftrM3d']) {
+  for (const defId of ['white-lily-emblem', 'hdrInDia', 'heroInDia', 'ftrInDia', 'hdrGExtrude', 'hdrMExtrude', 'heroG3d', 'heroM3d', 'ftrG3d', 'ftrM3d']) {
     assert.equal(html.includes(`id="${defId}"`), true, `Missing SVG def #${defId} in index.html`);
   }
   assert.equal(svg.includes('id="inDia"'), true);
   assert.equal(svg.includes('paint-order="stroke"'), true);
-  assert.equal(fs.existsSync(path.join(ROOT, 'assets/brand/silver-foil.webp')), true);
-  assert.equal(fs.existsSync(path.join(ROOT, 'assets/brand/silver-foil-dark.webp')), true);
   assert.equal(fs.existsSync(path.join(ROOT, 'assets/brand/og-cover.jpg')), true);
 
-  // Ensure shiny silver base foundation (no leftover velvet era selector)
+  // Velvet emerald green base (#072B20 -> #0D4735), gold frames (#D4AF37), soft champagne text (#F3ECE1), pure white lilies (#FFFFFF)
   assert.equal(css.includes('[data-era="velvet"]'), false);
-  assert.equal(css.includes('silver-foil.webp'), true);
-  assert.equal(css.includes('silver-foil-dark.webp'), true);
+  assert.equal(css.includes('#072B20'), true);
+  assert.equal(css.includes('#0D4735'), true);
+  assert.equal(/#d4af37/i.test(css), true);
+  assert.equal(/#f3ece1/i.test(css), true);
+  assert.equal(css.includes('silver-foil.webp'), false);
+  assert.equal(css.includes('silver-foil-dark.webp'), false);
+  assert.equal(html.includes('id="chime-toggle-btn"'), true);
+  assert.equal(html.includes('id="secret-garden"'), true);
+
+  // Secret Garden coloring book deliverables & all 8 English captions
+  assert.equal(fs.existsSync(path.join(ROOT, 'assets/book/secret-garden-cover.webp')), true);
+  assert.equal(fs.existsSync(path.join(ROOT, 'assets/book/lily-bells-secret-garden.pdf')), true);
+  for (const pageSlug of [
+    'page-1-lily',
+    'page-2-rose',
+    'page-3-jasmine',
+    'page-4-iris',
+    'page-5-daisy',
+    'page-6-violet',
+    'page-7-magnolia',
+    'page-8-camellia',
+  ]) {
+    assert.equal(fs.existsSync(path.join(ROOT, `assets/book/${pageSlug}.png`)), true, `Missing coloring book PNG: ${pageSlug}`);
+    assert.equal(fs.existsSync(path.join(ROOT, `assets/book/${pageSlug}.webp`)), true, `Missing coloring book WebP: ${pageSlug}`);
+  }
+  for (const phrase of [
+    'Queen of the garden, pure light, and regal grace.',
+    'Passion, honor, and magnetism.',
+    "Heaven's gift and midnight charm.",
+    'Messenger of wisdom and inspiration.',
+    'Morning sun and effortless lightness.',
+    'Quiet strength and devotion to oneself.',
+    'Nobility and grand scale.',
+    'Perfection, loyalty, and quiet triumph.',
+  ]) {
+    assert.equal(html.includes(phrase), true, `Missing English book caption in index.html: ${phrase}`);
+  }
 });
 
 test('Site Integrity: manifest, sitemap, robots, and llms.txt are valid and point to production origin', () => {
@@ -151,12 +184,12 @@ test('Site Integrity: Google Analytics 4 (G-4JHRM6WM31) & second Music Only Inst
 
   for (const [name, html] of [['index.html', indexHtml], ['404.html', notFoundHtml]]) {
     assert.equal(
-      html.includes('src="/js/gtag-init.js?v=20261217e"'),
+      html.includes('src="/js/gtag-init.js?v=20261218a"'),
       true,
       `${name} must load external SRI-verified GA4 initializer`,
     );
     assert.equal(
-      /\?v=20261217[bcd]/.test(html),
+      /\?v=20261217[bcde]/.test(html),
       false,
       `${name} must not retain stale cache-bust query strings`,
     );

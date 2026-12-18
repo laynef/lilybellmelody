@@ -7,6 +7,7 @@
 
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const prefersReducedMotion = () => reducedMotionQuery.matches;
+  const closestTarget = (event, selector) => event.target?.closest?.(selector) || null;
 
   function trackEvent(eventName, params) {
     if (typeof window.gtag === 'function') {
@@ -42,6 +43,20 @@
     { slug: 'pastel-heart-portrait', title: 'Pastel Heart Aura', cat: 'portraits', label: 'Portrait', desc: 'Real portrait of Lily Bell wearing dark sunglasses centered inside a layered pastel rainbow heart.' },
     { slug: 'pier-sunset-portrait', title: 'Santa Monica Pier Dusk', cat: 'portraits', label: 'Portrait', desc: 'Candid sunset portrait of Lily Bell on a glowing California oceanfront pier at cotton-candy dusk.' },
   ];
+
+  const BOOK_ARTWORKS = [
+    { slug: 'secret-garden-cover', src: 'assets/book/secret-garden-cover.webp', title: "Lily Bell's Secret Garden — Official Cover", label: 'Coloring Book Cover', desc: 'Deep velvet emerald green cover with pure white Queen of the Garden lily, golden crown halo, fine #D4AF37 borders, and ornate 3D calligraphic gold lettering.' },
+    { slug: 'book-page-1-lily', src: 'assets/book/page-1-lily.png', title: 'Page 1 — Lily (Queen)', label: 'Secret Garden · Page 1', desc: 'Lily — Queen of the garden, pure light, and regal grace. A name for those who command attention effortlessly, set the mood in every room, and turn every entrance into a celebration.' },
+    { slug: 'book-page-2-rose', src: 'assets/book/page-2-rose.png', title: 'Page 2 — Rose', label: 'Secret Garden · Page 2', desc: 'Rose — Passion, honor, and magnetism. A name with a warm heart and strong spirit—loving deeply, choosing the finest things, and leaving an unforgettable trail.' },
+    { slug: 'book-page-3-jasmine', src: 'assets/book/page-3-jasmine.png', title: 'Page 3 — Jasmine', label: 'Secret Garden · Page 3', desc: "Jasmine — Heaven's gift and midnight charm. A name for dreamers whose intuition works sharper than a compass and whose smile can open any door." },
+    { slug: 'book-page-4-iris', src: 'assets/book/page-4-iris.png', title: 'Page 4 — Iris', label: 'Secret Garden · Page 4', desc: 'Iris — Messenger of wisdom and inspiration. A name for souls who notice every delicate detail, keep their word, and always find their way to the top.' },
+    { slug: 'book-page-5-daisy', src: 'assets/book/page-5-daisy.png', title: 'Page 5 — Daisy', label: 'Secret Garden · Page 5', desc: 'Daisy — Morning sun and effortless lightness. A name for bright eyes that bring laughter, renewal, and the certainty that everything will work out.' },
+    { slug: 'book-page-6-violet', src: 'assets/book/page-6-violet.png', title: 'Page 6 — Violet', label: 'Secret Garden · Page 6', desc: 'Violet — Quiet strength and devotion to oneself. A name for those who never need to shout—their depth and taste are felt from the very first moment.' },
+    { slug: 'book-page-7-magnolia', src: 'assets/book/page-7-magnolia.png', title: 'Page 7 — Magnolia', label: 'Secret Garden · Page 7', desc: 'Magnolia — Nobility and grand scale. A name for generous, poised, confident spirits made for big stages and bold milestones.' },
+    { slug: 'book-page-8-camellia', src: 'assets/book/page-8-camellia.png', title: 'Page 8 — Camellia', label: 'Secret Garden · Page 8', desc: 'Camellia — Perfection, loyalty, and quiet triumph. A name for those who polish every detail to a shine and harvest abundance where others doubted.' },
+  ];
+
+  const ALL_MODAL_ART = [...ARTWORKS, ...BOOK_ARTWORKS];
 
   const TRACKS = [
     {
@@ -306,9 +321,9 @@
   const eraButtons = document.querySelectorAll('[data-set-era]');
   const themeColorMeta = document.getElementById('theme-color-meta');
   const ERA_THEME_COLORS = {
-    dream: '#825600',
-    vision: '#b5841c',
-    midnight: '#0b0d13'
+    dream: '#072B20',
+    vision: '#0D4735',
+    midnight: '#052018'
   };
 
   function runViewTransition(updateFn) {
@@ -362,8 +377,76 @@
   }
 
   // --------------------------------------------------------------------------
-  // 5. Celestial Sky: Moving Sun, All Lunar Phases, Moving Stars & Flying Golden Dust
+  // 5. Golden Fairy Dust, Parallax Gold Stars, Click Burst & Fairy Chime Audio
   // --------------------------------------------------------------------------
+  const chimeToggleBtn = document.getElementById('chime-toggle-btn');
+  let chimeEnabled = true;
+  let chimeCtx = null;
+
+  function syncChimeUi() {
+    if (!chimeToggleBtn) return;
+    chimeToggleBtn.textContent = chimeEnabled ? '✦ Chime On' : '✦ Chime Muted';
+    chimeToggleBtn.classList.toggle('is-muted', !chimeEnabled);
+    chimeToggleBtn.setAttribute(
+      'aria-label',
+      chimeEnabled ? 'Mute fairy chime click sound' : 'Enable fairy chime click sound'
+    );
+  }
+
+  try {
+    if (localStorage.getItem('lilybell-chime') === 'muted') {
+      chimeEnabled = false;
+    }
+  } catch {
+    // storage disabled
+  }
+  syncChimeUi();
+
+  function playFairyChime() {
+    if (!chimeEnabled) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!chimeCtx) chimeCtx = new AC();
+      if (chimeCtx.state === 'suspended') {
+        chimeCtx.resume().catch(() => {});
+      }
+      const now = chimeCtx.currentTime;
+      const master = chimeCtx.createGain();
+      master.gain.setValueAtTime(0.06, now);
+      master.connect(chimeCtx.destination);
+      const glissando = [1318.51, 1567.98, 1975.53, 2349.32, 2637.02, 3135.96];
+      glissando.forEach((freq, i) => {
+        const start = now + i * 0.032;
+        const osc = chimeCtx.createOscillator();
+        const gain = chimeCtx.createGain();
+        osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.24 / (1 + i * 0.14), start + 0.014);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.42);
+        osc.connect(gain);
+        gain.connect(master);
+        osc.start(start);
+        osc.stop(start + 0.44);
+      });
+    } catch {
+      // audio context blocked or unavailable
+    }
+  }
+
+  chimeToggleBtn?.addEventListener('click', () => {
+    chimeEnabled = !chimeEnabled;
+    try {
+      localStorage.setItem('lilybell-chime', chimeEnabled ? 'on' : 'muted');
+    } catch {
+      // storage disabled
+    }
+    syncChimeUi();
+    trackEvent('chime_toggle', { enabled: chimeEnabled });
+    if (chimeEnabled) playFairyChime();
+  });
+
   const canvas = document.getElementById('sparkle-canvas');
   const sparkleToggleBtn = document.getElementById('toggle-sparkles');
   let sparklesUserEnabled = true;
@@ -372,17 +455,14 @@
     const ctx = canvas.getContext('2d');
     const dustParticles = [];
     const movingStars = [];
-    const lunarBodies = [];
-    let sunState = null;
+    const burstParticles = [];
     let rafId = null;
     let lastFrameTime = 0;
+    let lastScrollY = window.scrollY;
     let pageVisible = !document.hidden;
 
-    const isDarkTheme = () => document.documentElement.getAttribute('data-era') === 'midnight';
-    const goldStarLight = ['#ffe047', '#ffd12b', '#f5b814', '#ffe76b', '#e6a108'];
-    const goldStarDark = ['#fffbe0', '#ffe678', '#f5c742', '#ffd858'];
-    const goldDustPalette = ['#ffd538', '#f5b414', '#ffec80', '#e09a08', '#ffe052', '#fff7bd'];
-    const goldDustDark = ['#fff8cc', '#ffe89e', '#f3c85c', '#e7ba4b', '#ffd858'];
+    const goldStars = ['#fff7cc', '#ffe375', '#d4af37', '#f7cf60', '#ffec9e'];
+    const goldDust = ['#fff3b8', '#f3cf68', '#d4af37', '#ffe27a', '#f7e49c'];
 
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -391,60 +471,39 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function initCelestialBodies() {
+    function pickDepth(seedVal) {
+      if (seedVal < 0.34) return 0.25;
+      if (seedVal < 0.68) return 0.55;
+      return 0.95;
+    }
+
+    function initAmbientSky() {
       const w = window.innerWidth;
       const h = window.innerHeight;
       const small = w < 640;
 
-      sunState = {
-        x: w * 0.79,
-        baseY: small ? 96 : Math.min(116, h * 0.125),
-        r: small ? 16 : 23,
-        vx: small ? 0.24 : 0.34,
-        phaseAngle: 0.4,
-      };
-
-      lunarBodies.length = 0;
-      const seeds = small
-        ? [
-            { x: w * 0.20, y: 102, r: 14, phase: 0.16, vx: 0.30, amp: 14, speed: 0.00055, isGold: false, alpha: 0.88 },
-            { x: w * 0.72, y: h * 0.56, r: 11, phase: 0.48, vx: 0.24, amp: 16, speed: 0.00048, isGold: true, alpha: 0.58 },
-            { x: w * 0.86, y: h * 0.80, r: 11, phase: 0.78, vx: 0.28, amp: 16, speed: 0.00052, isGold: false, alpha: 0.58 },
-          ]
-        : [
-            { x: w * 0.50, y: Math.min(126, h * 0.135), r: 19, phase: 0.18, vx: 0.38, amp: 16, speed: 0.00056, isGold: false, alpha: 0.90 },
-            { x: w * 0.05, y: h * 0.46, r: 13.5, phase: 0.46, vx: 0.31, amp: 20, speed: 0.00050, isGold: true, alpha: 0.62 },
-            { x: w * 0.94, y: h * 0.66, r: 13, phase: 0.74, vx: 0.34, amp: 18, speed: 0.00052, isGold: false, alpha: 0.62 },
-            { x: w * 0.28, y: h * 0.86, r: 12, phase: 0.90, vx: 0.27, amp: 14, speed: 0.00046, isGold: true, alpha: 0.60 },
-          ];
-      seeds.forEach((s, idx) => {
-        lunarBodies.push({
-          ...s,
-          baseY: s.y,
-          orbitPhase: idx * 1.4,
-        });
-      });
-
       movingStars.length = 0;
-      const starCount = small ? 28 : 48;
-      const starPal = isDarkTheme() ? goldStarDark : goldStarLight;
+      const starCount = small ? 30 : 54;
       for (let i = 0; i < starCount; i++) {
+        const depth = pickDepth(Math.random());
         movingStars.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: 0.28 + Math.random() * 0.56,
-          vy: (Math.random() - 0.56) * 0.24,
-          size: 3.1 + Math.random() * 2.9,
+          vx: (0.22 + Math.random() * 0.45) * depth,
+          vy: (Math.random() - 0.55) * 0.18 * depth,
+          depth,
+          spikes: i % 2 === 0 ? 4 : 5,
+          size: (2.6 + Math.random() * 3.0) * (0.7 + depth * 0.45),
           angle: Math.random() * Math.PI,
-          spin: (Math.random() - 0.5) * 0.015,
+          spin: (Math.random() - 0.5) * 0.014,
           twinklePhase: Math.random() * Math.PI * 2,
           alpha: 0.72 + Math.random() * 0.26,
-          color: starPal[Math.floor(Math.random() * starPal.length)],
+          color: goldStars[Math.floor(Math.random() * goldStars.length)],
         });
       }
 
       dustParticles.length = 0;
-      const dustSeed = small ? 145 : 240;
+      const dustSeed = small ? 96 : 165;
       for (let i = 0; i < dustSeed; i++) {
         spawnGoldenDust(Math.random() * w, Math.random() * h, false);
       }
@@ -453,166 +512,66 @@
     function spawnGoldenDust(x, y, burst = false) {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const cap = w < 640 ? 165 : 275;
+      const cap = w < 640 ? 115 : 195;
       if (dustParticles.length >= cap) dustParticles.shift();
 
-      const palette = isDarkTheme() ? goldDustDark : goldDustPalette;
-
-      const fromLeft = x === undefined && Math.random() < 0.65;
+      const depth = pickDepth(Math.random());
+      const fromLeft = x === undefined && Math.random() < 0.6;
       dustParticles.push({
-        x: x ?? (fromLeft ? -12 - Math.random() * 30 : Math.random() * w),
-        y: y ?? (fromLeft ? Math.random() * h : h + 10 + Math.random() * 24),
-        vx: burst ? (Math.random() - 0.2) * 2.6 + 0.9 : 0.85 + Math.random() * 1.45,
-        vy: burst ? (Math.random() - 0.7) * 1.8 : -(0.12 + Math.random() * 0.42),
-        size: burst ? 1.35 + Math.random() * 1.45 : 1.15 + Math.random() * 1.35,
-        streak: Math.random() < 0.38,
-        alpha: burst ? 0.98 : 0.74 + Math.random() * 0.26,
+        x: x ?? (fromLeft ? -14 - Math.random() * 24 : Math.random() * w),
+        y: y ?? (fromLeft ? Math.random() * h : h + 12 + Math.random() * 24),
+        vx: burst ? (Math.random() - 0.5) * 2.8 : (0.55 + Math.random() * 1.05) * depth,
+        vy: burst ? (Math.random() - 0.7) * 2.1 : -(0.14 + Math.random() * 0.36) * depth,
+        depth,
+        size: (burst ? 2.2 + Math.random() * 2.4 : 1.7 + Math.random() * 2.6) * (0.75 + depth * 0.4),
+        streak: Math.random() < 0.28,
+        alpha: burst ? 0.96 : 0.68 + Math.random() * 0.28,
         phase: Math.random() * Math.PI * 2,
-        decay: burst ? 0.014 : 0.00055,
-        color: palette[Math.floor(Math.random() * palette.length)],
+        decay: burst ? 0.015 : 0.00048,
+        color: goldDust[Math.floor(Math.random() * goldDust.length)],
       });
     }
 
-    function drawMovingSun(sun, now) {
-      const r = sun.r;
-      const pulse = 1 + 0.06 * Math.sin(now * 0.0022);
-
-      ctx.save();
-      ctx.globalAlpha = 0.62;
-      ctx.translate(sun.x, sun.y);
-
-      const aura = ctx.createRadialGradient(0, 0, r * 0.4, 0, 0, r * 2.95 * pulse);
-      aura.addColorStop(0, 'rgba(255, 244, 184, 0.42)');
-      aura.addColorStop(0.42, 'rgba(243, 200, 92, 0.18)');
-      aura.addColorStop(1, 'rgba(243, 200, 92, 0)');
-      ctx.fillStyle = aura;
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 2.95 * pulse, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.save();
-      ctx.rotate(now * 0.00042);
-      const rayCount = 12;
-      for (let i = 0; i < rayCount; i++) {
-        ctx.rotate((Math.PI * 2) / rayCount);
-        const len = i % 2 === 0 ? r * 1.85 : r * 1.48;
-        ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 236, 158, 0.54)' : 'rgba(212, 155, 26, 0.42)';
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.12, r * 0.88);
-        ctx.lineTo(0, len);
-        ctx.lineTo(r * 0.12, r * 0.88);
-        ctx.closePath();
-        ctx.fill();
+    function spawnClickBurst(cx, cy) {
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        if (burstParticles.length >= 160) burstParticles.shift();
+        const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.32;
+        const speed = 1.6 + Math.random() * 3.8;
+        const isStar = i % 2 === 0;
+        burstParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.55,
+          isStar,
+          spikes: i % 4 === 0 ? 5 : 4,
+          size: isStar ? 2.8 + Math.random() * 2.8 : 2.4 + Math.random() * 2.6,
+          angle: Math.random() * Math.PI,
+          spin: (Math.random() - 0.5) * 0.09,
+          alpha: 1,
+          decay: 0.018 + Math.random() * 0.012,
+          phase: Math.random() * Math.PI * 2,
+          color: goldStars[Math.floor(Math.random() * goldStars.length)],
+        });
       }
-      ctx.restore();
-
-      const core = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r);
-      core.addColorStop(0, '#ffffff');
-      core.addColorStop(0.32, '#fff0a8');
-      core.addColorStop(0.75, '#eebc42');
-      core.addColorStop(1, '#c58d19');
-      ctx.fillStyle = core;
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(255, 248, 204, 0.85)';
-      ctx.stroke();
-
-      ctx.restore();
     }
 
-    function drawLunarPhaseMoon(m, dark) {
-      const r = m.r;
-      const p = ((m.phase % 1) + 1) % 1;
-      const phi = p * Math.PI * 2;
-      const k = Math.cos(phi);
-      const waxing = p <= 0.5;
-      const steps = 28;
-
-      ctx.save();
-      ctx.globalAlpha = m.alpha;
-      ctx.translate(m.x, m.y);
-      ctx.rotate(-0.18);
-
-      const halo = ctx.createRadialGradient(0, 0, r * 0.45, 0, 0, r * 2.25);
-      halo.addColorStop(0, m.isGold ? 'rgba(243, 200, 92, 0.24)' : 'rgba(255, 255, 255, 0.28)');
-      halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.fillStyle = halo;
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 2.25, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.fillStyle = dark ? 'rgba(20, 25, 38, 0.38)' : 'rgba(136, 150, 172, 0.14)';
-      ctx.fill();
-      ctx.lineWidth = 0.7;
-      ctx.strokeStyle = m.isGold
-        ? 'rgba(212, 155, 26, 0.42)'
-        : (dark ? 'rgba(226, 232, 240, 0.36)' : 'rgba(120, 134, 156, 0.28)');
-      ctx.stroke();
-
-      ctx.beginPath();
-      if (waxing) {
-        for (let i = 0; i <= steps; i++) {
-          const t = -Math.PI / 2 + (Math.PI * i) / steps;
-          const px = r * Math.cos(t);
-          const py = r * Math.sin(t);
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        for (let i = steps; i >= 0; i--) {
-          const t = -Math.PI / 2 + (Math.PI * i) / steps;
-          ctx.lineTo(k * r * Math.cos(t), r * Math.sin(t));
-        }
-      } else {
-        for (let i = 0; i <= steps; i++) {
-          const t = Math.PI / 2 + (Math.PI * i) / steps;
-          const px = r * Math.cos(t);
-          const py = r * Math.sin(t);
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        for (let i = steps; i >= 0; i--) {
-          const t = Math.PI / 2 + (Math.PI * i) / steps;
-          ctx.lineTo(k * r * Math.cos(t), r * Math.sin(t));
-        }
-      }
-      ctx.closePath();
-
-      const surf = ctx.createRadialGradient(-r * 0.28, -r * 0.28, r * 0.12, 0, 0, r);
-      if (m.isGold) {
-        surf.addColorStop(0, '#fff9d6');
-        surf.addColorStop(0.45, '#f3c85c');
-        surf.addColorStop(1, '#b8860b');
-      } else {
-        surf.addColorStop(0, '#ffffff');
-        surf.addColorStop(0.55, '#e2e8f0');
-        surf.addColorStop(1, '#94a3b8');
-      }
-      ctx.fillStyle = surf;
-      ctx.fill();
-
-      ctx.restore();
-    }
-
-    function drawCelestialStar(p, now) {
-      const twinkle = 0.56 + 0.44 * Math.abs(Math.sin(now * 0.0036 + p.twinklePhase));
-      const spikes = 5;
-      const outer = p.size * 1.9;
-      const inner = outer * 0.41;
+    function drawGoldStar(p, now) {
+      const twinkle = 0.58 + 0.42 * Math.abs(Math.sin(now * 0.0038 + p.twinklePhase));
+      const spikes = p.spikes;
+      const outer = p.size * 1.95;
+      const inner = spikes === 4 ? outer * 0.30 : outer * 0.42;
 
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.angle);
 
-      ctx.globalAlpha = Math.max(0, p.alpha * twinkle * 0.32);
-      const glow = ctx.createRadialGradient(0, 0, outer * 0.12, 0, 0, outer * 2.1);
-      glow.addColorStop(0, '#fff7c2');
+      ctx.globalAlpha = Math.max(0, p.alpha * twinkle * 0.35);
+      const glow = ctx.createRadialGradient(0, 0, outer * 0.1, 0, 0, outer * 2.1);
+      glow.addColorStop(0, '#fff7cc');
       glow.addColorStop(0.45, p.color);
-      glow.addColorStop(1, 'rgba(243, 193, 58, 0)');
+      glow.addColorStop(1, 'rgba(212, 175, 55, 0)');
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(0, 0, outer * 2.1, 0, Math.PI * 2);
@@ -630,18 +589,17 @@
       }
       ctx.closePath();
 
-      const starGrad = ctx.createRadialGradient(-outer * 0.16, -outer * 0.16, outer * 0.05, 0, 0, outer);
-      starGrad.addColorStop(0, '#fff7bd');
-      starGrad.addColorStop(0.32, '#ffd63a');
+      const starGrad = ctx.createRadialGradient(-outer * 0.15, -outer * 0.15, outer * 0.05, 0, 0, outer);
+      starGrad.addColorStop(0, '#ffffff');
+      starGrad.addColorStop(0.32, '#fff0a8');
       starGrad.addColorStop(0.75, p.color);
-      starGrad.addColorStop(1, '#b87606');
+      starGrad.addColorStop(1, '#9c7112');
       ctx.fillStyle = starGrad;
       ctx.fill();
 
-      ctx.lineWidth = 0.68;
-      ctx.strokeStyle = isDarkTheme() ? 'rgba(255, 244, 178, 0.78)' : 'rgba(138, 86, 4, 0.58)';
+      ctx.lineWidth = 0.65;
+      ctx.strokeStyle = 'rgba(255, 245, 196, 0.85)';
       ctx.stroke();
-
       ctx.restore();
     }
 
@@ -651,23 +609,23 @@
       if (p.streak) {
         ctx.globalAlpha = Math.max(0, p.alpha * twinkle * 0.34);
         ctx.strokeStyle = p.color;
-        ctx.lineWidth = p.size * 1.6;
+        ctx.lineWidth = p.size * 1.5;
         ctx.beginPath();
-        ctx.moveTo(p.x - p.vx * 3.1, p.y - p.vy * 3.1);
+        ctx.moveTo(p.x - p.vx * 3.0, p.y - p.vy * 3.0);
         ctx.lineTo(p.x, p.y);
         ctx.stroke();
 
         ctx.globalAlpha = Math.max(0, p.alpha * twinkle);
-        ctx.lineWidth = Math.max(1.0, p.size * 0.85);
+        ctx.lineWidth = Math.max(1.1, p.size * 0.82);
         ctx.beginPath();
-        ctx.moveTo(p.x - p.vx * 2.4, p.y - p.vy * 2.4);
+        ctx.moveTo(p.x - p.vx * 2.3, p.y - p.vy * 2.3);
         ctx.lineTo(p.x, p.y);
         ctx.stroke();
       } else {
-        ctx.globalAlpha = Math.max(0, p.alpha * twinkle * 0.32);
-        ctx.fillStyle = '#fde047';
+        ctx.globalAlpha = Math.max(0, p.alpha * twinkle * 0.34);
+        ctx.fillStyle = '#fff0a8';
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * 2.1, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.size * 2.2, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.globalAlpha = Math.max(0, p.alpha * twinkle);
@@ -689,59 +647,58 @@
       const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 16.6667, 2.5) : 1;
       lastFrameTime = now;
 
+      const curScrollY = window.scrollY;
+      const scrollDelta = curScrollY - lastScrollY;
+      lastScrollY = curScrollY;
+
       ctx.clearRect(0, 0, w, h);
-      const dark = isDarkTheme();
-
-      if (sunState) {
-        sunState.x += sunState.vx * dt;
-        if (sunState.x > w + sunState.r * 3) sunState.x = -sunState.r * 3;
-        sunState.y = sunState.baseY - Math.sin((Math.max(0, Math.min(w, sunState.x)) / Math.max(1, w)) * Math.PI) * Math.min(28, h * 0.032);
-        drawMovingSun(sunState, now);
-        if (Math.random() < 0.25) {
-          spawnGoldenDust(
-            sunState.x + (Math.random() - 0.5) * sunState.r,
-            sunState.y + (Math.random() - 0.5) * sunState.r,
-            false
-          );
-        }
-      }
-
-      for (let i = 0; i < lunarBodies.length; i++) {
-        const m = lunarBodies[i];
-        m.x += m.vx * dt;
-        m.orbitPhase += 0.008 * dt;
-        m.phase = (m.phase + m.speed * dt) % 1;
-        if (m.x > w + m.r * 2.5) m.x = -m.r * 2.5;
-        m.y = m.baseY + Math.sin(m.orbitPhase) * m.amp;
-        drawLunarPhaseMoon(m, dark);
-      }
 
       for (let i = 0; i < movingStars.length; i++) {
         const s = movingStars[i];
         s.x += s.vx * dt;
-        s.y += s.vy * dt;
+        s.y += s.vy * dt - scrollDelta * s.depth * 0.25;
         s.angle += s.spin * dt;
         if (s.x > w + 18) s.x = -18;
         if (s.y < -18) s.y = h + 18;
         if (s.y > h + 18) s.y = -18;
-        drawCelestialStar(s, now);
+        drawGoldStar(s, now);
       }
 
-      const targetDust = w < 640 ? 145 : 240;
+      const targetDust = w < 640 ? 96 : 165;
       if (dustParticles.length < targetDust) {
         spawnGoldenDust();
       }
       for (let i = dustParticles.length - 1; i >= 0; i--) {
         const p = dustParticles[i];
         p.x += p.vx * dt;
-        p.y += (p.vy + Math.sin(now * 0.0018 + p.phase) * 0.18) * dt;
+        p.y += (p.vy + Math.sin(now * 0.0018 + p.phase) * 0.16) * dt - scrollDelta * p.depth * 0.28;
         p.alpha -= p.decay * dt;
 
         if (p.alpha <= 0 || p.y < -28 || p.x > w + 28) {
           dustParticles.splice(i, 1);
           continue;
         }
+        if (p.y > h + 28) p.y = -16;
         drawGoldenDust(p, now);
+      }
+
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const b = burstParticles[i];
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.vx *= 0.96;
+        b.vy = b.vy * 0.96 + 0.035 * dt;
+        b.angle += b.spin * dt;
+        b.alpha -= b.decay * dt;
+        if (b.alpha <= 0) {
+          burstParticles.splice(i, 1);
+          continue;
+        }
+        if (b.isStar) {
+          drawGoldStar({ ...b, twinklePhase: b.phase }, now);
+        } else {
+          drawGoldenDust({ ...b, streak: false }, now);
+        }
       }
 
       rafId = requestAnimationFrame(tickCelestial);
@@ -750,7 +707,8 @@
     function startSparkles() {
       if (rafId || !pageVisible || !sparklesUserEnabled || prefersReducedMotion()) return;
       resizeCanvas();
-      if (!sunState || lunarBodies.length === 0) initCelestialBodies();
+      if (movingStars.length === 0) initAmbientSky();
+      lastScrollY = window.scrollY;
       lastFrameTime = 0;
       rafId = requestAnimationFrame(tickCelestial);
     }
@@ -762,6 +720,15 @@
       }
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
     }
+
+    window.addEventListener('pointerdown', (e) => {
+      if (sparklesUserEnabled && !prefersReducedMotion()) {
+        spawnClickBurst(e.clientX, e.clientY);
+      }
+      if (!closestTarget(e, '#chime-toggle-btn') && !closestTarget(e, '.cinema-video')) {
+        playFairyChime();
+      }
+    }, { passive: true });
 
     window.addEventListener('pointermove', (e) => {
       if (!sparklesUserEnabled || prefersReducedMotion() || Math.random() > 0.3) return;
@@ -776,7 +743,7 @@
 
     window.addEventListener('resize', () => {
       resizeCanvas();
-      initCelestialBodies();
+      initAmbientSky();
     }, { passive: true });
     reducedMotionQuery.addEventListener('change', (e) => {
       if (e.matches) stopSparkles();
@@ -786,7 +753,7 @@
     if (sparkleToggleBtn) {
       sparkleToggleBtn.addEventListener('click', () => {
         sparklesUserEnabled = !sparklesUserEnabled;
-        sparkleToggleBtn.textContent = sparklesUserEnabled ? 'Pause Shimmer' : 'Play Shimmer';
+        sparkleToggleBtn.textContent = sparklesUserEnabled ? 'Pause Fairy Dust' : 'Play Fairy Dust';
         if (sparklesUserEnabled) startSparkles();
         else stopSparkles();
         trackEvent('shimmer_toggle', { enabled: sparklesUserEnabled });
@@ -911,7 +878,7 @@
     }
     if (dockPrompt) {
       dockPrompt.textContent = isPlaying
-        ? '♪ Now playing Lily Bell’s silver & gold soundtrack'
+        ? '♪ Now playing Lily Bell’s emerald & gold soundtrack'
         : '✦ Tap anywhere or press Play for Lily Bell’s music';
     }
     if (isPlaying && !eqRaf && !prefersReducedMotion()) {
@@ -1018,7 +985,7 @@
       if (audio.paused) {
         const unlockOnGesture = (e) => {
           if (userExplicitlyPaused) return;
-          if (e.target.closest('.cinema-video') || e.target.closest('#dock-play-btn')) return;
+          if (closestTarget(e, '.cinema-video') || closestTarget(e, '#dock-play-btn')) return;
           playAudio(true);
         };
         window.addEventListener('pointerdown', unlockOnGesture, { once: true });
@@ -1060,16 +1027,20 @@
       : ARTWORKS.filter((a) => a.cat.split(/\s+/).includes(activeFilter));
   }
 
+  function lightboxListFor(item) {
+    return BOOK_ARTWORKS.includes(item) ? BOOK_ARTWORKS : visibleArtworks();
+  }
+
   function renderLightbox(slug) {
-    const idx = ARTWORKS.findIndex((a) => a.slug === slug);
+    const idx = ALL_MODAL_ART.findIndex((a) => a.slug === slug);
     if (idx === -1) return;
     currentArtIndex = idx;
-    const item = ARTWORKS[idx];
+    const item = ALL_MODAL_ART[idx];
     if (lightboxTitle) lightboxTitle.textContent = item.title;
     if (lightboxCat) lightboxCat.textContent = item.label;
     if (lightboxDesc) lightboxDesc.textContent = item.desc;
     if (lightboxImg) {
-      lightboxImg.src = `assets/images/${item.slug}.webp`;
+      lightboxImg.src = item.src || `assets/images/${item.slug}.webp`;
       lightboxImg.alt = item.desc;
     }
   }
@@ -1083,8 +1054,8 @@
   }
 
   function stepLightbox(delta) {
-    const list = visibleArtworks();
-    const curItem = ARTWORKS[currentArtIndex];
+    const curItem = ALL_MODAL_ART[currentArtIndex];
+    const list = lightboxListFor(curItem);
     const pos = Math.max(0, list.findIndex((a) => a.slug === curItem?.slug));
     const nextItem = list[(pos + delta + list.length) % list.length];
     if (nextItem) renderLightbox(nextItem.slug);
@@ -1105,7 +1076,7 @@
   });
 
   document.addEventListener('click', (e) => {
-    const trigger = e.target.closest('[data-open-art]');
+    const trigger = closestTarget(e, '[data-open-art]');
     if (trigger) {
       openLightbox(trigger.dataset.openArt);
     }
@@ -1260,20 +1231,19 @@
     function drawPostcard() {
       const slug = studioArtSelect.value || 'living-in-a-dream-cover';
       const quote = (studioQuoteInput.value || 'Living in a Dream · Abundance ✦').slice(0, 44);
-      const art = ARTWORKS.find((a) => a.slug === slug) || ARTWORKS[0];
-      const src = `assets/images/${slug}.webp`;
+      const art = ALL_MODAL_ART.find((a) => a.slug === slug) || ARTWORKS[0];
+      const src = art.src || `assets/images/${art.slug}.webp`;
 
       const renderWithImg = (img) => {
         const w = studioCanvas.width;
         const h = studioCanvas.height;
-        const grad = sctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, '#eef2f7');
-        grad.addColorStop(0.5, '#d5dce7');
-        grad.addColorStop(1, '#c7d0df');
+        const grad = sctx.createRadialGradient(w * 0.5, h * 0.42, 40, w * 0.5, h * 0.5, w * 0.72);
+        grad.addColorStop(0, '#0D4735');
+        grad.addColorStop(1, '#072B20');
         sctx.fillStyle = grad;
         sctx.fillRect(0, 0, w, h);
 
-        sctx.strokeStyle = '#c58d19';
+        sctx.strokeStyle = '#d4af37';
         sctx.lineWidth = 4;
         sctx.strokeRect(10, 10, w - 20, h - 20);
 
@@ -1299,24 +1269,24 @@
         sctx.restore();
 
         // Gold hairline border around artwork
-        sctx.strokeStyle = '#d49b1a';
+        sctx.strokeStyle = '#d4af37';
         sctx.lineWidth = 2.5;
         sctx.beginPath();
         sctx.roundRect(pad, pad, boxW, boxH, 24);
         sctx.stroke();
 
         // Signature caption bar
-        sctx.fillStyle = '#111319';
+        sctx.fillStyle = '#ffffff';
         sctx.font = 'italic 700 30px Georgia, serif';
         sctx.textAlign = 'left';
         sctx.fillText(quote, pad + 6, h - 56);
 
-        sctx.fillStyle = '#7a5200';
+        sctx.fillStyle = '#f3cf68';
         sctx.font = '700 17px system-ui, sans-serif';
         sctx.fillText(`LILY BELL · ${art.title.toUpperCase()}`, pad + 6, h - 26);
 
         sctx.textAlign = 'right';
-        sctx.fillStyle = '#39404f';
+        sctx.fillStyle = '#f3ece1';
         sctx.font = '700 16px system-ui, sans-serif';
         sctx.fillText('lilybellmelody.com', w - pad - 4, h - 26);
       };

@@ -14,7 +14,7 @@ test('Features Integration: Era theme switcher persists & updates meta/attribute
   try {
     await wait(5);
     assert.equal(h.document.documentElement.getAttribute('data-era'), 'midnight');
-    assert.equal(h.document.getElementById('theme-color-meta').getAttribute('content'), '#0b0d13');
+    assert.equal(h.document.getElementById('theme-color-meta').getAttribute('content'), '#052018');
 
     const visionBtn = h.document.querySelector('[data-set-era="vision"]');
     visionBtn.click();
@@ -37,30 +37,58 @@ test('Features Integration: Era theme switcher persists & updates meta/attribute
   }
 });
 
-test('Features Integration: Celestial sky animates sun, all lunar phases, stars, and golden dust on desktop & mobile', async () => {
+test('Features Integration: Parallax gold fairy dust, 4/5-point stars, radial click burst & fairy chime toggle', async () => {
   const h = createAppHarness({
-    innerWidth: 390, // covers mobile star/moon seed layout + cap
+    innerWidth: 390,
     innerHeight: 844,
     devicePixelRatio: 0, // hits `|| 1` fallback
     initialSavedEra: 'midnight',
+    audioContextMode: 'suspended',
     hasViewTransition: 'none',
   });
   const origRandom = Math.random;
   try {
-    // Frame 1: low Math.random (< 0.25 sun spark + pointermove burst + gold/dark dust)
+    // Low Math.random (< 0.34 depth + < 0.28 streak + pointermove burst)
     Math.random = () => 0.1;
     h.window.dispatchEvent(new h.window.Event('resize'));
+    h.window.scrollY = 120;
     h.stepRaf(100);
     h.stepRaf(200);
     for (let i = 0; i < 25; i++) {
       h.window.dispatchEvent(new h.window.MouseEvent('pointermove', { clientX: 120 + i, clientY: 160 }));
     }
 
-    // High Math.random (> 0.3 pointermove skip + silver branch + dust fromBottom)
+    // Trigger interactive radial click burst + Web Audio fairy chime
+    const titleEl = h.document.getElementById('main-content');
+    titleEl.dispatchEvent(new h.window.MouseEvent('pointerdown', { bubbles: true, clientX: 200, clientY: 260 }));
+    assert.equal(h.chimeNotesPlayed.length >= 6, true);
+
+    // Clicking inside .cinema-video still spawns visual burst but skips chime
+    const prevNotes = h.chimeNotesPlayed.length;
+    h.document.querySelector('.cinema-video').dispatchEvent(new h.window.MouseEvent('pointerdown', { bubbles: true, clientX: 150, clientY: 300 }));
+    assert.equal(h.chimeNotesPlayed.length, prevNotes);
+
+    // Toggle corner chime sound button off -> mute suppresses chime -> toggle back on plays chime
+    const chimeBtn = h.document.getElementById('chime-toggle-btn');
+    assert.equal(chimeBtn.textContent.trim(), '✦ Chime On');
+    chimeBtn.click(); // mute
+    assert.equal(chimeBtn.textContent.trim(), '✦ Chime Muted');
+    assert.equal(chimeBtn.classList.contains('is-muted'), true);
+    assert.equal(h.store.get('lilybell-chime'), 'muted');
+    titleEl.dispatchEvent(new h.window.MouseEvent('pointerdown', { bubbles: true, clientX: 180, clientY: 220 }));
+    assert.equal(h.chimeNotesPlayed.length, prevNotes);
+    chimeBtn.click(); // re-enable
+    assert.equal(chimeBtn.textContent.trim(), '✦ Chime On');
+    assert.equal(h.store.get('lilybell-chime'), 'on');
+    assert.equal(h.chimeNotesPlayed.length > prevNotes, true);
+
+    // Mid & High Math.random (> 0.34, > 0.68 depth + pointermove skip + fromBottom dust)
+    Math.random = () => 0.45;
+    h.stepRaf(260);
     Math.random = () => 0.95;
     h.window.dispatchEvent(new h.window.MouseEvent('pointermove', { clientX: 10, clientY: 10 }));
 
-    // Toggle to light theme & resize to desktop width (>= 640) and step multiple frames so particles decay & wrap
+    // Toggle to light emerald nuance & resize to desktop width (>= 640) and step multiple frames so burst/ambient decay & wrap
     h.document.querySelector('[data-set-era="dream"]').click();
     h.window.innerWidth = 1440;
     h.window.innerHeight = 900;
@@ -70,13 +98,17 @@ test('Features Integration: Celestial sky animates sun, all lunar phases, stars,
       h.stepRaf(300 + i * 2500);
     }
 
-    // Exercise wrap-arounds / expiry & bottom-edge dust spawn across long dt jumps (tiny height hits both s.y < -18 and s.y > h + 18)
+    // Exercise wrap-arounds / expiry & scroll parallax down+up across tiny viewport
     h.window.innerWidth = 40;
     h.window.innerHeight = 12;
     Math.random = () => 0.1;
     h.window.dispatchEvent(new h.window.Event('resize'));
-    h.window.dispatchEvent(new h.window.MouseEvent('pointermove', { clientX: 90, clientY: -30 }));
+    // Fill burstParticles cap (>= 160) & step down so stars + dust + burst expire & wrap both p.y < -28 and p.y > h + 28
+    for (let k = 0; k < 8; k++) {
+      titleEl.dispatchEvent(new h.window.MouseEvent('pointerdown', { bubbles: true, clientX: 20, clientY: 6 }));
+    }
     for (let i = 0; i < 120; i++) {
+      h.window.scrollY = i % 2 === 0 ? 200 : -200;
       Math.random = () => (i === 119 ? 0.9 : 0.1);
       h.stepRaf(20000 + i * 50);
     }
@@ -86,15 +118,16 @@ test('Features Integration: Celestial sky animates sun, all lunar phases, stars,
       h.stepRaf(26500 + i * 50);
     }
 
-    // Visibility change & shimmer toggle & reduced motion listener
+    // Visibility change & fairy dust toggle & reduced motion listener
     const toggleBtn = h.document.getElementById('toggle-sparkles');
-    assert.equal(toggleBtn.textContent.trim(), 'Pause Shimmer');
+    assert.equal(toggleBtn.textContent.trim(), 'Pause Fairy Dust');
     toggleBtn.click();
-    assert.equal(toggleBtn.textContent.trim(), 'Play Shimmer');
-    // Calling start/pointermove while paused hits early returns
+    assert.equal(toggleBtn.textContent.trim(), 'Play Fairy Dust');
+    // Calling start/pointerdown/pointermove while paused hits early returns
+    h.window.dispatchEvent(new h.window.MouseEvent('pointerdown', { clientX: 50, clientY: 50 }));
     h.window.dispatchEvent(new h.window.MouseEvent('pointermove', { clientX: 50, clientY: 50 }));
     toggleBtn.click();
-    assert.equal(toggleBtn.textContent.trim(), 'Pause Shimmer');
+    assert.equal(toggleBtn.textContent.trim(), 'Pause Fairy Dust');
 
     // Hit early guard in tickCelestial when reduced-motion changes just as queued RAF fires
     h.setReducedMotion(true, false);
@@ -114,6 +147,8 @@ test('Features Integration: Celestial sky animates sun, all lunar phases, stars,
     assert.equal(h.canvasSpy.ops.includes('stroke'), true);
     const shimmerEvents = h.gtagEvents.filter((e) => e.name === 'shimmer_toggle').map((e) => e.params.enabled);
     assert.deepEqual(shimmerEvents, [false, true]);
+    const chimeEvents = h.gtagEvents.filter((e) => e.name === 'chime_toggle').map((e) => e.params.enabled);
+    assert.deepEqual(chimeEvents, [false, true]);
   } finally {
     Math.random = origRandom;
     await h.teardown();
@@ -279,6 +314,14 @@ test('Features Integration: Lookbook 23-work filter, lightbox, carousel, cinema 
     h.document.getElementById('lightbox-close').click();
     await wait(5);
 
+    // Open Secret Garden coloring book page & step cleanly within book pages
+    h.document.querySelector('[data-open-art="book-page-1-lily"]').click();
+    assert.equal(h.document.getElementById('lightbox-title').textContent.trim(), 'Page 1 — Lily (Queen)');
+    h.document.getElementById('lightbox-next').click();
+    assert.equal(h.document.getElementById('lightbox-title').textContent.trim(), 'Page 2 — Rose');
+    h.document.getElementById('lightbox-close').click();
+    await wait(5);
+
     // Filter back to all (23 works)
     h.document.querySelector('.filter-btn[data-filter="all"]').click();
     const visibleAll = [...h.document.querySelectorAll('#lookbook-grid .art-card')].filter((c) => !c.hidden);
@@ -374,16 +417,19 @@ test('Features Integration: Fan Postcard Studio + Guided Affirmations Studio (al
     h.createdImages[0].onload();
     assert.equal(h.canvasSpy.ops.includes('drawImage'), true);
 
-    // Empty artwork + quote fallbacks, unknown artwork fallback & cached image hit
+    // Empty artwork + quote fallbacks, uncached Secret Garden artwork (art.src branch) & cached fallback
     const select = h.document.getElementById('studio-artwork');
     const quote = h.document.getElementById('studio-quote');
     select.dispatchEvent(new h.window.Event('change')); // cached hit!
+    select.value = 'secret-garden-cover';
+    select.dispatchEvent(new h.window.Event('change'));
+    assert.equal(h.createdImages.length, 2);
+    h.createdImages[1].onload();
     const badOpt = h.document.createElement('option');
     badOpt.value = 'unknown-art';
     select.appendChild(badOpt);
     select.value = 'unknown-art';
     select.dispatchEvent(new h.window.Event('change'));
-    h.createdImages[1].onload();
     const emptyOpt = h.document.createElement('option');
     emptyOpt.value = '';
     select.appendChild(emptyOpt);

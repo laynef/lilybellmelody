@@ -4,13 +4,23 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://lilybellmelody.com/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://lilybellmelody.com/assets/brand/og-cover.jpg</image:loc>
       <image:title>Lily Bell Melody — Official Music &amp; Luxury Showcase</image:title>
       <image:caption>Official showcase card for Lily Bell Melody featuring the Hollywood Hills infinity-pool villa, conservatory grand piano, Beverly Hills convertible, and Living in a Dream.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/book/secret-garden-cover.jpg</image:loc>
+      <image:title>Lily Bell's Secret Garden — Coloring Book Cover</image:title>
+      <image:caption>Luxury deep velvet emerald green cover with pure white Queen of the Garden lily, golden crown halo, fine gold filigree borders, and 3D gold calligraphic lettering.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lilybellmelody.com/assets/book/page-1-lily.png</image:loc>
+      <image:title>Lily Bell's Secret Garden — Page 1: Lily (Queen)</image:title>
+      <image:caption>Lily — Queen of the garden, pure light, and regal grace.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://lilybellmelody.com/assets/images/living-in-a-dream-cover.jpg</image:loc>
