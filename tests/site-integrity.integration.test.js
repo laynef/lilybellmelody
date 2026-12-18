@@ -54,6 +54,11 @@ test('Site Integrity: brand copy, no Velvet Light, no AI affirmation claims, no 
     /chapter\s*ii\s*·\s*the\s*dreamhouse/i,
     /white\s*grand\s*piano\s*(&|&amp;)\s*skyline\s*terrace/i,
     /inside\s*sunlit\s*marble\s*halls/i,
+    /the\s+complete\s+[“"]vision\s+dancing[”"]\s+collection/i,
+    /paired\s+directly\s+with\s+her\s+official\s+[“"]vision\s+dancing[”"]\s+release/i,
+    /architectural\s+romance\s*(&|&amp;)\s*ocean\s+sunsets/i,
+    /\bchapter\s+(i|iii|iv)\b/i,
+    /#livinginadream|#losangelesanthem/i,
   ];
 
   // Ensure orphaned Velvet Light image files were purged from assets/
@@ -132,6 +137,11 @@ test('Site Integrity: velvet emerald green palette, luxury gold frames, white li
   assert.equal(html.includes('lily-bells-secret-garden.pdf'), false);
   assert.equal(html.includes('page-1-lily'), false);
   assert.equal(html.includes('Download Page PNG'), false);
+
+  // Zero AI-created tags & proper standalone separation for Santa Monica ("One of Lily Bell's favorite places.")
+  assert.equal(/class=["'][^"']*\b(eyebrow|era-tag|era-tags|art-card-cat|affirmation-item-tag)\b/i.test(html), false);
+  assert.equal(html.includes('One of Lily Bell’s favorite places.'), true);
+  assert.equal(html.includes('id="lightbox-cat"'), false);
 });
 
 test('Site Integrity: manifest, sitemap, robots, and llms.txt are valid and point to production origin', () => {

@@ -1,16 +1,16 @@
 # Lily Bell Melody
 
-> Official website for Los Angeles recording artist Lily Bell (https://lilybellmelody.com/), featuring music releases, Infinity Pool & Beverly Hills cinema reels, a 23-piece visual artwork gallery, a keepsake postcard studio, and an Interactive Affirmations & Guided Meditations Studio.
+> Official website for Los Angeles recording artist Lily Bell (https://lilybellmelody.com/), featuring music releases, Infinity Pool & Beverly Hills cinema reels, a 23-piece gallery, a keepsake postcard studio, and Affirmations & Guided Meditations.
 
 ## Releases & Singles
-- **Living in a Dream**: Flagship single anchored in prosperity mindset and Los Angeles visual storytelling (`#music`).
-- **Vision Dancing**: Upbeat pop-dance single with animated beach duet video (`#vision-pop`).
-- **Wealth & Abundance Affirmations & Guided Meditations**: Personalized intention ritual studio (`#affirmations`) with ambient music pairing and upcoming recorded studio editions.
+- **Living in a Dream**: Flagship single anchored in prosperity mindset and Los Angeles storytelling (`#music`).
+- **Vision Dancing**: Upbeat pop-dance single and official video (`#vision-pop`).
+- **Wealth & Abundance Affirmations & Guided Meditations**: Personalized intention ritual studio (`#affirmations`) with ambient music pairing.
 - **Lily Bell's Secret Garden (Coloring Book)**: Official luxury coloring book by Lily Bell (`#secret-garden` — `$3` edition; cover preview only, inside pages remain private).
 
-## Cinema & Media
-- [90-Second Combined Story Film & 4 HD Reels](https://lilybellmelody.com/#cinema): *Poolside Paradise*, *Golden Hour in Los Angeles*, *Dream Closet & Bouquet Suite*, and *Villa After Dusk*.
-- [Complete 23-Art Lookbook](https://lilybellmelody.com/#lookbook): Song covers, pop-art editions, architectural villa scenes, and portraits.
+## Cinema & Photography
+- [Combined Story Film & 4 HD Reels](https://lilybellmelody.com/#cinema): *Poolside Paradise*, *Golden Hour in Los Angeles*, *Dream Closet & Bouquet Suite*, and *Villa After Dusk*.
+- [Gallery](https://lilybellmelody.com/#lookbook): Song covers, Vision Dancing artwork, Beverly Hills & Villa scenes, and portraits including Santa Monica ("One of Lily Bell's favorite places.").
 
 ## Feeds & Discovery
 - [Sitemap XML](https://lilybellmelody.com/sitemap.xml)

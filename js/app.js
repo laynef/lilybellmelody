@@ -19,29 +19,29 @@
   // 1. Artwork & Track Catalog (100% synced with assets/ in repo)
   // --------------------------------------------------------------------------
   const ARTWORKS = [
-    { slug: 'living-in-a-dream-cover', title: 'Living in a Dream — Single Cover', cat: 'covers', label: 'Single Cover', desc: 'Golden hour palm avenue in Los Angeles illuminated by an ethereal winged fairy scattering stardust above Living in a Dream.' },
-    { slug: 'living-in-a-dream-poster', title: 'Living in a Dream — Vertical Poster', cat: 'covers', label: 'Single Cover', desc: 'Vertical edition artwork for Living in a Dream featuring tall California palms at sunset and golden sparkle.' },
-    { slug: 'vision-dancing-daisy-collage', title: 'Vision Dancing — Official Cover (Daisy Pop)', cat: 'covers pop', label: 'Official Song Cover', desc: 'Official cover artwork for Vision Dancing featuring Lily Bell wearing a denim jacket with white daisies woven through her hair and glowing neon notes.' },
-    { slug: 'vision-dancing-comic-spread', title: 'Vision Dancing — 6-Panel Comic Spread', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Vibrant multi-panel pop comic spread showing Lily Bell in a pastel rainbow dress surrounded by DANCE! and WOWE! bursts.' },
-    { slug: 'vision-dancing-sunburst', title: 'Vision Dancing — Sunburst Portrait', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Smiling pop-art portrait of Lily Bell with daisies in her hair, daisy-embroidered denim, and glowing treble clefs.' },
-    { slug: 'vision-dancing-marquee', title: 'Vision Dancing — Marquee Lights', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Broadway bulb marquee framing Vision Dancing above Lily Bell with comic starbursts and neon musical staves.' },
-    { slug: 'vision-dancing-starburst', title: 'Vision Dancing — Starburst Edition', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Illuminated marquee letters above Lily Bell smiling skyward with daisies in her flowing hair and rainbow musical trails.' },
-    { slug: 'vision-dancing-rainbow-pop', title: 'Vision Dancing — Prism Pop Art', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Bold rainbow-shaded pop-art edition of Vision Dancing with glowing pastel music staves.' },
-    { slug: 'vision-dancing-halftone', title: 'Vision Dancing — Halftone Smile', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Ben-Day halftone comic edition of Lily Bell beaming amidst pink, cyan, and gold starburst panels.' },
-    { slug: 'vision-dancing-electric-aura', title: 'Vision Dancing — Electric Aura', cat: 'pop', label: 'Vision Dancing Pop', desc: 'Centered comic portrait of Lily Bell glowing with neon musical staves and daisy blossoms.' },
-    { slug: 'enchanted-castle-waltz', title: 'Enchanted Castle Waltz', cat: 'fairytale', label: 'Fantasy & Dusk', desc: 'Fantasy illustration of Lily Bell in an iridescent pastel gown dancing in a sunlit flower meadow before a castle.' },
-    { slug: 'sunset-shore-duet', title: 'Sunset Shore Duet', cat: 'fairytale', label: 'Fantasy & Dusk', desc: 'Romantic illustrated scene of a couple dancing hand-in-hand along pastel ocean waves at golden sunset.' },
-    { slug: 'fairy-dust-convertible', title: 'Fairy Dust Cruise', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'A winged fairy driving a vintage silver convertible along a sunlit Beverly Hills palm boulevard trailing golden stardust.' },
-    { slug: 'beverly-hills-rolls', title: 'Beverly Hills White Dawn', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Lily Bell cruising in a white Rolls-Royce convertible down a palm-lined Beverly Hills street.' },
-    { slug: 'rodeo-drive-glow', title: 'Rodeo Drive Stroll', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Lily Bell walking along sunny Rodeo Drive past luxury boutiques in Beverly Hills.' },
-    { slug: 'white-grand-piano', title: 'Conservatory Grand Piano', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Lily Bell standing beside a gleaming white grand piano inside a sunlit marble conservatory framed by palms.' },
-    { slug: 'skyline-infinity-pool', title: 'Hollywood Hills Infinity Pool', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Swimming across a crystal-clear turquoise infinity pool overlooking the sunlit Hollywood Hills.' },
-    { slug: 'glass-villa-sanctuary', title: 'Glass Villa Sanctuary', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Architectural white glass estate and poolside terrace framed by California palms.' },
-    { slug: 'champagne-closet-atelier', title: 'Dream Closet Atelier', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Lily Bell in a flowing white robe inside an illuminated designer walk-in dressing room opening onto an infinity pool.' },
-    { slug: 'twilight-villa-arrival', title: 'Twilight Villa Arrival', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Evening silhouette of Lily Bell in a black dress walking up the lantern-lit stone path of a Mediterranean estate.' },
-    { slug: 'golden-palm-avenue', title: 'Golden Palm Avenue', cat: 'luxe', label: 'LA Dream & Luxe', desc: 'Iconic Los Angeles palm-tree boulevard glowing in warm California afternoon light.' },
-    { slug: 'pastel-heart-portrait', title: 'Pastel Heart Aura', cat: 'portraits', label: 'Portrait', desc: 'Real portrait of Lily Bell wearing dark sunglasses centered inside a layered pastel rainbow heart.' },
-    { slug: 'pier-sunset-portrait', title: 'Santa Monica Pier Dusk', cat: 'portraits', label: 'Portrait', desc: 'Candid sunset portrait of Lily Bell on a glowing California oceanfront pier at cotton-candy dusk.' },
+    { slug: 'living-in-a-dream-cover', title: 'Living in a Dream — Single Cover', cat: 'covers', desc: 'Golden hour palm avenue in Los Angeles illuminated by an ethereal winged fairy scattering stardust above Living in a Dream.' },
+    { slug: 'living-in-a-dream-poster', title: 'Living in a Dream — Vertical Poster', cat: 'covers', desc: 'Vertical edition artwork for Living in a Dream featuring tall California palms at sunset and golden sparkle.' },
+    { slug: 'vision-dancing-daisy-collage', title: 'Vision Dancing — Official Cover (Daisy Pop)', cat: 'covers pop', desc: 'Official cover artwork for Vision Dancing featuring Lily Bell wearing a denim jacket with white daisies woven through her hair and glowing neon notes.' },
+    { slug: 'vision-dancing-comic-spread', title: 'Vision Dancing — 6-Panel Comic Spread', cat: 'pop', desc: 'Vibrant multi-panel pop comic spread showing Lily Bell in a pastel rainbow dress surrounded by DANCE! and WOWE! bursts.' },
+    { slug: 'vision-dancing-sunburst', title: 'Vision Dancing — Sunburst Portrait', cat: 'pop', desc: 'Smiling pop-art portrait of Lily Bell with daisies in her hair, daisy-embroidered denim, and glowing treble clefs.' },
+    { slug: 'vision-dancing-marquee', title: 'Vision Dancing — Marquee Lights', cat: 'pop', desc: 'Broadway bulb marquee framing Vision Dancing above Lily Bell with starbursts and neon musical staves.' },
+    { slug: 'vision-dancing-starburst', title: 'Vision Dancing — Starburst Edition', cat: 'pop', desc: 'Illuminated marquee letters above Lily Bell smiling skyward with daisies in her flowing hair and rainbow musical trails.' },
+    { slug: 'vision-dancing-rainbow-pop', title: 'Vision Dancing — Prism Pop Art', cat: 'pop', desc: 'Bold rainbow-shaded pop-art edition of Vision Dancing with glowing pastel music staves.' },
+    { slug: 'vision-dancing-halftone', title: 'Vision Dancing — Halftone Smile', cat: 'pop', desc: 'Ben-Day halftone comic edition of Lily Bell beaming amidst pink, cyan, and gold starburst panels.' },
+    { slug: 'vision-dancing-electric-aura', title: 'Vision Dancing — Electric Aura', cat: 'pop', desc: 'Centered comic portrait of Lily Bell glowing with neon musical staves and daisy blossoms.' },
+    { slug: 'enchanted-castle-waltz', title: 'Enchanted Castle Waltz', cat: 'fairytale', desc: 'Fairytale illustration of Lily Bell in an iridescent pastel gown dancing in a sunlit flower meadow before a castle.' },
+    { slug: 'sunset-shore-duet', title: 'Sunset Shore Duet', cat: 'fairytale', desc: 'Romantic illustrated scene of a couple dancing hand-in-hand along pastel ocean waves at golden sunset.' },
+    { slug: 'fairy-dust-convertible', title: 'Fairy Dust Cruise', cat: 'luxe', desc: 'A winged fairy driving a vintage silver convertible along a sunlit Beverly Hills palm boulevard trailing golden stardust.' },
+    { slug: 'beverly-hills-rolls', title: 'Beverly Hills White Dawn', cat: 'luxe', desc: 'Lily Bell cruising in a white Rolls-Royce convertible down a palm-lined Beverly Hills street.' },
+    { slug: 'rodeo-drive-glow', title: 'Rodeo Drive Stroll', cat: 'luxe', desc: 'Lily Bell walking along sunny Rodeo Drive past luxury boutiques in Beverly Hills.' },
+    { slug: 'white-grand-piano', title: 'Conservatory Grand Piano', cat: 'luxe', desc: 'Lily Bell standing beside a gleaming white grand piano inside a sunlit marble conservatory framed by palms.' },
+    { slug: 'skyline-infinity-pool', title: 'Hollywood Hills Infinity Pool', cat: 'luxe', desc: 'Swimming across a crystal-clear turquoise infinity pool overlooking the sunlit Hollywood Hills.' },
+    { slug: 'glass-villa-sanctuary', title: 'Glass Villa Sanctuary', cat: 'luxe', desc: 'Architectural white glass estate and poolside terrace framed by California palms.' },
+    { slug: 'champagne-closet-atelier', title: 'Dream Closet Atelier', cat: 'luxe', desc: 'Lily Bell in a flowing white robe inside an illuminated designer walk-in dressing room opening onto an infinity pool.' },
+    { slug: 'twilight-villa-arrival', title: 'Twilight Villa Arrival', cat: 'luxe', desc: 'Evening silhouette of Lily Bell in a black dress walking up the lantern-lit stone path of a Mediterranean estate.' },
+    { slug: 'golden-palm-avenue', title: 'Golden Palm Avenue', cat: 'luxe', desc: 'Iconic Los Angeles palm-tree boulevard glowing in warm California afternoon light.' },
+    { slug: 'pastel-heart-portrait', title: 'Pastel Heart Aura', cat: 'portraits', desc: 'Portrait of Lily Bell wearing dark sunglasses centered inside a layered pastel rainbow heart.' },
+    { slug: 'pier-sunset-portrait', title: 'Santa Monica', cat: 'portraits', desc: "One of Lily Bell's favorite places." },
   ];
 
   const TRACKS = [
@@ -998,7 +998,6 @@
   const lightboxTitle = document.getElementById('lightbox-title');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxDesc = document.getElementById('lightbox-desc');
-  const lightboxCat = document.getElementById('lightbox-cat');
 
   wireDialogEnhancements(lightboxDialog);
 
@@ -1017,7 +1016,6 @@
     currentArtIndex = idx;
     const item = ARTWORKS[idx];
     if (lightboxTitle) lightboxTitle.textContent = item.title;
-    if (lightboxCat) lightboxCat.textContent = item.label;
     if (lightboxDesc) lightboxDesc.textContent = item.desc;
     if (lightboxImg) {
       lightboxImg.src = `assets/images/${item.slug}.webp`;

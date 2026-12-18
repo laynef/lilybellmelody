@@ -129,8 +129,8 @@
     </image:image>
     <image:image>
       <image:loc>https://lilybellmelody.com/assets/images/pier-sunset-portrait.jpg</image:loc>
-      <image:title>Santa Monica Pier Dusk</image:title>
-      <image:caption>Candid sunset portrait of Lily Bell on a glowing California oceanfront pier with cotton-candy skies behind her.</image:caption>
+      <image:title>Santa Monica</image:title>
+      <image:caption>One of Lily Bell's favorite places.</image:caption>
     </image:image>
     <video:video>
       <video:thumbnail_loc>https://lilybellmelody.com/assets/images/la-morning-poster.jpg</video:thumbnail_loc>
@@ -167,7 +167,7 @@
     <video:video>
       <video:thumbnail_loc>https://lilybellmelody.com/assets/images/living-in-a-dream-montage-poster.jpg</video:thumbnail_loc>
       <video:title>Living in a Dream — Combined Story Film</video:title>
-      <video:description>All four Los Angeles villa, palm avenue, dream closet, poolside paradise, and twilight estate chapters combined into one seamless 90-second story film.</video:description>
+      <video:description>Los Angeles palm avenue, dream closet, poolside paradise, and twilight villa combined into one 90-second story film.</video:description>
       <video:content_loc>https://lilybellmelody.com/assets/video/living-in-a-dream-montage.mp4</video:content_loc>
       <video:duration>90</video:duration>
       <video:family_friendly>yes</video:family_friendly>
