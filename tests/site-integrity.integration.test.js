@@ -45,6 +45,15 @@ test('Site Integrity: brand copy, no Velvet Light, no AI affirmation claims, no 
     /every\s*cover,\s*comic\s*(&|&amp;)\s*portrait/i,
     /browse\s*all\s*23\s*curated\s*pieces/i,
     /full-screen\s*lightbox/i,
+    /bright\s*comic-book\s*glam/i,
+    /#cartoonlovestory/i,
+    /play\s*[“"]vision\s*dancing[”"]/i,
+    /cruising\s*palm-lined\s*beverly\s*hills\s*boulevards/i,
+    /#livinginlosangeles/i,
+    /#dreamscometrue/i,
+    /chapter\s*ii\s*·\s*the\s*dreamhouse/i,
+    /white\s*grand\s*piano\s*(&|&amp;)\s*skyline\s*terrace/i,
+    /inside\s*sunlit\s*marble\s*halls/i,
   ];
 
   // Ensure orphaned Velvet Light image files were purged from assets/
@@ -127,10 +136,11 @@ test('Site Integrity: manifest, sitemap, robots, and llms.txt are valid and poin
 
   const llms = read('llms.txt');
   assert.equal(llms.includes('23-piece'), true);
+  assert.equal(llms.includes('lilybellmelodymusic'), true);
   assert.equal(/\bAI\b/.test(llms), false);
 });
 
-test('Site Integrity: Google Analytics 4 (G-4JHRM6WM31) & Firebase Web App metadata configured cleanly without stale cache tags', () => {
+test('Site Integrity: Google Analytics 4 (G-4JHRM6WM31) & second Music Only Instagram link configured cleanly', () => {
   const indexHtml = read('index.html');
   const notFoundHtml = read('404.html');
 
@@ -151,10 +161,16 @@ test('Site Integrity: Google Analytics 4 (G-4JHRM6WM31) & Firebase Web App metad
       `${name} must include Firebase Web App ID`,
     );
     assert.equal(
-      html.includes('?v=20261217b'),
+      html.includes('?v=20261217b') || html.includes('?v=20261217c'),
       false,
       `${name} must not retain stale cache-bust query strings`,
     );
   }
+  assert.equal(
+    indexHtml.includes('https://www.instagram.com/lilybellmelodymusic?dmpr=ODY2amh3ajA4cjVt&amp;utm_source=qr'),
+    true,
+    'index.html must include second Instagram link (@lilybellmelodymusic)',
+  );
+  assert.equal(/Music only/i.test(indexHtml), true, 'index.html must include Music only description for second Instagram');
   assert.equal(notFoundHtml.includes("gtag('event', 'page_not_found'"), true);
 });

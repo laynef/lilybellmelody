@@ -61,34 +61,34 @@
       </feMerge>
     </filter>
     <g id="inDia">
-      <circle cx="0" cy="0" r="5.6" fill="#4f3102" stroke="#fff9d6" stroke-width="0.95"/>
-      <polygon points="0,-5.0 3.55,-3.55 5.0,0 3.55,3.55 0,5.0 -3.55,3.55 -5.0,0 -3.55,-3.55" fill="url(#diaPav)" stroke="#cbd5e1" stroke-width="0.45"/>
-      <polygon points="0,-2.8 2.0,-2.0 2.8,0 2.0,2.0 0,2.8 -2.0,2.0 -2.8,0 -2.0,-2.0" fill="#ffffff" stroke="#e0f2fe" stroke-width="0.45"/>
-      <line x1="0" y1="-5.0" x2="0" y2="-2.8" stroke="#ffffff" stroke-width="0.75"/>
-      <line x1="0" y1="2.8" x2="0" y2="5.0" stroke="#64748b" stroke-width="0.65"/>
-      <line x1="-5.0" y1="0" x2="-2.8" y2="0" stroke="#ffffff" stroke-width="0.75"/>
-      <line x1="2.8" y1="0" x2="5.0" y2="0" stroke="#64748b" stroke-width="0.65"/>
-      <line x1="-3.55" y1="-3.55" x2="-2.0" y2="-2.0" stroke="#ffffff" stroke-width="0.65"/>
-      <line x1="3.55" y1="-3.55" x2="2.0" y2="-2.0" stroke="#bae6fd" stroke-width="0.65"/>
-      <line x1="-3.55" y1="3.55" x2="-2.0" y2="2.0" stroke="#94a3b8" stroke-width="0.65"/>
-      <line x1="3.55" y1="3.55" x2="2.0" y2="2.0" stroke="#475569" stroke-width="0.65"/>
-      <path d="M0 -4.3 L0.75 -0.75 L4.3 0 L0.75 0.75 L0 4.3 L-0.75 0.75 L-4.3 0 L-0.75 -0.75 Z" fill="#ffffff" fill-opacity="0.92"/>
+      <circle cx="0" cy="0" r="4.4" fill="none" stroke="#92400e" stroke-width="0.65"/>
+      <circle cx="0" cy="0" r="3.95" fill="none" stroke="#fef08a" stroke-width="0.45"/>
+      <polygon points="0,-3.7 2.6,-2.6 3.7,0 2.6,2.6 0,3.7 -2.6,2.6 -3.7,0 -2.6,-2.6" fill="url(#diaPav)" stroke="#475569" stroke-width="0.35"/>
+      <polygon points="0,-3.7 2.6,-2.6 1.4,-1.4 0,-1.95" fill="#ffffff" fill-opacity="0.96"/>
+      <polygon points="-2.6,-2.6 0,-3.7 0,-1.95 -1.4,-1.4" fill="#bae6fd" fill-opacity="0.95"/>
+      <polygon points="2.6,-2.6 3.7,0 1.95,0 1.4,-1.4" fill="#38bdf8" fill-opacity="0.72"/>
+      <polygon points="2.6,2.6 0,3.7 0,1.95 1.4,1.4" fill="#1e3a8a" fill-opacity="0.62"/>
+      <polygon points="-3.7,0 -2.6,2.6 -1.4,1.4 -1.95,0" fill="#7dd3fc" fill-opacity="0.88"/>
+      <polygon points="0,-1.95 1.4,-1.4 1.95,0 1.4,1.4 0,1.95 -1.4,1.4 -1.95,0 -1.4,-1.4" fill="#ffffff" stroke="#0284c7" stroke-width="0.35"/>
+      <path d="M0 -4.5 L0.55 -0.55 L4.5 0 L0.55 0.55 L0 4.5 L-0.55 0.55 L-4.5 0 L-0.55 -0.55 Z" fill="#ffffff" fill-opacity="0.96"/>
     </g>
   </defs>
 
-  <text x="16" y="60" filter="url(#g3d)" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="64" letter-spacing="0.8" fill="url(#gFace)" stroke="#fce084" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke">Lily Bell </text>
-  <text x="20" y="101" filter="url(#m3d)" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="22" letter-spacing="11" fill="url(#gBevel)" stroke="#f5c954" stroke-width="1.9" stroke-linejoin="round" paint-order="stroke">MELODY</text>
+  <text x="16" y="60" filter="url(#g3d)" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="64" letter-spacing="0.8" fill="url(#gFace)" stroke="#8a5204" stroke-width="0.72" stroke-linejoin="round" paint-order="stroke">Lily Bell </text>
+  <text x="20" y="101" filter="url(#m3d)" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="22" letter-spacing="11" fill="url(#gBevel)" stroke="#8a5204" stroke-width="0.6" stroke-linejoin="round" paint-order="stroke">MELODY</text>
 
-  <use href="#inDia" transform="translate(27.5, 41.0) scale(0.84)"/>
-  <use href="#inDia" transform="translate(72.0, 38.0) scale(0.76)"/>
-  <use href="#inDia" transform="translate(95.5, 55.0) scale(0.80)"/>
-  <use href="#inDia" transform="translate(138.0, 39.5) scale(0.84)"/>
-  <use href="#inDia" transform="translate(195.5, 39.0) scale(0.76)"/>
-  <use href="#inDia" transform="translate(212.0, 39.0) scale(0.76)"/>
-  <use href="#inDia" transform="translate(23.0, 92.0) scale(0.54)"/>
-  <use href="#inDia" transform="translate(54.0, 92.0) scale(0.52)"/>
-  <use href="#inDia" transform="translate(77.8, 92.0) scale(0.52)"/>
-  <use href="#inDia" transform="translate(100.8, 92.0) scale(0.54)"/>
-  <use href="#inDia" transform="translate(130.8, 92.0) scale(0.54)"/>
-  <use href="#inDia" transform="translate(162.0, 95.5) scale(0.52)"/>
+  <use href="#inDia" transform="translate(27.5, 41.0) scale(0.78)"/>
+  <use href="#inDia" transform="translate(59.8, 24.5) scale(0.58)"/>
+  <use href="#inDia" transform="translate(74.2, 38.0) scale(0.74)"/>
+  <use href="#inDia" transform="translate(101.8, 41.5) scale(0.72)"/>
+  <use href="#inDia" transform="translate(138.2, 39.5) scale(0.78)"/>
+  <use href="#inDia" transform="translate(170.2, 46.0) scale(0.66)"/>
+  <use href="#inDia" transform="translate(196.6, 38.5) scale(0.74)"/>
+  <use href="#inDia" transform="translate(213.2, 38.5) scale(0.74)"/>
+  <use href="#inDia" transform="translate(22.8, 92.0) scale(0.52)"/>
+  <use href="#inDia" transform="translate(53.8, 92.0) scale(0.50)"/>
+  <use href="#inDia" transform="translate(77.6, 92.0) scale(0.50)"/>
+  <use href="#inDia" transform="translate(100.6, 92.0) scale(0.52)"/>
+  <use href="#inDia" transform="translate(130.6, 92.0) scale(0.52)"/>
+  <use href="#inDia" transform="translate(161.8, 95.8) scale(0.50)"/>
 </svg>

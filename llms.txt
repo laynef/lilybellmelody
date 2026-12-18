@@ -5,7 +5,6 @@
 ## Releases & Singles
 - **Living in a Dream**: Flagship single anchored in prosperity mindset and Los Angeles visual storytelling (`#music`).
 - **Vision Dancing**: Upbeat pop-dance single with animated beach duet video (`#vision-pop`).
-- **Living in Los Angeles**: Palm-lined Beverly Hills and coastal dusk short (`#music`).
 - **Wealth & Abundance Affirmations & Guided Meditations**: Personalized intention ritual studio (`#affirmations`) with ambient music pairing and upcoming recorded studio editions.
 
 ## Cinema & Media
@@ -17,5 +16,6 @@
 - [Web App Manifest](https://lilybellmelody.com/site.webmanifest)
 - [Robots Policy](https://lilybellmelody.com/robots.txt)
 - [Instagram (@lilybellmelody)](https://www.instagram.com/lilybellmelody/)
+- [Instagram — Music Only (@lilybellmelodymusic)](https://www.instagram.com/lilybellmelodymusic?dmpr=ODY2amh3ajA4cjVt&utm_source=qr)
 - [YouTube Music (@Shinylosangeles)](https://www.youtube.com/@Shinylosangeles)
 - [YouTube (@LilyBellmelody)](https://www.youtube.com/@LilyBellmelody)
