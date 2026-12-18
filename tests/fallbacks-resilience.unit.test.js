@@ -49,7 +49,7 @@ test('Fallbacks Unit: CSS fallbacks, IntersectionObserver lazy video, parallax, 
 
     // Toggle chime off with throwing localStorage
     h.document.getElementById('chime-toggle-btn').click();
-    assert.equal(h.document.getElementById('chime-toggle-btn').textContent.trim(), '✦ Chime Muted');
+    assert.equal(h.document.getElementById('chime-toggle-label').textContent.trim(), 'Chime Muted');
 
     // Scroll down/up for progress bar, condensed header, parallax layer calculation, carousel WAAPI
     h.window.scrollY = 250;
@@ -119,6 +119,7 @@ test('Fallbacks Unit: Supports native overlay & allow-discrete transitions, clea
   <head><title>Slim</title></head>
   <body>
     <canvas id="sparkle-canvas"></canvas>
+    <button id="chime-toggle-btn">Chime On</button>
     <audio id="jukebox-audio"></audio>
     <button id="dock-play-btn">Play</button>
     <button data-play-track="1">Play Track 1</button>

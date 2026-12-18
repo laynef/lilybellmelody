@@ -70,15 +70,16 @@ test('Features Integration: Parallax gold fairy dust, 4/5-point stars, radial cl
 
     // Toggle corner chime sound button off -> mute suppresses chime -> toggle back on plays chime
     const chimeBtn = h.document.getElementById('chime-toggle-btn');
-    assert.equal(chimeBtn.textContent.trim(), '✦ Chime On');
+    const chimeLabel = h.document.getElementById('chime-toggle-label');
+    assert.equal(chimeLabel.textContent.trim(), 'Chime On');
     chimeBtn.click(); // mute
-    assert.equal(chimeBtn.textContent.trim(), '✦ Chime Muted');
+    assert.equal(chimeLabel.textContent.trim(), 'Chime Muted');
     assert.equal(chimeBtn.classList.contains('is-muted'), true);
     assert.equal(h.store.get('lilybell-chime'), 'muted');
     titleEl.dispatchEvent(new h.window.MouseEvent('pointerdown', { bubbles: true, clientX: 180, clientY: 220 }));
     assert.equal(h.chimeNotesPlayed.length, prevNotes);
     chimeBtn.click(); // re-enable
-    assert.equal(chimeBtn.textContent.trim(), '✦ Chime On');
+    assert.equal(chimeLabel.textContent.trim(), 'Chime On');
     assert.equal(h.store.get('lilybell-chime'), 'on');
     assert.equal(h.chimeNotesPlayed.length > prevNotes, true);
 

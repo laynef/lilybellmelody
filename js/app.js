@@ -380,17 +380,15 @@
   // 5. Golden Fairy Dust, Parallax Gold Stars, Click Burst & Fairy Chime Audio
   // --------------------------------------------------------------------------
   const chimeToggleBtn = document.getElementById('chime-toggle-btn');
+  const chimeToggleLabel = document.getElementById('chime-toggle-label');
   let chimeEnabled = true;
   let chimeCtx = null;
 
   function syncChimeUi() {
     if (!chimeToggleBtn) return;
-    chimeToggleBtn.textContent = chimeEnabled ? '✦ Chime On' : '✦ Chime Muted';
+    const textTarget = chimeToggleLabel || chimeToggleBtn;
+    textTarget.textContent = chimeEnabled ? 'Chime On' : 'Chime Muted';
     chimeToggleBtn.classList.toggle('is-muted', !chimeEnabled);
-    chimeToggleBtn.setAttribute(
-      'aria-label',
-      chimeEnabled ? 'Mute fairy chime click sound' : 'Enable fairy chime click sound'
-    );
   }
 
   try {

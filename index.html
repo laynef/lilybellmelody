@@ -1835,7 +1835,10 @@
   <!-- ===================================================================
        CORNER FAIRY CHIME SOUND TOGGLE + FLOATING VINYL JUKEBOX DOCK
        =================================================================== -->
-  <button type="button" id="chime-toggle-btn" class="chime-corner-btn" aria-label="Mute fairy chime click sound">✦ Chime On</button>
+  <button type="button" id="chime-toggle-btn" class="chime-corner-btn">
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1z"/></svg>
+    <span id="chime-toggle-label">Chime On</span>
+  </button>
 
   <aside id="vinyl-dock" class="vinyl-dock is-minimized" aria-label="Music player">
     <audio id="jukebox-audio" preload="metadata" loop crossorigin="anonymous"></audio>
@@ -1933,6 +1936,6 @@
     </div>
   </dialog>
 
-  <script src="js/app.js?v=20261218a" integrity="sha384-4RpmxYq5HGHhtfHVKpzSN+Fxaua2IGIdNS56zKK5dHbHyQX2vwjO3Hg0h8+omYy5" crossorigin="anonymous" defer></script>
+  <script src="js/app.js?v=20261218a" integrity="sha384-1yT/bHcoENVS1e1Wx+NrogU+vBzmGDZ/8r91Nmgf9ca7QVgKShBptMjwekIvvvQW" crossorigin="anonymous" defer></script>
 </body>
 </html>
