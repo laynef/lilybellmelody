@@ -121,34 +121,15 @@ test('Site Integrity: velvet emerald green palette, luxury gold frames, white li
   assert.equal(html.includes('id="chime-toggle-btn"'), true);
   assert.equal(html.includes('id="secret-garden"'), true);
 
-  // Secret Garden coloring book deliverables & all 8 English captions
+  // Secret Garden coloring book: public cover teaser only (full pages/PDF kept offline for review & retail sale)
   assert.equal(fs.existsSync(path.join(ROOT, 'assets/book/secret-garden-cover.webp')), true);
-  assert.equal(fs.existsSync(path.join(ROOT, 'assets/book/lily-bells-secret-garden.pdf')), true);
-  for (const pageSlug of [
-    'page-1-lily',
-    'page-2-rose',
-    'page-3-jasmine',
-    'page-4-iris',
-    'page-5-daisy',
-    'page-6-violet',
-    'page-7-magnolia',
-    'page-8-camellia',
-  ]) {
-    assert.equal(fs.existsSync(path.join(ROOT, `assets/book/${pageSlug}.png`)), true, `Missing coloring book PNG: ${pageSlug}`);
-    assert.equal(fs.existsSync(path.join(ROOT, `assets/book/${pageSlug}.webp`)), true, `Missing coloring book WebP: ${pageSlug}`);
-  }
-  for (const phrase of [
-    'Queen of the garden, pure light, and regal grace.',
-    'Passion, honor, and magnetism.',
-    "Heaven's gift and midnight charm.",
-    'Messenger of wisdom and inspiration.',
-    'Morning sun and effortless lightness.',
-    'Quiet strength and devotion to oneself.',
-    'Nobility and grand scale.',
-    'Perfection, loyalty, and quiet triumph.',
-  ]) {
-    assert.equal(html.includes(phrase), true, `Missing English book caption in index.html: ${phrase}`);
-  }
+  assert.equal(fs.existsSync(path.join(ROOT, 'assets/book/secret-garden-cover.jpg')), true);
+  const publicBookFiles = fs.readdirSync(path.join(ROOT, 'assets/book'));
+  assert.equal(publicBookFiles.some((f) => /^page-|\.pdf$/i.test(f)), false, 'Public assets/book must not expose interior pages or full PDF');
+  assert.equal(html.includes('Available Soon in Print Edition'), true);
+  assert.equal(html.includes('lily-bells-secret-garden.pdf'), false);
+  assert.equal(html.includes('page-1-lily'), false);
+  assert.equal(html.includes('Download Page PNG'), false);
 });
 
 test('Site Integrity: manifest, sitemap, robots, and llms.txt are valid and point to production origin', () => {
@@ -162,7 +143,9 @@ test('Site Integrity: manifest, sitemap, robots, and llms.txt are valid and poin
 
   const sitemap = read('sitemap.xml');
   assert.equal(sitemap.includes('<loc>https://lilybellmelody.com/</loc>'), true);
+  assert.equal(sitemap.includes('secret-garden-cover.jpg'), true);
   assert.equal(sitemap.includes('velvet-light-cover'), false);
+  assert.equal(sitemap.includes('page-1-lily'), false);
 
   const robots = read('robots.txt');
   assert.equal(robots.includes('https://lilybellmelody.com/sitemap.xml'), true);
@@ -170,6 +153,8 @@ test('Site Integrity: manifest, sitemap, robots, and llms.txt are valid and poin
   const llms = read('llms.txt');
   assert.equal(llms.includes('23-piece'), true);
   assert.equal(llms.includes('lilybellmelodymusic'), true);
+  assert.equal(llms.includes('no free PDF download'), true);
+  assert.equal(llms.includes('lily-bells-secret-garden.pdf'), false);
   assert.equal(/\bAI\b/.test(llms), false);
 });
 

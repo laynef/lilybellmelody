@@ -315,11 +315,11 @@ test('Features Integration: Lookbook 23-work filter, lightbox, carousel, cinema 
     h.document.getElementById('lightbox-close').click();
     await wait(5);
 
-    // Open Secret Garden coloring book page & step cleanly within book pages
-    h.document.querySelector('[data-open-art="book-page-1-lily"]').click();
-    assert.equal(h.document.getElementById('lightbox-title').textContent.trim(), 'Page 1 — Lily (Queen)');
+    // Open Secret Garden coloring book official front cover in scoped book lightbox
+    h.document.querySelector('[data-open-art="secret-garden-cover"]').click();
+    assert.equal(h.document.getElementById('lightbox-title').textContent.trim(), "Lily Bell's Secret Garden — Official Cover");
     h.document.getElementById('lightbox-next').click();
-    assert.equal(h.document.getElementById('lightbox-title').textContent.trim(), 'Page 2 — Rose');
+    assert.equal(h.document.getElementById('lightbox-title').textContent.trim(), "Lily Bell's Secret Garden — Official Cover");
     h.document.getElementById('lightbox-close').click();
     await wait(5);
 

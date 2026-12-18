@@ -46,14 +46,6 @@
 
   const BOOK_ARTWORKS = [
     { slug: 'secret-garden-cover', src: 'assets/book/secret-garden-cover.webp', title: "Lily Bell's Secret Garden — Official Cover", label: 'Coloring Book Cover', desc: 'Deep velvet emerald green cover with pure white Queen of the Garden lily, golden crown halo, fine #D4AF37 borders, and ornate 3D calligraphic gold lettering.' },
-    { slug: 'book-page-1-lily', src: 'assets/book/page-1-lily.png', title: 'Page 1 — Lily (Queen)', label: 'Secret Garden · Page 1', desc: 'Lily — Queen of the garden, pure light, and regal grace. A name for those who command attention effortlessly, set the mood in every room, and turn every entrance into a celebration.' },
-    { slug: 'book-page-2-rose', src: 'assets/book/page-2-rose.png', title: 'Page 2 — Rose', label: 'Secret Garden · Page 2', desc: 'Rose — Passion, honor, and magnetism. A name with a warm heart and strong spirit—loving deeply, choosing the finest things, and leaving an unforgettable trail.' },
-    { slug: 'book-page-3-jasmine', src: 'assets/book/page-3-jasmine.png', title: 'Page 3 — Jasmine', label: 'Secret Garden · Page 3', desc: "Jasmine — Heaven's gift and midnight charm. A name for dreamers whose intuition works sharper than a compass and whose smile can open any door." },
-    { slug: 'book-page-4-iris', src: 'assets/book/page-4-iris.png', title: 'Page 4 — Iris', label: 'Secret Garden · Page 4', desc: 'Iris — Messenger of wisdom and inspiration. A name for souls who notice every delicate detail, keep their word, and always find their way to the top.' },
-    { slug: 'book-page-5-daisy', src: 'assets/book/page-5-daisy.png', title: 'Page 5 — Daisy', label: 'Secret Garden · Page 5', desc: 'Daisy — Morning sun and effortless lightness. A name for bright eyes that bring laughter, renewal, and the certainty that everything will work out.' },
-    { slug: 'book-page-6-violet', src: 'assets/book/page-6-violet.png', title: 'Page 6 — Violet', label: 'Secret Garden · Page 6', desc: 'Violet — Quiet strength and devotion to oneself. A name for those who never need to shout—their depth and taste are felt from the very first moment.' },
-    { slug: 'book-page-7-magnolia', src: 'assets/book/page-7-magnolia.png', title: 'Page 7 — Magnolia', label: 'Secret Garden · Page 7', desc: 'Magnolia — Nobility and grand scale. A name for generous, poised, confident spirits made for big stages and bold milestones.' },
-    { slug: 'book-page-8-camellia', src: 'assets/book/page-8-camellia.png', title: 'Page 8 — Camellia', label: 'Secret Garden · Page 8', desc: 'Camellia — Perfection, loyalty, and quiet triumph. A name for those who polish every detail to a shine and harvest abundance where others doubted.' },
   ];
 
   const ALL_MODAL_ART = [...ARTWORKS, ...BOOK_ARTWORKS];

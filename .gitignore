@@ -7,3 +7,4 @@ assets/manifest.json
 .firebase/
 node_modules/
 coverage/
+publishing/

@@ -165,8 +165,8 @@ test('Security Integration: Zero XSS sinks, zero inline scripts/styles, SRI hash
   }
   assert.equal(/'unsafe-inline'|'unsafe-eval'/.test(csp), false, 'CSP must forbid unsafe-inline and unsafe-eval');
 
-  // Ensure hidden / dev / raw files are excluded in firebase.json
-  for (const ignored of ['**/.*', '**/.*/**', '.git/**', '**/.git/**', '.firebaserc', '.gitignore', '.github/**', 'tests/**', 'coverage/**', 'package.json', '*.py']) {
+  // Ensure hidden / dev / raw / private staging files are excluded in firebase.json
+  for (const ignored of ['**/.*', '**/.*/**', '.git/**', '**/.git/**', '.firebaserc', '.gitignore', '.github/**', 'tests/**', 'coverage/**', 'publishing/**', 'package.json', '*.py']) {
     assert.equal(firebaseCfg.hosting.ignore.includes(ignored), true, `Missing ignore entry ${ignored}`);
   }
 });
