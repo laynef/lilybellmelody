@@ -315,14 +315,6 @@ test('Features Integration: Lookbook 23-work filter, lightbox, carousel, cinema 
     h.document.getElementById('lightbox-close').click();
     await wait(5);
 
-    // Open Secret Garden coloring book official front cover in scoped book lightbox
-    h.document.querySelector('[data-open-art="secret-garden-cover"]').click();
-    assert.equal(h.document.getElementById('lightbox-title').textContent.trim(), "Lily Bell's Secret Garden — Official Cover");
-    h.document.getElementById('lightbox-next').click();
-    assert.equal(h.document.getElementById('lightbox-title').textContent.trim(), "Lily Bell's Secret Garden — Official Cover");
-    h.document.getElementById('lightbox-close').click();
-    await wait(5);
-
     // Filter back to all (23 works)
     h.document.querySelector('.filter-btn[data-filter="all"]').click();
     const visibleAll = [...h.document.querySelectorAll('#lookbook-grid .art-card')].filter((c) => !c.hidden);
@@ -418,11 +410,11 @@ test('Features Integration: Fan Postcard Studio + Guided Affirmations Studio (al
     h.createdImages[0].onload();
     assert.equal(h.canvasSpy.ops.includes('drawImage'), true);
 
-    // Empty artwork + quote fallbacks, uncached Secret Garden artwork (art.src branch) & cached fallback
+    // Empty artwork + quote fallbacks, uncached lookbook artwork & cached fallback
     const select = h.document.getElementById('studio-artwork');
     const quote = h.document.getElementById('studio-quote');
     select.dispatchEvent(new h.window.Event('change')); // cached hit!
-    select.value = 'secret-garden-cover';
+    select.value = 'vision-dancing-daisy-collage';
     select.dispatchEvent(new h.window.Event('change'));
     assert.equal(h.createdImages.length, 2);
     h.createdImages[1].onload();

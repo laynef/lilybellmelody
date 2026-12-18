@@ -44,12 +44,6 @@
     { slug: 'pier-sunset-portrait', title: 'Santa Monica Pier Dusk', cat: 'portraits', label: 'Portrait', desc: 'Candid sunset portrait of Lily Bell on a glowing California oceanfront pier at cotton-candy dusk.' },
   ];
 
-  const BOOK_ARTWORKS = [
-    { slug: 'secret-garden-cover', src: 'assets/book/secret-garden-cover.webp', title: "Lily Bell's Secret Garden — Official Cover", label: 'Coloring Book Cover', desc: 'Deep velvet emerald green cover with pure white Queen of the Garden lily, golden crown halo, fine #D4AF37 borders, and ornate 3D calligraphic gold lettering.' },
-  ];
-
-  const ALL_MODAL_ART = [...ARTWORKS, ...BOOK_ARTWORKS];
-
   const TRACKS = [
     {
       id: 'poolside-paradise',
@@ -1017,20 +1011,16 @@
       : ARTWORKS.filter((a) => a.cat.split(/\s+/).includes(activeFilter));
   }
 
-  function lightboxListFor(item) {
-    return BOOK_ARTWORKS.includes(item) ? BOOK_ARTWORKS : visibleArtworks();
-  }
-
   function renderLightbox(slug) {
-    const idx = ALL_MODAL_ART.findIndex((a) => a.slug === slug);
+    const idx = ARTWORKS.findIndex((a) => a.slug === slug);
     if (idx === -1) return;
     currentArtIndex = idx;
-    const item = ALL_MODAL_ART[idx];
+    const item = ARTWORKS[idx];
     if (lightboxTitle) lightboxTitle.textContent = item.title;
     if (lightboxCat) lightboxCat.textContent = item.label;
     if (lightboxDesc) lightboxDesc.textContent = item.desc;
     if (lightboxImg) {
-      lightboxImg.src = item.src || `assets/images/${item.slug}.webp`;
+      lightboxImg.src = `assets/images/${item.slug}.webp`;
       lightboxImg.alt = item.desc;
     }
   }
@@ -1044,8 +1034,8 @@
   }
 
   function stepLightbox(delta) {
-    const curItem = ALL_MODAL_ART[currentArtIndex];
-    const list = lightboxListFor(curItem);
+    const curItem = ARTWORKS[currentArtIndex];
+    const list = visibleArtworks();
     const pos = Math.max(0, list.findIndex((a) => a.slug === curItem?.slug));
     const nextItem = list[(pos + delta + list.length) % list.length];
     if (nextItem) renderLightbox(nextItem.slug);
@@ -1221,8 +1211,8 @@
     function drawPostcard() {
       const slug = studioArtSelect.value || 'living-in-a-dream-cover';
       const quote = (studioQuoteInput.value || 'Living in a Dream · Abundance ✦').slice(0, 44);
-      const art = ALL_MODAL_ART.find((a) => a.slug === slug) || ARTWORKS[0];
-      const src = art.src || `assets/images/${art.slug}.webp`;
+      const art = ARTWORKS.find((a) => a.slug === slug) || ARTWORKS[0];
+      const src = `assets/images/${art.slug}.webp`;
 
       const renderWithImg = (img) => {
         const w = studioCanvas.width;

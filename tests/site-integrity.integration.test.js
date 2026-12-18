@@ -121,12 +121,14 @@ test('Site Integrity: velvet emerald green palette, luxury gold frames, white li
   assert.equal(html.includes('id="chime-toggle-btn"'), true);
   assert.equal(html.includes('id="secret-garden"'), true);
 
-  // Secret Garden coloring book: public cover teaser only (full pages/PDF kept offline for review & retail sale)
+  // Secret Garden coloring book: only the front cover and $3 price on web (no downloads, no interior pictures or spoilers)
   assert.equal(fs.existsSync(path.join(ROOT, 'assets/book/secret-garden-cover.webp')), true);
   assert.equal(fs.existsSync(path.join(ROOT, 'assets/book/secret-garden-cover.jpg')), true);
   const publicBookFiles = fs.readdirSync(path.join(ROOT, 'assets/book'));
   assert.equal(publicBookFiles.some((f) => /^page-|\.pdf$/i.test(f)), false, 'Public assets/book must not expose interior pages or full PDF');
-  assert.equal(html.includes('Available Soon in Print Edition'), true);
+  const secretSection = html.slice(html.indexOf('id="secret-garden"'), html.indexOf('id="vision-pop"'));
+  assert.equal(secretSection.includes('$3'), true, 'Book price ($3) must be shown');
+  assert.equal(/download|page-1|magnolia|camellia|jasmine|inspect front cover/i.test(secretSection), false, 'Secret Garden section must only show cover and $3 price');
   assert.equal(html.includes('lily-bells-secret-garden.pdf'), false);
   assert.equal(html.includes('page-1-lily'), false);
   assert.equal(html.includes('Download Page PNG'), false);
@@ -153,7 +155,8 @@ test('Site Integrity: manifest, sitemap, robots, and llms.txt are valid and poin
   const llms = read('llms.txt');
   assert.equal(llms.includes('23-piece'), true);
   assert.equal(llms.includes('lilybellmelodymusic'), true);
-  assert.equal(llms.includes('no free PDF download'), true);
+  assert.equal(llms.includes('`$3` edition'), true);
+  assert.equal(llms.includes('inside pages remain private'), true);
   assert.equal(llms.includes('lily-bells-secret-garden.pdf'), false);
   assert.equal(/\bAI\b/.test(llms), false);
 });
