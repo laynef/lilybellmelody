@@ -143,25 +143,20 @@ test('Site Integrity: manifest, sitemap, robots, and llms.txt are valid and poin
 test('Site Integrity: Google Analytics 4 (G-4JHRM6WM31) & second Music Only Instagram link configured cleanly', () => {
   const indexHtml = read('index.html');
   const notFoundHtml = read('404.html');
+  const gtagInitJs = read('js/gtag-init.js');
+
+  assert.equal(gtagInitJs.includes("const GA_MEASUREMENT_ID = 'G-4JHRM6WM31';"), true);
+  assert.equal(gtagInitJs.includes("firebase_app_id: '1:623327767355:web:51a508ad6ab9ed8b81a51e'"), true);
+  assert.equal(gtagInitJs.includes("gtag('event', 'page_not_found'"), true);
 
   for (const [name, html] of [['index.html', indexHtml], ['404.html', notFoundHtml]]) {
     assert.equal(
-      html.includes('https://www.googletagmanager.com/gtag/js?id=G-4JHRM6WM31'),
+      html.includes('src="/js/gtag-init.js?v=20261217e"'),
       true,
-      `${name} must load official GA4 gtag.js for G-4JHRM6WM31`,
+      `${name} must load external SRI-verified GA4 initializer`,
     );
     assert.equal(
-      html.includes("gtag('config', 'G-4JHRM6WM31'"),
-      true,
-      `${name} must configure G-4JHRM6WM31`,
-    );
-    assert.equal(
-      html.includes("firebase_app_id: '1:623327767355:web:51a508ad6ab9ed8b81a51e'"),
-      true,
-      `${name} must include Firebase Web App ID`,
-    );
-    assert.equal(
-      html.includes('?v=20261217b') || html.includes('?v=20261217c'),
+      /\?v=20261217[bcd]/.test(html),
       false,
       `${name} must not retain stale cache-bust query strings`,
     );
@@ -172,5 +167,5 @@ test('Site Integrity: Google Analytics 4 (G-4JHRM6WM31) & second Music Only Inst
     'index.html must include second Instagram link (@lilybellmelodymusic)',
   );
   assert.equal(/Music only/i.test(indexHtml), true, 'index.html must include Music only description for second Instagram');
-  assert.equal(notFoundHtml.includes("gtag('event', 'page_not_found'"), true);
+  assert.equal(notFoundHtml.includes('data-page="404"'), true);
 });

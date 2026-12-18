@@ -865,6 +865,32 @@
     eqRaf = requestAnimationFrame(animateEq);
   }
 
+  function createPlayToggleSvg(isPlaying) {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('width', '16');
+    svg.setAttribute('height', '16');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'currentColor');
+    if (isPlaying) {
+      for (const x of ['6', '14']) {
+        const rect = document.createElementNS(svgNS, 'rect');
+        rect.setAttribute('x', x);
+        rect.setAttribute('y', '5');
+        rect.setAttribute('width', '4');
+        rect.setAttribute('height', '14');
+        rect.setAttribute('rx', '1');
+        svg.appendChild(rect);
+      }
+    } else {
+      const path = document.createElementNS(svgNS, 'path');
+      path.setAttribute('d', 'M8 5v14l11-7z');
+      svg.appendChild(path);
+    }
+    return svg;
+  }
+
   function syncPlayUI(isPlaying) {
     vinylDock?.classList.toggle('is-playing', isPlaying);
     heroStage?.classList.toggle('is-playing', isPlaying);
@@ -872,9 +898,7 @@
 
     const dockBtn = document.getElementById('dock-play-btn');
     if (dockBtn) {
-      dockBtn.innerHTML = isPlaying
-        ? '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
-        : '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+      dockBtn.replaceChildren(createPlayToggleSvg(isPlaying));
       dockBtn.setAttribute('aria-label', isPlaying ? 'Pause music' : 'Play music');
     }
     const heroBtn = document.getElementById('hero-play-btn');
@@ -1133,11 +1157,12 @@
     if (videoDialogTitle) videoDialogTitle.textContent = item.title;
     if (ytExternalLink) ytExternalLink.href = item.watchUrl;
 
-    ytContainer.innerHTML = '';
+    ytContainer.replaceChildren();
     const iframe = document.createElement('iframe');
     iframe.className = 'yt-embed-frame';
-    iframe.src = `https://www.youtube-nocookie.com/embed/${item.embedId}?autoplay=1&rel=0`;
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.embedId)}?autoplay=1&rel=0`;
     iframe.title = item.title;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
     iframe.allowFullscreen = true;
     ytContainer.appendChild(iframe);
@@ -1147,7 +1172,7 @@
   }
 
   videoDialog?.addEventListener('close', () => {
-    if (ytContainer) ytContainer.innerHTML = '';
+    if (ytContainer) ytContainer.replaceChildren();
   });
 
   document.getElementById('video-dialog-close')?.addEventListener('click', () => closeTopLayer(videoDialog));
@@ -1165,7 +1190,7 @@
 
   function stopMontageSync() {
     if (montageSyncTray) montageSyncTray.hidden = true;
-    if (montageSyncFrameWrap) montageSyncFrameWrap.innerHTML = '';
+    if (montageSyncFrameWrap) montageSyncFrameWrap.replaceChildren();
     if (montageSyncBtn) montageSyncBtn.setAttribute('aria-expanded', 'false');
     if (montageVideo) montageVideo.muted = false;
   }
@@ -1182,11 +1207,12 @@
       if (v !== montageVideo) v.pause();
     });
 
-    montageSyncFrameWrap.innerHTML = '';
+    montageSyncFrameWrap.replaceChildren();
     const iframe = document.createElement('iframe');
     iframe.className = 'cinema-sync-frame';
-    iframe.src = `https://www.youtube-nocookie.com/embed/${YOUTUBE_SINGLES.dream.embedId}?autoplay=1&rel=0`;
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(YOUTUBE_SINGLES.dream.embedId)}?autoplay=1&rel=0`;
     iframe.title = 'Living in a Dream — Official Soundtrack Player';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
     montageSyncFrameWrap.appendChild(iframe);
 
@@ -1401,7 +1427,7 @@
     };
 
     function sanitizeFocus(raw) {
-      const cleaned = raw.replace(/[\r\n<>]+/g, ' ').replace(/\s+/g, ' ').trim();
+      const cleaned = raw.replace(/[\u0000-\u001f\u007f<>]+/g, ' ').replace(/\s+/g, ' ').trim();
       return cleaned.slice(0, 72) || 'financial abundance and serene confidence';
     }
 

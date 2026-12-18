@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-era="dream">
+<html lang="en" data-era="dream" data-page="404">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,32 +7,20 @@
   <meta name="theme-color" content="#825600">
   <meta name="mobile-web-app-capable" content="yes">
   <title>Page Not Found | Lily Bell Melody</title>
-  <link rel="icon" href="/favicon.ico?v=20261217d" sizes="16x16 32x32 48x48">
-  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg?v=20261217d">
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/brand/favicon-48x48.png?v=20261217d">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261217d">
-  <link rel="manifest" href="/site.webmanifest?v=20261217d">
-  <link rel="stylesheet" href="/css/styles.css?v=20261217d">
+  <link rel="icon" href="/favicon.ico?v=20261217e" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg?v=20261217e">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/brand/favicon-48x48.png?v=20261217e">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261217e">
+  <link rel="manifest" href="/site.webmanifest?v=20261217e">
+  <link rel="stylesheet" href="/css/styles.css?v=20261217e" integrity="sha384-2GA/16f2IlavV2pC5aGxZSvfbi5iRqs9zoJH65n8VkgX684oOV3nKeA/eMn3Vun2" crossorigin="anonymous">
 
   <!-- Google Analytics 4 (Firebase Project: lilybellmelody · Property 570771431) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4JHRM6WM31"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-4JHRM6WM31', {
-      firebase_project_id: 'lilybellmelody',
-      firebase_app_id: '1:623327767355:web:51a508ad6ab9ed8b81a51e'
-    });
-    gtag('event', 'page_not_found', {
-      page_path: window.location.pathname
-    });
-  </script>
+  <script src="/js/gtag-init.js?v=20261217e" integrity="sha384-B3Ln9kDXivsUJzV35wbhymkZ4PPC7FrzBYVLda8J4x/k/3fpG8kX83IbSVyVY1hO" crossorigin="anonymous"></script>
 </head>
 <body>
-  <main style="min-height: 100dvh; display: grid; place-items: center; padding: 2rem; text-align: center;">
-    <div style="max-width: 34rem; display: grid; gap: 1rem; justify-items: center;">
-      <svg viewBox="0 0 242 112" width="242" height="112" fill="none" role="img" aria-label="Lily Bell Melody" style="width: min(17.5rem, 76vw); height: auto;">
+  <main class="not-found-main">
+    <div class="not-found-card">
+      <svg class="not-found-logo" viewBox="0 0 242 112" width="242" height="112" fill="none" role="img" aria-label="Lily Bell Melody">
         <defs>
           <linearGradient id="nfGFace" x1="12" y1="8" x2="246" y2="108" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#fffef0"/>
@@ -125,8 +113,8 @@
         <use href="#nfInDia" transform="translate(161.8, 95.8) scale(0.50)"/>
       </svg>
       <span class="eyebrow">◆ 404 · Page Not Found</span>
-      <h1 style="margin: 0; font-family: var(--font-display); font-size: clamp(2.1rem, 1.5rem + 2.5vw, 3.2rem);">Route Not Found</h1>
-      <p style="margin: 0; color: var(--ink-muted);">That route could not be found — return to Lily Bell Melody's main stage.</p>
+      <h1 class="not-found-title">Route Not Found</h1>
+      <p class="not-found-desc">That route could not be found — return to Lily Bell Melody's main stage.</p>
       <a class="btn btn-primary" href="/">Return to Lily Bell Melody</a>
     </div>
   </main>

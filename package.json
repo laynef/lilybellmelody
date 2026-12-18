@@ -4,7 +4,7 @@
   "private": true,
   "description": "Official showcase, music sanctuary, and visual archive for Lily Bell Melody",
   "scripts": {
-    "test": "node --test --experimental-test-coverage --test-coverage-include=js/app.js --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/*.test.js"
+    "test": "node --test --experimental-test-coverage --test-coverage-include='js/*.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/*.test.js"
   },
   "devDependencies": {
     "jsdom": "^25.0.1"
