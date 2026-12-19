@@ -124,7 +124,7 @@
   <link rel="preload" as="image" href="assets/images/poolside-paradise-poster.webp" type="image/webp">
   <link rel="preload" as="image" href="assets/images/skyline-infinity-pool.webp" imagesrcset="assets/images/skyline-infinity-pool-640.webp 640w, assets/images/skyline-infinity-pool.webp 1280w" imagesizes="(max-width: 768px) 92vw, 440px" fetchpriority="high" type="image/webp">
 
-  <link rel="stylesheet" href="css/styles.css?v=20261218c" integrity="sha384-73G2tVu1bWYWeiFnl3S6uRek/OkMo6RnbTO5Y5ilg8RDGrwp7Vlxb+GEFXKhBDp1" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/styles.css?v=20261219a" integrity="sha384-nlvGyuVmGZhNESmq0LwL9hEGVBUgryJzEOVwPFdz+KEWkgdv/9DiFrA7CFgXFe0g" crossorigin="anonymous">
 
   <!-- Google Analytics 4 (Firebase Project: lilybellmelody · Property 570771431) -->
   <script src="/js/gtag-init.js?v=20261218a" integrity="sha384-B3Ln9kDXivsUJzV35wbhymkZ4PPC7FrzBYVLda8J4x/k/3fpG8kX83IbSVyVY1hO" crossorigin="anonymous"></script>
@@ -321,13 +321,7 @@
         "inLanguage": "en",
         "url": "https://lilybellmelody.com/#secret-garden",
         "image": "https://lilybellmelody.com/assets/book/secret-garden-cover.jpg",
-        "description": "Official luxury fairy-tale coloring book by Lily Bell.",
-        "offers": {
-          "@type": "Offer",
-          "price": "3.00",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/PreOrder"
-        }
+        "description": "Official luxury fairy-tale coloring book by Lily Bell."
       }
     ]
   }
@@ -592,12 +586,9 @@
           <h1 id="main-content" class="hero-title" tabindex="-1">
             Living in a <em>Dream</em>
           </h1>
-          <p class="hero-lead">
-            Official music, luxury Beverly Hills cinema reels, guided abundance rituals, and <strong>Lily Bell's Secret Garden</strong> collector coloring book.
-          </p>
           <div class="hero-actions">
             <button type="button" id="hero-play-btn" class="btn btn-primary">▶ Play Music</button>
-            <a href="#secret-garden" class="btn btn-glass">Secret Garden Book</a>
+            <button type="button" class="btn btn-glass" data-open-yt="dream">Watch Video</button>
             <button type="button" id="toggle-sparkles" class="btn btn-glass btn-sm">Pause Fairy Dust</button>
           </div>
         </div>
@@ -623,9 +614,8 @@
               <div class="hero-card-badge">
                 <div>
                   <strong>Living in a Dream</strong>
-                  <small>Infinity Pool &amp; Villa Cinema</small>
                 </div>
-                <button type="button" class="btn btn-primary btn-sm" data-open-yt="dream">Watch Video</button>
+                <button type="button" class="btn btn-primary btn-sm" data-open-yt="dream">Watch</button>
               </div>
             </div>
             <button type="button" class="hero-floating-thumb thumb-top" data-open-art="white-grand-piano" aria-label="View Conservatory Grand Piano artwork">
@@ -640,126 +630,54 @@
     </section>
 
     <!-- ===================================================================
-         MUSIC & SIGNATURE ERAS + AUDIO-REACTIVE JUKEBOX
+         LIVING IN A DREAM — FEATURED SINGLE & AFFIRMATIONS
          =================================================================== -->
-    <section id="music" class="section">
+    <section id="music" class="section" aria-label="Living in a Dream">
       <div class="wrap">
-        <header class="section-header reveal-on-scroll">
-          <h2 class="section-title">Signature Singles &amp; Abundance Audio</h2>
-          <p class="section-sub">
-            Stream Lily Bell's prosperity-minded anthem <strong>Living in a Dream</strong> paired with her soundscape deck and wealth affirmations &amp; guided meditations.
-          </p>
-        </header>
-
         <div class="music-stage">
           <article class="era-card is-gold is-spotlight reveal-on-scroll">
             <div class="era-cover-wrap">
-              <picture><source type="image/webp" srcset="assets/images/living-in-a-dream-cover-640.webp 640w, assets/images/living-in-a-dream-cover.webp 1600w" sizes="(max-width: 896px) 92vw, 440px"><img src="assets/images/living-in-a-dream-cover.jpg" srcset="assets/images/living-in-a-dream-cover-640.jpg 640w, assets/images/living-in-a-dream-cover.jpg 1600w" sizes="(max-width: 896px) 92vw, 440px" alt="Golden hour palm avenue in Los Angeles illuminated for the single Living in a Dream by Lily Bell." width="1600" height="1600" loading="lazy"></picture>
+              <picture><source type="image/webp" srcset="assets/images/living-in-a-dream-cover-640.webp 640w, assets/images/living-in-a-dream-cover.webp 1600w" sizes="(max-width: 896px) 92vw, 440px"><img src="assets/images/living-in-a-dream-cover.jpg" srcset="assets/images/living-in-a-dream-cover-640.jpg 640w, assets/images/living-in-a-dream-cover.jpg 1600w" sizes="(max-width: 896px) 92vw, 440px" alt="Living in a Dream single cover by Lily Bell." width="1600" height="1600" loading="lazy"></picture>
             </div>
             <div class="era-spotlight-body">
-              <h3 class="era-title">Living in a Dream</h3>
-              <p class="era-desc">
-                Golden California palm boulevards anchored around financial confidence, elevated lifestyle vision, and abundance mindset — Lily Bell's centerpiece anthem.
-              </p>
+              <h2 class="era-title">Living in a Dream</h2>
               <div class="era-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-open-yt="dream">Play Full Single</button>
-                <a href="#cinema" class="btn btn-glass btn-sm">Watch Combined Film</a>
+                <button type="button" class="btn btn-primary btn-sm" data-open-yt="dream">▶ Watch Single</button>
+                <a href="#cinema" class="btn btn-glass btn-sm">Film Reels</a>
               </div>
             </div>
           </article>
         </div>
 
-        <!-- Self-Hosted Soundscape Jukebox + Audio Visualizer -->
-        <div class="soundtrack-deck reveal-on-scroll">
-          <div class="deck-visual" id="deck-visual">
-            <div class="vinyl-disc">
-              <img id="deck-vinyl-img" src="assets/images/living-in-a-dream-cover-640.webp" alt="" width="100" height="100">
-            </div>
-            <div>
-              <span class="deck-status">Now Spinning</span>
-              <h3 id="deck-title" class="deck-title">Poolside Paradise (Ambient Synth)</h3>
-              <p id="deck-sub" class="deck-sub">Lily Bell · Villa Soundscape</p>
-              <div class="eq-bars" id="eq-bars" aria-hidden="true">
-                <span class="eq-bar"></span>
-                <span class="eq-bar"></span>
-                <span class="eq-bar"></span>
-                <span class="eq-bar"></span>
-                <span class="eq-bar"></span>
-                <span class="eq-bar"></span>
-                <span class="eq-bar"></span>
-                <span class="eq-bar"></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="track-list" role="region" aria-label="Ambient Soundscape Tracks">
-            <button type="button" class="track-row" aria-current="true">
-              <span class="track-row-meta">
-                <strong>01 · Poolside Paradise (Dreamy Synth &amp; Piano)</strong>
-                <span>0:20 Seamless Loop · Self-Hosted MP3</span>
-              </span>
-              <span aria-hidden="true">▶</span>
-            </button>
-            <button type="button" class="track-row" aria-current="false">
-              <span class="track-row-meta">
-                <strong>02 · Golden Hour in Los Angeles</strong>
-                <span>0:10 California Sunrise Ambiance · Self-Hosted MP3</span>
-              </span>
-              <span aria-hidden="true">▶</span>
-            </button>
-            <button type="button" class="track-row" aria-current="false">
-              <span class="track-row-meta">
-                <strong>03 · Villa After Dusk</strong>
-                <span>0:30 Twilight Estate Soundscape · Self-Hosted MP3</span>
-              </span>
-              <span aria-hidden="true">▶</span>
-            </button>
-            <button type="button" class="track-row" aria-current="false">
-              <span class="track-row-meta">
-                <strong>04 · Dream Closet &amp; Bouquet Suite</strong>
-                <span>0:30 Beverly Hills Villa Suite · Self-Hosted MP3</span>
-              </span>
-              <span aria-hidden="true">▶</span>
-            </button>
-            <button type="button" class="btn btn-glass btn-sm" data-open-yt="vision">Stream “Vision Dancing” Official Track</button>
-          </div>
-        </div>
-
         <!-- Interactive Wealth & Abundance Affirmations + Guided Meditations Studio -->
         <article id="affirmations" class="affirmations-studio reveal-on-scroll" aria-labelledby="affirmations-heading">
           <div class="affirmations-head">
-            <div>
-              <h3 id="affirmations-heading">Wealth &amp; Abundance Affirmations &amp; Guided Meditations</h3>
-            </div>
+            <h3 id="affirmations-heading">Affirmations &amp; Guided Meditations</h3>
           </div>
-          <p class="affirmations-lead">
-            Built around prosperity rituals from <strong>Living in a Dream</strong>: type your personal wealth, confidence, or meditation intention below to craft a personalized session — and listen aloud paired gently with Lily Bell's soundtrack while studio vocal editions finish recording.
-          </p>
 
           <form id="ai-composer-form" class="ai-composer">
             <div class="ai-composer-row">
               <div class="field-group">
-                <label for="ai-intention-input">Enter Your Personal Intention</label>
-                <input id="ai-intention-input" type="text" maxlength="72" value="financial abundance, luxury peace, and confident focus" placeholder="e.g. financial wealth, calm luxury morning, restful sleep..." autocomplete="off">
+                <label for="ai-intention-input">Intention</label>
+                <input id="ai-intention-input" type="text" maxlength="72" value="financial abundance, luxury peace, and confident focus" placeholder="e.g. abundance, peace, confidence..." autocomplete="off">
               </div>
               <div class="field-group">
-                <label for="ai-mode-select">Session Mode</label>
+                <label for="ai-mode-select">Mode</label>
                 <select id="ai-mode-select">
-                  <option value="wealth">Wealth &amp; Abundance Affirmations</option>
-                  <option value="meditation">Guided Luxury Meditation (4-4-6 Breath)</option>
-                  <option value="confidence">Executive Confidence Reset</option>
-                  <option value="rest">Midnight Evening Unwind</option>
+                  <option value="wealth">Wealth &amp; Abundance</option>
+                  <option value="meditation">Guided Meditation (4-4-6)</option>
+                  <option value="confidence">Confidence Reset</option>
+                  <option value="rest">Evening Unwind</option>
                 </select>
               </div>
-              <button type="submit" id="ai-generate-btn" class="btn btn-primary">Create Affirmations</button>
+              <button type="submit" id="ai-generate-btn" class="btn btn-primary">Create</button>
             </div>
 
             <div class="ai-chip-row" aria-label="Quick affirmation themes">
-              <span class="ai-chip-label">Quick Themes:</span>
-              <button type="button" class="ai-chip" data-ai-chip="attracting 24k financial abundance and clean deals">24k Wealth Flow</button>
-              <button type="button" class="ai-chip" data-ai-chip="poised executive confidence in Los Angeles">Executive Poise</button>
+              <button type="button" class="ai-chip" data-ai-chip="attracting 24k financial abundance and clean deals">24k Wealth</button>
+              <button type="button" class="ai-chip" data-ai-chip="poised executive confidence in Los Angeles">Confidence</button>
               <button type="button" class="ai-chip" data-ai-chip="calm nervous system peace and inner luxury">Calm Focus</button>
-              <button type="button" class="ai-chip" data-ai-chip="deep restorative evening gratitude and rest">Moonlight Reset</button>
+              <button type="button" class="ai-chip" data-ai-chip="deep restorative evening gratitude and rest">Moonlight Rest</button>
             </div>
 
             <div class="ai-output-card" aria-live="polite">
@@ -773,47 +691,31 @@
               <div class="ai-output-actions">
                 <button type="button" id="ai-speak-btn" class="btn btn-primary btn-sm">▶ Listen Over Ambient Audio</button>
                 <button type="button" id="ai-copy-btn" class="btn btn-glass btn-sm">Copy Script</button>
-                <button type="button" id="ai-to-postcard-btn" class="btn btn-glass btn-sm">Send Line to Postcard Studio</button>
+                <button type="button" id="ai-to-postcard-btn" class="btn btn-glass btn-sm">To Postcard</button>
               </div>
             </div>
           </form>
 
-          <div class="affirmations-grid" role="group" aria-label="Upcoming recorded commercial editions">
+          <div class="affirmations-grid" role="group" aria-label="Guided session presets">
             <button type="button" class="affirmation-item" data-ai-preset="wealth" data-ai-topic="morning wealth magnetism and steady income" aria-pressed="true">
-              <strong>Morning Wealth &amp; Magnetism</strong>
-              <p>Click to load into studio — prosperity mantras over ambient Beverly Hills synth pads.</p>
+              <strong>Morning Wealth</strong>
             </button>
             <button type="button" class="affirmation-item" data-ai-preset="confidence" data-ai-topic="financial ease, discipline, and high self-worth" aria-pressed="false">
-              <strong>Golden Hour Confidence Meditation</strong>
-              <p>Click to load into studio — breathwork and visualization centered on abundance &amp; self-worth.</p>
+              <strong>Golden Hour Confidence</strong>
             </button>
             <button type="button" class="affirmation-item" data-ai-preset="rest" data-ai-topic="peaceful restorative sleep and nightly gratitude" aria-pressed="false">
-              <strong>Midnight Deep Reset</strong>
-              <p>Click to load into studio — calm evening soundscapes paired with gratitude.</p>
+              <strong>Midnight Reset</strong>
             </button>
-          </div>
-          <div class="affirmations-actions">
-            <button type="button" class="btn btn-primary btn-sm" data-open-yt="dream">Play “Living in a Dream” Video</button>
-            <a class="btn btn-glass btn-sm" href="https://www.instagram.com/lilybellmelody/" target="_blank" rel="noopener noreferrer">Follow Release Announcements (@lilybellmelody) →</a>
           </div>
         </article>
       </div>
     </section>
 
     <!-- ===================================================================
-         LILY BELL'S SECRET GARDEN — COLORING BOOK ($3)
+         LILY BELL'S SECRET GARDEN — COVER ONLY (NO PRICE, NO DOWNLOADS)
          =================================================================== -->
-    <section id="secret-garden" class="section">
+    <section id="secret-garden" class="section" aria-label="Lily Bell's Secret Garden">
       <div class="wrap">
-        <header class="section-header reveal-on-scroll">
-          <div class="lily-divider" aria-hidden="true">
-            <svg class="lily-ornament" width="32" height="24" viewBox="0 0 64 48"><use href="#white-lily-emblem"/></svg>
-            <span class="lily-divider-rule"></span>
-            <svg class="lily-ornament" width="32" height="24" viewBox="0 0 64 48"><use href="#white-lily-emblem"/></svg>
-          </div>
-          <h2 class="section-title">Lily Bell's Secret Garden</h2>
-        </header>
-
         <article class="book-showcase-card gold-frame gold-frame-shimmer reveal-on-scroll">
           <div class="book-cover-frame">
             <picture>
@@ -821,10 +723,8 @@
               <img src="assets/book/secret-garden-cover.jpg" srcset="assets/book/secret-garden-cover-640.jpg 640w, assets/book/secret-garden-cover.jpg 1200w" sizes="(max-width: 896px) 92vw, 384px" alt="Front cover of Lily Bell's Secret Garden coloring book." width="1200" height="1600" loading="lazy">
             </picture>
           </div>
-
           <div class="book-intro-body book-price-body">
-            <h3>Lily Bell's Secret Garden</h3>
-            <p class="book-price-tag">$3</p>
+            <h2>Lily Bell's Secret Garden</h2>
           </div>
         </article>
       </div>
@@ -841,13 +741,10 @@
             <button type="button" class="vision-featured-play" data-open-yt="vision">▶ Watch Music Video (1:51)</button>
           </div>
           <div class="vision-featured-copy">
-            <h3>Vision Dancing</h3>
-            <p>
-              Official music single, music video, and cover artwork.
-            </p>
+            <h2>Vision Dancing</h2>
             <div class="era-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-open-yt="vision">Watch Official Music Video</button>
-              <button type="button" class="btn btn-glass btn-sm" data-open-art="vision-dancing-daisy-collage">Official Song Cover</button>
+              <button type="button" class="btn btn-primary btn-sm" data-open-yt="vision">▶ Watch Video</button>
+              <button type="button" class="btn btn-glass btn-sm" data-open-art="vision-dancing-daisy-collage">Cover</button>
             </div>
           </div>
         </div>
@@ -914,79 +811,66 @@
     <!-- ===================================================================
          BEVERLY HILLS, VILLA RESIDENCE & SANTA MONICA
          =================================================================== -->
-    <section id="eras" class="section">
+    <section id="eras" class="section" aria-label="Places">
       <div class="wrap">
-        <header class="section-header reveal-on-scroll">
-          <h2 class="section-title">Beverly Hills Sun &amp; Evening Villa</h2>
-          <p class="section-sub">
-            Golden hour boulevards, the hillside villa sanctuary, and sunset moments.
-          </p>
-        </header>
-
         <div class="parallax-chapters">
           <!-- Beverly Hills -->
           <article class="parallax-wrapper">
             <div class="chapter-copy">
-              <h3>Beverly Hills Sunshine &amp; Golden Horizons</h3>
-              <p>
-                Palm shadows stretch across sunlit boulevards as classic convertibles, shimmering golden light, and Rodeo Drive strolls set the stage for Living in a Dream.
-              </p>
-              <button type="button" class="btn btn-primary btn-sm" data-open-art="fairy-dust-convertible">Inspect Convertible Cruise</button>
+              <h2>Beverly Hills</h2>
+              <button type="button" class="btn btn-glass btn-sm" data-open-art="fairy-dust-convertible">View</button>
             </div>
             <div class="parallax-gallery">
               <figure class="parallax-layer" data-open-art="golden-palm-avenue">
-                <picture><source type="image/webp" srcset="assets/images/golden-palm-avenue-640.webp 640w, assets/images/golden-palm-avenue.webp 1280w" sizes="(max-width: 768px) 45vw, 280px"><img src="assets/images/golden-palm-avenue.jpg" srcset="assets/images/golden-palm-avenue-640.jpg 640w, assets/images/golden-palm-avenue.jpg 1280w" sizes="(max-width: 768px) 45vw, 280px" alt="Iconic Los Angeles palm-tree boulevard glowing in warm California afternoon light." width="1280" height="720" loading="lazy"></picture>
+                <picture><source type="image/webp" srcset="assets/images/golden-palm-avenue-640.webp 640w, assets/images/golden-palm-avenue.webp 1280w" sizes="(max-width: 768px) 45vw, 280px"><img src="assets/images/golden-palm-avenue.jpg" srcset="assets/images/golden-palm-avenue-640.jpg 640w, assets/images/golden-palm-avenue.jpg 1280w" sizes="(max-width: 768px) 45vw, 280px" alt="Golden Palm Avenue." width="1280" height="720" loading="lazy"></picture>
                 <figcaption>Golden Palm Avenue</figcaption>
               </figure>
               <figure class="parallax-layer" data-open-art="fairy-dust-convertible">
-                <picture><source type="image/webp" srcset="assets/images/fairy-dust-convertible-640.webp 640w, assets/images/fairy-dust-convertible.webp 1280w" sizes="(max-width: 768px) 45vw, 280px"><img src="assets/images/fairy-dust-convertible.jpg" srcset="assets/images/fairy-dust-convertible-640.jpg 640w, assets/images/fairy-dust-convertible.jpg 1280w" sizes="(max-width: 768px) 45vw, 280px" alt="A fairy with shimmering wings driving a vintage silver convertible along a sunlit Beverly Hills palm boulevard trailing golden stardust." width="1280" height="720" loading="lazy"></picture>
+                <picture><source type="image/webp" srcset="assets/images/fairy-dust-convertible-640.webp 640w, assets/images/fairy-dust-convertible.webp 1280w" sizes="(max-width: 768px) 45vw, 280px"><img src="assets/images/fairy-dust-convertible.jpg" srcset="assets/images/fairy-dust-convertible-640.jpg 640w, assets/images/fairy-dust-convertible.jpg 1280w" sizes="(max-width: 768px) 45vw, 280px" alt="Fairy Dust Cruise." width="1280" height="720" loading="lazy"></picture>
                 <figcaption>Fairy Dust Cruise</figcaption>
               </figure>
               <figure class="parallax-layer" data-open-art="beverly-hills-rolls">
-                <picture><source type="image/webp" srcset="assets/images/beverly-hills-rolls-640.webp 640w, assets/images/beverly-hills-rolls.webp 1280w" sizes="(max-width: 768px) 45vw, 280px"><img src="assets/images/beverly-hills-rolls.jpg" srcset="assets/images/beverly-hills-rolls-640.jpg 640w, assets/images/beverly-hills-rolls.jpg 1280w" sizes="(max-width: 768px) 45vw, 280px" alt="Lily Bell cruising in a white Rolls-Royce convertible down a palm-lined Beverly Hills street." width="1280" height="720" loading="lazy"></picture>
+                <picture><source type="image/webp" srcset="assets/images/beverly-hills-rolls-640.webp 640w, assets/images/beverly-hills-rolls.webp 1280w" sizes="(max-width: 768px) 45vw, 280px"><img src="assets/images/beverly-hills-rolls.jpg" srcset="assets/images/beverly-hills-rolls-640.jpg 640w, assets/images/beverly-hills-rolls.jpg 1280w" sizes="(max-width: 768px) 45vw, 280px" alt="White Dawn Convertible." width="1280" height="720" loading="lazy"></picture>
                 <figcaption>White Dawn Convertible</figcaption>
               </figure>
               <figure class="parallax-layer" data-open-art="rodeo-drive-glow">
-                <picture><source type="image/webp" srcset="assets/images/rodeo-drive-glow.webp"><img src="assets/images/rodeo-drive-glow.jpg" alt="Lily Bell walking along sunny Rodeo Drive past luxury boutiques holding shopping bags." width="640" height="360" loading="lazy"></picture>
-                <figcaption>Rodeo Drive Stroll</figcaption>
+                <picture><source type="image/webp" srcset="assets/images/rodeo-drive-glow.webp"><img src="assets/images/rodeo-drive-glow.jpg" alt="Rodeo Drive Stroll." width="640" height="360" loading="lazy"></picture>
+                <figcaption>Rodeo Drive</figcaption>
               </figure>
             </div>
           </article>
 
-          <!-- Villa Gallery Strip -->
+          <!-- Hillside Villa -->
           <article class="parallax-wrapper is-gallery-strip">
             <div class="parallax-gallery">
               <figure class="parallax-layer" data-open-art="white-grand-piano">
-                <picture><source type="image/webp" srcset="assets/images/white-grand-piano-640.webp 640w, assets/images/white-grand-piano.webp 1280w" sizes="(max-width: 768px) 45vw, 280px"><img src="assets/images/white-grand-piano.jpg" srcset="assets/images/white-grand-piano-640.jpg 640w, assets/images/white-grand-piano.jpg 1280w" sizes="(max-width: 768px) 45vw, 280px" alt="Lily Bell standing beside a gleaming white grand piano inside a sunlit marble conservatory framed by palm trees." width="1280" height="720" loading="lazy"></picture>
+                <picture><source type="image/webp" srcset="assets/images/white-grand-piano-640.webp 640w, assets/images/white-grand-piano.webp 1280w" sizes="(max-width: 768px) 45vw, 280px"><img src="assets/images/white-grand-piano.jpg" srcset="assets/images/white-grand-piano-640.jpg 640w, assets/images/white-grand-piano.jpg 1280w" sizes="(max-width: 768px) 45vw, 280px" alt="Conservatory Piano." width="1280" height="720" loading="lazy"></picture>
                 <figcaption>Conservatory Piano</figcaption>
               </figure>
               <figure class="parallax-layer" data-open-art="champagne-closet-atelier">
-                <picture><source type="image/webp" srcset="assets/images/champagne-closet-atelier-640.webp 640w, assets/images/champagne-closet-atelier.webp 1280w" sizes="(max-width: 768px) 45vw, 280px"><img src="assets/images/champagne-closet-atelier.jpg" srcset="assets/images/champagne-closet-atelier-640.jpg 640w, assets/images/champagne-closet-atelier.jpg 1280w" sizes="(max-width: 768px) 45vw, 280px" alt="Lily Bell in a flowing white robe inside an illuminated designer walk-in dressing room opening onto an infinity pool." width="1280" height="720" loading="lazy"></picture>
-                <figcaption>Dream Closet Atelier</figcaption>
+                <picture><source type="image/webp" srcset="assets/images/champagne-closet-atelier-640.webp 640w, assets/images/champagne-closet-atelier.webp 1280w" sizes="(max-width: 768px) 45vw, 280px"><img src="assets/images/champagne-closet-atelier.jpg" srcset="assets/images/champagne-closet-atelier-640.jpg 640w, assets/images/champagne-closet-atelier.jpg 1280w" sizes="(max-width: 768px) 45vw, 280px" alt="Dream Closet." width="1280" height="720" loading="lazy"></picture>
+                <figcaption>Dream Closet</figcaption>
               </figure>
               <figure class="parallax-layer" data-open-art="skyline-infinity-pool">
-                <picture><source type="image/webp" srcset="assets/images/skyline-infinity-pool-640.webp 640w, assets/images/skyline-infinity-pool.webp 1280w" sizes="(max-width: 768px) 45vw, 280px"><img src="assets/images/skyline-infinity-pool.jpg" srcset="assets/images/skyline-infinity-pool-640.jpg 640w, assets/images/skyline-infinity-pool.jpg 1280w" sizes="(max-width: 768px) 45vw, 280px" alt="Swimming across a crystal-clear turquoise infinity pool overlooking the sunlit Hollywood Hills." width="1280" height="720" loading="lazy"></picture>
-                <figcaption>Hills Infinity Pool</figcaption>
+                <picture><source type="image/webp" srcset="assets/images/skyline-infinity-pool-640.webp 640w, assets/images/skyline-infinity-pool.webp 1280w" sizes="(max-width: 768px) 45vw, 280px"><img src="assets/images/skyline-infinity-pool.jpg" srcset="assets/images/skyline-infinity-pool-640.jpg 640w, assets/images/skyline-infinity-pool.jpg 1280w" sizes="(max-width: 768px) 45vw, 280px" alt="Infinity Pool." width="1280" height="720" loading="lazy"></picture>
+                <figcaption>Infinity Pool</figcaption>
               </figure>
               <figure class="parallax-layer" data-open-art="glass-villa-sanctuary">
-                <picture><source type="image/webp" srcset="assets/images/glass-villa-sanctuary-640.webp 640w, assets/images/glass-villa-sanctuary.webp 1024w" sizes="(max-width: 768px) 45vw, 280px"><img src="assets/images/glass-villa-sanctuary.jpg" srcset="assets/images/glass-villa-sanctuary-640.jpg 640w, assets/images/glass-villa-sanctuary.jpg 1024w" sizes="(max-width: 768px) 45vw, 280px" alt="Architectural white glass estate and poolside terrace framed by California palms." width="1024" height="576" loading="lazy"></picture>
-                <figcaption>Glass Villa Sanctuary</figcaption>
+                <picture><source type="image/webp" srcset="assets/images/glass-villa-sanctuary-640.webp 640w, assets/images/glass-villa-sanctuary.webp 1024w" sizes="(max-width: 768px) 45vw, 280px"><img src="assets/images/glass-villa-sanctuary.jpg" srcset="assets/images/glass-villa-sanctuary-640.jpg 640w, assets/images/glass-villa-sanctuary.jpg 1024w" sizes="(max-width: 768px) 45vw, 280px" alt="Glass Villa." width="1024" height="576" loading="lazy"></picture>
+                <figcaption>Glass Villa</figcaption>
               </figure>
             </div>
           </article>
 
-          <!-- Evening Villa (Standalone) -->
+          <!-- Evening Estate -->
           <article class="parallax-wrapper chapter-midnight">
             <div class="chapter-copy">
               <h3>Evening Estate</h3>
-              <p>
-                Dusk settles along the lantern-lit Mediterranean villa entrance after golden hour.
-              </p>
-              <button type="button" class="btn btn-primary btn-sm" data-set-era="midnight">Switch to Midnight Mode</button>
+              <button type="button" class="btn btn-glass btn-sm" data-set-era="midnight">Midnight Theme</button>
             </div>
             <div class="parallax-gallery is-single">
               <figure class="parallax-layer" data-open-art="twilight-villa-arrival">
-                <picture><source type="image/webp" srcset="assets/images/twilight-villa-arrival-640.webp 640w, assets/images/twilight-villa-arrival.webp 1280w" sizes="(max-width: 768px) 92vw, 384px"><img src="assets/images/twilight-villa-arrival.jpg" srcset="assets/images/twilight-villa-arrival-640.jpg 640w, assets/images/twilight-villa-arrival.jpg 1280w" sizes="(max-width: 768px) 92vw, 384px" alt="Evening silhouette of Lily Bell in a black dress walking up the lantern-lit stone path of a Mediterranean estate." width="1280" height="720" loading="lazy"></picture>
+                <picture><source type="image/webp" srcset="assets/images/twilight-villa-arrival-640.webp 640w, assets/images/twilight-villa-arrival.webp 1280w" sizes="(max-width: 768px) 92vw, 384px"><img src="assets/images/twilight-villa-arrival.jpg" srcset="assets/images/twilight-villa-arrival-640.jpg 640w, assets/images/twilight-villa-arrival.jpg 1280w" sizes="(max-width: 768px) 92vw, 384px" alt="Twilight Villa Arrival." width="1280" height="720" loading="lazy"></picture>
                 <figcaption>Twilight Villa Arrival</figcaption>
               </figure>
             </div>
@@ -1012,25 +896,20 @@
     </section>
 
     <!-- ===================================================================
-         CINEMA REELS (All 3 Local Videos Lazy-Loaded with Captions)
+         CINEMA REELS (Autoplaying HD Videos)
          =================================================================== -->
-    <section id="cinema" class="section">
+    <section id="cinema" class="section" aria-label="Cinema">
       <div class="wrap">
         <header class="section-header reveal-on-scroll">
-          <h2 class="section-title">Combined Story Film &amp; All 4 HD Reels</h2>
-          <p class="section-sub">
-            Stream the 90-second combined “Living in a Dream” visual story film — stitching Golden Palm Avenue, her Dream Closet Bouquet Suite, Poolside Paradise, and Twilight Villa — or watch each reel individually.
-          </p>
+          <h2 class="section-title">Cinema</h2>
         </header>
 
         <article class="cinema-featured reveal-on-scroll">
           <div class="cinema-featured-head">
-            <div>
-              <h3>Living in a Dream — Combined Story Film</h3>
-            </div>
+            <h3>Living in a Dream</h3>
             <div class="era-actions">
-              <button type="button" id="montage-sync-btn" class="btn btn-primary btn-sm" aria-expanded="false">♪ Watch Synced with “Living in a Dream” Single</button>
-              <button type="button" class="btn btn-glass btn-sm" data-open-yt="dream">Official Music Video</button>
+              <button type="button" id="montage-sync-btn" class="btn btn-primary btn-sm" aria-expanded="false">♪ Play with Music</button>
+              <button type="button" class="btn btn-glass btn-sm" data-open-yt="dream">Official Video</button>
             </div>
           </div>
           <div class="cinema-video-box">
@@ -1054,8 +933,8 @@
           </div>
           <div id="montage-sync-tray" class="cinema-sync-tray" hidden>
             <div class="cinema-featured-head">
-              <strong class="cinema-sync-title">Now Playing Visual Montage (Muted) + Official “Living in a Dream” Soundtrack (@Shinylosangeles)</strong>
-              <button type="button" id="montage-sync-stop" class="btn btn-glass btn-sm">Close Soundtrack Sync</button>
+              <strong class="cinema-sync-title">Living in a Dream · Soundtrack</strong>
+              <button type="button" id="montage-sync-stop" class="btn btn-glass btn-sm">Close</button>
             </div>
             <div id="montage-sync-frame-wrap"></div>
           </div>
@@ -1082,7 +961,6 @@
             </video>
           </div>
           <h3>Golden Hour in Los Angeles</h3>
-          <p>Palm-lined Beverly Hills avenue, downtown LA skyline at dusk, and morning coffee overlooking the hills.</p>
         </article>
         <article class="cinema-card reveal-on-scroll">
           <div class="cinema-video-box">
@@ -1103,8 +981,7 @@
               <track src="assets/video/dream-closet.vtt" kind="captions" srclang="en" label="English" default>
             </video>
           </div>
-          <h3>Dream Closet &amp; Bouquet Suite</h3>
-          <p>Walking through her designer closet atelier overlooking the pool, trying on a crystal gown, perfume mist, and rose bouquet.</p>
+          <h3>Dream Closet</h3>
         </article>
         <article class="cinema-card reveal-on-scroll">
           <div class="cinema-video-box">
@@ -1126,7 +1003,6 @@
             </video>
           </div>
           <h3>Villa After Dusk</h3>
-          <p>Evening arrival at a Spanish-style Los Angeles estate, marble soaking bath, and white silk canopy suite.</p>
         </article>
         <article class="cinema-card reveal-on-scroll">
           <div class="cinema-video-box">
@@ -1148,7 +1024,6 @@
             </video>
           </div>
           <h3>Poolside Paradise</h3>
-          <p>Floating in a Hollywood Hills infinity pool, sunlit refreshments, and panoramic glass dining room.</p>
         </article>
         </div>
       </div>
@@ -1406,18 +1281,11 @@
     <!-- ===================================================================
          FAN POSTCARD STUDIO & OFFICIAL CHANNELS
          =================================================================== -->
-    <section id="connect" class="section">
+    <section id="connect" class="section" aria-label="Studio and socials">
       <div class="wrap">
-        <header class="section-header reveal-on-scroll">
-          <h2 class="section-title">Create Your Keepsake &amp; Follow Lily Bell</h2>
-          <p class="section-sub">
-            Design a custom Lily Bell Melody postcard to save and share, or jump straight to her official Instagram and YouTube channels.
-          </p>
-        </header>
-
         <div class="connect-grid">
           <div class="postcard-studio reveal-on-scroll">
-            <h3 class="studio-heading">Fan Keepsake Postcard Studio</h3>
+            <h3 class="studio-heading">Postcard Studio</h3>
             <canvas id="postcard-preview" width="800" height="600" aria-label="Custom Lily Bell fan postcard preview"></canvas>
             <div class="studio-controls">
               <div class="field-group">
@@ -1460,23 +1328,21 @@
             <a class="social-card" href="https://www.instagram.com/lilybellmelody/" target="_blank" rel="noopener noreferrer">
               <div class="social-card-info">
                 <strong>Instagram · @lilybellmelody</strong>
-                <span>Daily glam moments, visual reels &amp; California style</span>
               </div>
               <span class="btn btn-glass btn-sm" aria-hidden="true">Follow →</span>
             </a>
 
             <a class="social-card" href="https://www.instagram.com/lilybellmelodymusic?dmpr=ODY2amh3ajA4cjVt&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">
               <div class="social-card-info">
-                <strong>Instagram (Music Only) · @lilybellmelodymusic</strong>
-                <span>Music only — official singles, audio previews &amp; song releases</span>
+                <strong>Instagram · @lilybellmelodymusic</strong>
+                <span>Music only</span>
               </div>
               <span class="btn btn-glass btn-sm" aria-hidden="true">Listen →</span>
             </a>
 
             <a class="social-card" href="https://www.youtube.com/@Shinylosangeles" target="_blank" rel="noopener noreferrer">
               <div class="social-card-info">
-                <strong>YouTube Music · @Shinylosangeles</strong>
-                <span>Full-length “Living in a Dream” &amp; “Vision Dancing” videos</span>
+                <strong>YouTube · @Shinylosangeles</strong>
               </div>
               <span class="btn btn-glass btn-sm" aria-hidden="true">Listen →</span>
             </a>
@@ -1484,7 +1350,6 @@
             <a class="social-card" href="https://www.youtube.com/@LilyBellmelody" target="_blank" rel="noopener noreferrer">
               <div class="social-card-info">
                 <strong>YouTube · @LilyBellmelody</strong>
-                <span>Shorts, studio sessions &amp; behind-the-scenes visuals</span>
               </div>
               <span class="btn btn-glass btn-sm" aria-hidden="true">Watch →</span>
             </a>
@@ -1712,6 +1577,6 @@
     </div>
   </dialog>
 
-  <script src="js/app.js?v=20261218d" integrity="sha384-YTWYFgBVDUucZ4OcMD+il1e93shPW1Pd0Fi2PkpIPuvd87xVJX0EcxttxmbewLnE" crossorigin="anonymous" defer></script>
+  <script src="js/app.js?v=20261219a" integrity="sha384-bB3o7fgaFqBhKOU7egF+rAolqTHNF72s/UVr6v3HCFo3Xaqeq/5hS1ZgtrlSPQXE" crossorigin="anonymous" defer></script>
 </body>
 </html>

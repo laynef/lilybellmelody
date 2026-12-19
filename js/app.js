@@ -467,27 +467,27 @@
       const small = w < 640;
 
       movingStars.length = 0;
-      const starCount = small ? 30 : 54;
+      const starCount = small ? 22 : 38;
       for (let i = 0; i < starCount; i++) {
         const depth = pickDepth(Math.random());
         movingStars.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (0.22 + Math.random() * 0.45) * depth,
-          vy: (Math.random() - 0.55) * 0.18 * depth,
+          vx: (0.16 + Math.random() * 0.34) * depth,
+          vy: (Math.random() - 0.55) * 0.14 * depth,
           depth,
           spikes: i % 2 === 0 ? 4 : 5,
-          size: (2.6 + Math.random() * 3.0) * (0.7 + depth * 0.45),
+          size: (1.5 + Math.random() * 1.9) * (0.7 + depth * 0.4),
           angle: Math.random() * Math.PI,
-          spin: (Math.random() - 0.5) * 0.014,
+          spin: (Math.random() - 0.5) * 0.011,
           twinklePhase: Math.random() * Math.PI * 2,
-          alpha: 0.72 + Math.random() * 0.26,
+          alpha: 0.34 + Math.random() * 0.28,
           color: goldStars[Math.floor(Math.random() * goldStars.length)],
         });
       }
 
       dustParticles.length = 0;
-      const dustSeed = small ? 96 : 165;
+      const dustSeed = small ? 56 : 96;
       for (let i = 0; i < dustSeed; i++) {
         spawnGoldenDust(Math.random() * w, Math.random() * h, false);
       }
@@ -496,7 +496,7 @@
     function spawnGoldenDust(x, y, burst = false) {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const cap = w < 640 ? 115 : 195;
+      const cap = w < 640 ? 72 : 120;
       if (dustParticles.length >= cap) dustParticles.shift();
 
       const depth = pickDepth(Math.random());
@@ -504,14 +504,14 @@
       dustParticles.push({
         x: x ?? (fromLeft ? -14 - Math.random() * 24 : Math.random() * w),
         y: y ?? (fromLeft ? Math.random() * h : h + 12 + Math.random() * 24),
-        vx: burst ? (Math.random() - 0.5) * 2.8 : (0.55 + Math.random() * 1.05) * depth,
-        vy: burst ? (Math.random() - 0.7) * 2.1 : -(0.14 + Math.random() * 0.36) * depth,
+        vx: burst ? (Math.random() - 0.5) * 2.4 : (0.38 + Math.random() * 0.72) * depth,
+        vy: burst ? (Math.random() - 0.65) * 1.8 : -(0.10 + Math.random() * 0.26) * depth,
         depth,
-        size: (burst ? 2.2 + Math.random() * 2.4 : 1.7 + Math.random() * 2.6) * (0.75 + depth * 0.4),
-        streak: Math.random() < 0.28,
-        alpha: burst ? 0.96 : 0.68 + Math.random() * 0.28,
+        size: (burst ? 1.4 + Math.random() * 1.6 : 0.9 + Math.random() * 1.4) * (0.75 + depth * 0.35),
+        streak: Math.random() < 0.22,
+        alpha: burst ? 0.72 : 0.26 + Math.random() * 0.28,
         phase: Math.random() * Math.PI * 2,
-        decay: burst ? 0.015 : 0.00048,
+        decay: burst ? 0.018 : 0.00048,
         color: goldDust[Math.floor(Math.random() * goldDust.length)],
       });
     }
@@ -648,7 +648,7 @@
         drawGoldStar(s, now);
       }
 
-      const targetDust = w < 640 ? 96 : 165;
+      const targetDust = w < 640 ? 56 : 96;
       if (dustParticles.length < targetDust) {
         spawnGoldenDust();
       }
@@ -748,21 +748,16 @@
   }
 
   // --------------------------------------------------------------------------
-  // 6. Music Jukebox, Autoplay Attempt & Web Audio Equalizer
+  // 6. Compact Music Player & Autoplay Attempt
   // --------------------------------------------------------------------------
   const audio = document.getElementById('jukebox-audio');
   const vinylDock = document.getElementById('vinyl-dock');
   const heroStage = document.getElementById('hero-stage');
-  const deckVisual = document.getElementById('deck-visual');
   const dockTitle = document.getElementById('dock-title');
   const dockSub = document.getElementById('dock-sub');
   const dockCover = document.getElementById('dock-cover');
-  const deckTitle = document.getElementById('deck-title');
-  const deckSub = document.getElementById('deck-sub');
-  const deckVinylImg = document.getElementById('deck-vinyl-img');
   const dockPrompt = document.getElementById('dock-prompt');
   const volumeSlider = document.getElementById('dock-volume');
-  const eqBars = Array.from(document.querySelectorAll('#eq-bars .eq-bar'));
   const playToggleButtons = [
     document.getElementById('dock-play-btn'),
     document.getElementById('hero-play-btn'),
@@ -771,50 +766,6 @@
 
   let currentTrackIndex = 0;
   let userExplicitlyPaused = false;
-  let audioCtx = null;
-  let analyser = null;
-  let eqData = null;
-  let eqRaf = null;
-
-  function setupAnalyser() {
-    if (audioCtx) return;
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      audioCtx = new AC();
-      const srcNode = audioCtx.createMediaElementSource(audio);
-      analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 32;
-      srcNode.connect(analyser);
-      analyser.connect(audioCtx.destination);
-      eqData = new Uint8Array(analyser.frequencyBinCount);
-    } catch {
-      analyser = null;
-    }
-  }
-
-  function animateEq() {
-    if (audio.paused) {
-      eqBars.forEach((b) => { b.style.height = '20%'; });
-      eqRaf = null;
-      return;
-    }
-    if (analyser && eqData) {
-      analyser.getByteFrequencyData(eqData);
-      eqBars.forEach((b, i) => {
-        const val = eqData[i % eqData.length] || 40;
-        const pct = Math.max(18, Math.min(100, (val / 255) * 100));
-        b.style.height = `${pct.toFixed(0)}%`;
-      });
-    } else {
-      const t = performance.now() * 0.006;
-      eqBars.forEach((b, i) => {
-        const pct = 28 + Math.abs(Math.sin(t + i * 0.85)) * 68;
-        b.style.height = `${pct.toFixed(0)}%`;
-      });
-    }
-    eqRaf = requestAnimationFrame(animateEq);
-  }
 
   function createPlayToggleSvg(isPlaying) {
     const svgNS = 'http://www.w3.org/2000/svg';
@@ -845,7 +796,6 @@
   function syncPlayUI(isPlaying) {
     vinylDock?.classList.toggle('is-playing', isPlaying);
     heroStage?.classList.toggle('is-playing', isPlaying);
-    deckVisual?.classList.toggle('is-playing', isPlaying);
 
     const dockBtn = document.getElementById('dock-play-btn');
     if (dockBtn) {
@@ -862,11 +812,8 @@
     }
     if (dockPrompt) {
       dockPrompt.textContent = isPlaying
-        ? '♪ Now playing Lily Bell’s emerald & gold soundtrack'
-        : '✦ Tap anywhere or press Play for Lily Bell’s music';
-    }
-    if (isPlaying && !eqRaf && !prefersReducedMotion()) {
-      eqRaf = requestAnimationFrame(animateEq);
+        ? '♪ Now playing'
+        : '✦ Tap Play for music';
     }
   }
 
@@ -879,13 +826,6 @@
     if (dockTitle) dockTitle.textContent = t.title;
     if (dockSub) dockSub.textContent = t.subtitle;
     if (dockCover) dockCover.src = t.cover;
-    if (deckTitle) deckTitle.textContent = t.title;
-    if (deckSub) deckSub.textContent = t.subtitle;
-    if (deckVinylImg) deckVinylImg.src = t.cover;
-
-    document.querySelectorAll('.track-row').forEach((row, idx) => {
-      row.setAttribute('aria-current', String(idx === currentTrackIndex));
-    });
 
     if (shouldPlay) {
       trackEvent('track_select', { track_id: t.id, era: t.era });
@@ -900,15 +840,8 @@
       if (!v.muted) v.pause();
     });
 
-    if (fromUserGesture) {
-      setupAnalyser();
-      if (audioCtx?.state === 'suspended') {
-        await audioCtx.resume().catch(() => {});
-      }
-    }
     try {
       await audio.play();
-      if (!audioCtx && fromUserGesture) setupAnalyser();
       syncPlayUI(true);
       trackEvent('audio_play', {
         track_id: TRACKS[currentTrackIndex].id,
@@ -940,10 +873,6 @@
   document.getElementById('dock-next-btn')?.addEventListener('click', () => loadTrack(currentTrackIndex + 1, true));
   document.getElementById('dock-minimize-btn')?.addEventListener('click', () => vinylDock?.classList.add('is-minimized'));
   document.getElementById('dock-expand-btn')?.addEventListener('click', () => vinylDock?.classList.remove('is-minimized'));
-
-  document.querySelectorAll('.track-row').forEach((row, idx) => {
-    row.addEventListener('click', () => loadTrack(idx, true));
-  });
 
   document.querySelectorAll('[data-play-track]').forEach((btn) => {
     btn.addEventListener('click', () => {

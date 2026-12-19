@@ -59,6 +59,10 @@ test('Site Integrity: brand copy, no Velvet Light, no AI affirmation claims, no 
     /architectural\s+romance\s*(&|&amp;)\s*ocean\s+sunsets/i,
     /\bchapter\s+(i|iii|iv)\b/i,
     /#livinginadream|#losangelesanthem/i,
+    /signature\s+singles\s*(&|&amp;)\s*abundance\s+audio/i,
+    /stream\s+lily\s+bell's\s+prosperity-minded\s+anthem/i,
+    /self-hosted\s+mp3/i,
+    /soundtrack-deck/i,
   ];
 
   // Ensure orphaned Velvet Light image files were purged from assets/
@@ -132,8 +136,8 @@ test('Site Integrity: velvet emerald green palette, luxury gold frames, white li
   const publicBookFiles = fs.readdirSync(path.join(ROOT, 'assets/book'));
   assert.equal(publicBookFiles.some((f) => /^page-|\.pdf$/i.test(f)), false, 'Public assets/book must not expose interior pages or full PDF');
   const secretSection = html.slice(html.indexOf('id="secret-garden"'), html.indexOf('id="vision-pop"'));
-  assert.equal(secretSection.includes('$3'), true, 'Book price ($3) must be shown');
-  assert.equal(/download|page-1|magnolia|camellia|jasmine|inspect front cover/i.test(secretSection), false, 'Secret Garden section must only show cover and $3 price');
+  assert.equal(secretSection.includes('$'), false, 'Price $ must be removed from Secret Garden section');
+  assert.equal(/download|page-1|magnolia|camellia|jasmine|inspect front cover/i.test(secretSection), false, 'Secret Garden section must only show cover and title');
   assert.equal(html.includes('lily-bells-secret-garden.pdf'), false);
   assert.equal(html.includes('page-1-lily'), false);
   assert.equal(html.includes('Download Page PNG'), false);
@@ -165,7 +169,7 @@ test('Site Integrity: manifest, sitemap, robots, and llms.txt are valid and poin
   const llms = read('llms.txt');
   assert.equal(llms.includes('23-piece'), true);
   assert.equal(llms.includes('lilybellmelodymusic'), true);
-  assert.equal(llms.includes('`$3` edition'), true);
+  assert.equal(llms.includes('$3'), false);
   assert.equal(llms.includes('inside pages remain private'), true);
   assert.equal(llms.includes('lily-bells-secret-garden.pdf'), false);
   assert.equal(/\bAI\b/.test(llms), false);

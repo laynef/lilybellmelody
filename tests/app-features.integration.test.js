@@ -109,7 +109,7 @@ test('Features Integration: Parallax gold fairy dust, 4/5-point stars, radial cl
       titleEl.dispatchEvent(new h.window.MouseEvent('pointerdown', { bubbles: true, clientX: 20, clientY: 6 }));
     }
     for (let i = 0; i < 120; i++) {
-      h.window.scrollY = i % 2 === 0 ? 200 : -200;
+      h.window.scrollY = i % 2 === 0 ? 450 : -450;
       Math.random = () => (i === 119 ? 0.9 : 0.1);
       h.stepRaf(20000 + i * 50);
     }
@@ -251,8 +251,9 @@ test('Features Integration: Music jukebox, blocked autoplay first-gesture unlock
     slider.dispatchEvent(new h2.window.Event('input'));
     assert.equal(audio.volume, 0.5);
 
-    const secondRow = h2.document.querySelectorAll('.track-row')[2];
-    secondRow.click();
+    h2.document.getElementById('dock-next-btn').click();
+    await wait(5);
+    h2.document.getElementById('dock-next-btn').click();
     await wait(5);
     assert.equal(h2.document.getElementById('dock-title').textContent.trim(), 'Villa After Dusk');
 
